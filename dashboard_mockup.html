@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argentiel Sentinel · 대시보드 목업</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14; --panel:#0f1621; --panel2:#0c121b; --line:#2b3444;
+    --txt:#d7dee8; --dim:#8a93a3; --silver:#c7cdd6; --silver2:#9aa3b2;
+    --cyan:#22d3ee; --cyan2:#155e75;
+    --ok:#22c55e; --mid:#eab308; --high:#f59e0b; --crit:#ef4444;
+  }
+  *{box-sizing:border-box;border-radius:0;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:'Noto Sans KR',system-ui,sans-serif;font-size:13px;line-height:1.5}
+  .note{background:#161022;border:1px solid #3a2b58;color:#c9b8e0;font-size:11px;padding:6px 22px}
+  header{padding:15px 22px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  header .ey{color:var(--silver);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+  header h1{font-size:17px;margin:0;font-weight:900}
+  header .meta{margin-left:auto;color:var(--dim);font-size:12px}
+  .kpis{display:flex;gap:12px;padding:15px 22px;flex-wrap:wrap}
+  .kpi{background:var(--panel);border:1px solid var(--line);padding:11px 16px;min-width:118px}
+  .kpi .n{font-size:23px;font-weight:800;color:var(--silver)}
+  .kpi .l{color:var(--dim);font-size:11px;margin-top:2px}
+  .kpi.alert .n{color:var(--crit)} .kpi.cy .n{color:var(--cyan)}
+  .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:15px;padding:0 22px 16px}
+  .card{background:var(--panel);border:1px solid var(--line)}
+  .card h2{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin:0;padding:11px 15px;border-bottom:1px solid var(--line);font-weight:700}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px}
+  th{color:var(--dim);font-weight:600;font-size:10.5px;letter-spacing:.5px}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:#141d29}
+  tbody tr.sel{background:#132030;box-shadow:inset 3px 0 0 var(--cyan)}
+  .dm{display:flex;gap:3px}
+  .dm i{display:block;width:9px;height:16px;background:#1a2432;position:relative}
+  .badge{display:inline-block;padding:2px 8px;font-size:11px;font-weight:700;color:#0a0e14}
+  .tier{color:var(--dim);font-size:10.5px}
+  .dot{color:var(--crit);font-weight:700}
+  .detail{padding:15px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .top .part{color:var(--dim);font-size:12px;margin-top:3px}
+  .gauge{font-size:32px;font-weight:900;line-height:1}
+  .sec{margin-top:15px}
+  .sec h3{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin:0 0 8px;font-weight:700}
+  .radar{display:flex;justify-content:center;background:var(--panel2);border:1px solid var(--line);padding:6px 0}
+  .sig{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+  .sig:last-child{border-bottom:0}
+  .sig .k{min-width:66px;font-size:11px;color:var(--silver);font-weight:700}
+  .sig .src{font-size:9.5px;color:var(--cyan);border:1px solid var(--cyan2);padding:0 5px}
+  .sig .d{color:var(--dim);font-size:11.5px}
+  .sat{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);padding:10px 12px}
+  .sat .thumb{width:66px;height:44px;background:linear-gradient(135deg,#12202c,#0c141d);border:1px solid var(--cyan2);display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:10px}
+  .sat .v{font-weight:700;font-size:12.5px}
+  .sat .v.bad{color:var(--crit)} .sat .v.ok{color:var(--ok)}
+  .sat .d{color:var(--dim);font-size:11.5px;margin-top:2px}
+  .norms{display:flex;gap:6px;flex-wrap:wrap}
+  .norms span{background:#101a26;border:1px solid var(--line);padding:3px 9px;font-size:11px;color:var(--silver)}
+  .norms span b{color:var(--cyan);margin-right:3px}
+  .actions{color:#c6d2e0;font-size:12.5px}
+  .map{margin:0 22px 26px}
+  .mapwrap{position:relative;height:300px;background:radial-gradient(500px 300px at 60% 40%, #10202c 0%, #0b1119 70%);overflow:hidden}
+  .pin{position:absolute;transform:translate(-50%,-50%);text-align:center}
+  .pin i{display:block;width:13px;height:13px;border-radius:50%;margin:0 auto;box-shadow:0 0 0 3px rgba(0,0,0,.4)}
+  .pin b{font-size:10px;color:var(--silver);display:block;margin-top:2px;white-space:nowrap;text-shadow:0 1px 3px #000}
+  .heat{position:absolute;border-radius:50%;filter:blur(26px);opacity:.5}
+  .legend{display:flex;gap:14px;padding:9px 15px;border-top:1px solid var(--line);color:var(--dim);font-size:11px;flex-wrap:wrap}
+  .legend b{color:var(--silver)}
+  .foot{padding:12px 22px;color:var(--dim);font-size:11px;border-top:1px solid var(--line)}
+  @media(max-width:920px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="note">화면설계 목업 · 샘플 데이터. 지도는 개념 목업이며 실제는 지도·위성 타일에 PSCI·HRMI 국가 리스크 히트맵을 얹는다. 스코어링 엔진 일반화 완료, 실데이터 연동 전 화면 확정용.</div>
+<header>
+  <div><div class="ey">Argentiel Sentinel</div><h1>방산 공급망 추적 인증 대시보드</h1></div>
+  <div class="meta">기준일 2026-06-26 · 트랙 A · 6모듈 규범 정합</div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="wrap">
+  <div class="card">
+    <h2>협력사 위험 순위</h2>
+    <table>
+      <thead><tr><th style="width:26px">#</th><th>협력사</th><th style="width:52px">종합</th><th style="width:64px">영역</th><th style="width:46px">경보</th><th style="width:40px">활성</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>협력사 상세 · 인증 근거</h2>
+    <div class="detail" id="detail"></div>
+  </div>
+</div>
+
+<div class="map card">
+  <h2>위험 지도 · 지역별 위험 구분</h2>
+  <div class="mapwrap" id="mapwrap"></div>
+  <div class="legend">
+    <span><b>핀</b> 협력사 위치·종합 위험도</span>
+    <span><b>히트맵</b> PSCI 정치·HRMI 인권 국가 리스크</span>
+    <span style="color:var(--crit)">● 긴급</span><span style="color:var(--high)">● 경고</span><span style="color:var(--mid)">● 주의</span><span style="color:var(--ok)">● 관찰</span>
+  </div>
+</div>
+
+<div class="foot">Argentiel Sentinel · 대시보드 목업 v2 · 6축 레이더 · 색=Argentiel 실버, 규격=IEHRA 법전 · 실데이터 전 화면 확정용</div>
+
+<script>
+const C={긴급:'var(--crit)',경고:'var(--high)',주의:'var(--mid)',관찰:'var(--ok)'};
+const HEX={긴급:'#ef4444',경고:'#f59e0b',주의:'#eab308',관찰:'#22c55e'};
+const DATA=[
+ {name:"천마시스템즈",part:"레이더 신호처리",tier:1,risk:88,grade:"긴급",active:true,
+  dom:{G:74,H:52,C:93,S:70},cy:93,em:42,x:62,y:38,
+  sig:[{k:"사이버 보안",src:"OSINT",d:"관리자 크리덴셜 유출, C2 활성"},{k:"책임 구조",src:"R-MIS",d:"소유구조 불투명, R-MIS 6등급"},{k:"규범 준수",src:"Sumsub",d:"KYB 통제구조 미확인"}],
+  sat:{v:"불일치",bad:true,d:"주장한 신호처리동이 위성상 해당 부지에 없음"},
+  norms:[["4","Dodd-Frank"],["3","CSDDD"],["2","분쟁광물"]],
+  action:"감염 단말을 격리하고 C2 통신을 차단합니다. 관리자 계정을 전수 재설정하고 다중 인증을 적용한 뒤 현장 실사에 착수합니다."},
+ {name:"코리아디펜스텍",part:"지휘통제 SW",tier:1,risk:76,grade:"경고",active:true,
+  dom:{G:66,H:44,C:82,S:48},cy:80,em:50,x:48,y:55,
+  sig:[{k:"사이버 보안",src:"OSINT",d:"임원 계정 재출현 유출"},{k:"책임 구조",src:"R-MIS",d:"실적 급변, 5등급 진입"},{k:"인권·안전",src:"HRMI",d:"고위험국 재하청 정황"}],
+  sat:{v:"확인",bad:false,d:"본사와 개발동 위성 확인, 가동 정황"},
+  norms:[["4","UFLPA"],["3","CSDDD"],["1","UNGP"]],
+  action:"임원 계정을 재설정하고 재하청 원산지를 추적합니다. 침해대응 절차를 통보합니다."},
+ {name:"케이엠디펜스",part:"무인기 항법",tier:1,risk:64,grade:"경고",active:false,
+  dom:{G:58,H:40,C:70,S:62},cy:45,em:55,x:70,y:66,
+  sig:[{k:"인권·안전",src:"HRMI",d:"이주 노동 비율 높음, MIPEX 저점"},{k:"자원·전략",src:"OSINT",d:"희토류 단일 공급 의존"},{k:"책임 구조",src:"R-MIS",d:"3등급 관찰"}],
+  sat:{v:"확인",bad:false,d:"제조동 위성 확인"},
+  norms:[["2","분쟁광물"],["5","RBA"],["4","프랑스 실사법"]],
+  action:"이주 노동 실사를 강화하고 희토류 대체 공급원을 확보합니다. 정기 모니터링을 유지합니다."},
+ {name:"동방화공",part:"추진제 화약",tier:2,risk:52,grade:"주의",active:false,
+  dom:{G:40,H:66,C:44,S:38},cy:30,em:72,x:40,y:44,
+  sig:[{k:"인권·안전",src:"RBA",d:"안전보건 중대 지표 하락"},{k:"조직문화",src:"OSINT",d:"이직률 급등, 냉소 신호 상승"}],
+  sat:{v:"확인",bad:false,d:"공장 위성 확인"},
+  norms:[["5","RBA"],["1","ILO"]],
+  action:"안전보건 현장을 점검하고 조직문화를 진단합니다. 분기별로 재평가합니다."},
+ {name:"세한전자",part:"전원 모듈",tier:2,risk:34,grade:"관찰",active:false,
+  dom:{G:28,H:30,C:40,S:32},cy:40,em:28,x:55,y:30,
+  sig:[{k:"사이버 보안",src:"OSINT",d:"경미한 계정 노출 1건"},{k:"책임 구조",src:"R-MIS",d:"2등급 안정"}],
+  sat:{v:"확인",bad:false,d:"위성 확인"},
+  norms:[["5","RBA"]],
+  action:"임박 신호가 낮습니다. 정기 모니터링을 유지합니다."},
+ {name:"대양항공소재",part:"항공기 복합소재",tier:1,risk:29,grade:"관찰",active:false,
+  dom:{G:24,H:26,C:34,S:30},cy:22,em:25,x:35,y:70,
+  sig:[{k:"ESG",src:"MSCI",d:"ESG 등급 양호"},{k:"책임 구조",src:"R-MIS",d:"1등급 안정"}],
+  sat:{v:"확인",bad:false,d:"위성 확인"},
+  norms:[["3","CSRD"]],
+  action:"현재 위험이 낮습니다. 정기 모니터링을 유지합니다."},
+];
+
+const kpis=document.getElementById('kpis');
+kpis.innerHTML=`
+ <div class="kpi"><div class="n">${DATA.length}</div><div class="l">모니터링 협력사</div></div>
+ <div class="kpi alert"><div class="n">${DATA.filter(d=>d.active).length}</div><div class="l">활성 침해 정황</div></div>
+ <div class="kpi"><div class="n" style="color:var(--crit)">${DATA.filter(d=>d.grade=='긴급').length}</div><div class="l">긴급 경보</div></div>
+ <div class="kpi"><div class="n" style="color:var(--high)">${DATA.filter(d=>d.grade=='경고').length}</div><div class="l">경고 경보</div></div>
+ <div class="kpi cy"><div class="n">${DATA.reduce((a,d)=>a+d.norms.length,0)}</div><div class="l">규범 매핑 건수</div></div>
+ <div class="kpi cy"><div class="n">${DATA.filter(d=>d.sat.bad).length}</div><div class="l">위성 실재 불일치</div></div>`;
+
+function domBars(d){return Object.entries(d.dom).map(([k,v])=>{
+  const c=v>=70?'#ef4444':v>=55?'#f59e0b':v>=40?'#eab308':'#22c55e';
+  return `<i title="${k} ${v}"><span style="position:absolute;bottom:0;left:0;right:0;height:${v}%;background:${c}"></span></i>`}).join('')}
+
+function radar(s){
+  const ax=[['책임 구조',s.dom.G],['인권·안전',s.dom.H],['규범 준수',s.dom.C],['자원·전략',s.dom.S],['사이버 보안',s.cy],['조직문화',s.em]];
+  const cx=140,cy=100,R=64, col=HEX[s.grade];
+  const a=i=>(-90+i*60)*Math.PI/180, P=(i,r)=>[+(cx+Math.cos(a(i))*R*r).toFixed(1),+(cy+Math.sin(a(i))*R*r).toFixed(1)];
+  let grid='';[0.25,0.5,0.75,1].forEach(rr=>{grid+=`<polygon points="${ax.map((_,i)=>P(i,rr).join(',')).join(' ')}" fill="none" stroke="#243040"/>`;});
+  let spk='',lab='';
+  ax.forEach((it,i)=>{const [x,y]=P(i,1);spk+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#243040"/>`;
+    const [lx,ly]=P(i,1.22);const anc=lx<cx-6?'end':lx>cx+6?'start':'middle';
+    lab+=`<text x="${lx}" y="${ly}" fill="#9aa3b2" font-size="9.5" text-anchor="${anc}" dominant-baseline="middle">${it[0]} <tspan fill="#5f6b7d">${it[1]}</tspan></text>`;});
+  const vp=ax.map((it,i)=>P(i,Math.max(0.03,it[1]/100)).join(',')).join(' ');
+  const dots=ax.map((it,i)=>{const [x,y]=P(i,Math.max(0.03,it[1]/100));return `<circle cx="${x}" cy="${y}" r="2.4" fill="${col}"/>`}).join('');
+  return `<svg viewBox="0 0 280 200" width="100%" style="max-width:360px">${grid}${spk}<polygon points="${vp}" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.6"/>${dots}${lab}</svg>`;
+}
+
+function rows(){document.getElementById('rows').innerHTML=DATA.map((s,i)=>`
+  <tr data-i="${i}">
+    <td style="color:var(--dim)">${i+1}</td>
+    <td>${s.name}<div class="tier">${s.tier}차 · ${s.part}</div></td>
+    <td style="font-weight:700;color:${C[s.grade]}">${s.risk}</td>
+    <td><div class="dm">${domBars(s)}</div></td>
+    <td><span class="badge" style="background:${C[s.grade]}">${s.grade}</span></td>
+    <td>${s.active?'<span class="dot">●</span>':'<span style="color:var(--dim)">—</span>'}</td>
+  </tr>`).join('');
+  document.querySelectorAll('#rows tr').forEach(tr=>tr.onclick=()=>sel(+tr.dataset.i));}
+
+function sel(i){
+  document.querySelectorAll('#rows tr').forEach((tr,j)=>tr.classList.toggle('sel',j===i));
+  const s=DATA[i];
+  document.getElementById('detail').innerHTML=`
+   <div class="top">
+     <div><div style="font-size:15px;font-weight:800">${s.name} ${s.active?'<span class="dot" style="font-size:11px">● 활성</span>':''}</div>
+       <div class="part">${s.tier}차 협력사 · ${s.part}</div></div>
+     <div style="text-align:right"><div class="gauge" style="color:${C[s.grade]}">${s.risk}</div>
+       <div style="color:var(--dim);font-size:10.5px">종합 위험 / 100</div></div>
+   </div>
+   <div class="sec"><h3>6축 리스크 레이더</h3><div class="radar">${radar(s)}</div></div>
+   <div class="sec"><h3>신호 근거 · 출처</h3>${s.sig.map(g=>`<div class="sig"><span class="k">${g.k}</span><span class="src">${g.src}</span><span class="d">${g.d}</span></div>`).join('')}</div>
+   <div class="sec"><h3>★ 위성·지도 실재 검증</h3><div class="sat"><div class="thumb">위성</div><div><div class="v ${s.sat.bad?'bad':'ok'}">${s.sat.v}</div><div class="d">${s.sat.d}</div></div></div></div>
+   <div class="sec"><h3>6모듈 규범 정합</h3><div class="norms">${s.norms.map(n=>`<span><b>${n[0]}</b>${n[1]}</span>`).join('')}</div></div>
+   <div class="sec"><h3>조치 권고</h3><div class="actions">${s.action}</div></div>`;
+}
+
+function map(){
+  const mw=document.getElementById('mapwrap');
+  let h=`<div class="heat" style="width:180px;height:150px;left:52%;top:36%;background:var(--crit)"></div>
+         <div class="heat" style="width:150px;height:130px;left:44%;top:60%;background:var(--high)"></div>
+         <div class="heat" style="width:130px;height:120px;left:70%;top:64%;background:var(--mid)"></div>`;
+  h+=DATA.map(s=>`<div class="pin" style="left:${s.x}%;top:${s.y}%" title="${s.name}"><i style="background:${C[s.grade]}"></i><b>${s.name}</b></div>`).join('');
+  mw.innerHTML=h;
+}
+
+rows(); sel(0); map();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+ "version": "1.0",
+ "generated_for": "Argentiel Sentinel · D4D 방산 공급망 지표체계",
+ "note": "6축 세부지표 레지스트리. INDICATORS.md의 기계용 짝. importance(상/중/하)는 임시 가중 티어이며 세부 배점은 구축 액션플랜에서 확정한다. 정량 산식·계수는 협회 비공개.",
+ "axes": ["책임 구조", "인권·안전", "규범 준수", "자원·전략", "사이버 보안", "조직문화"],
+ "alert_stages": ["관찰", "주의", "경고", "긴급"],
+ "severity_levels": ["정상", "절차 미비", "구조 결함", "직접 침해"],
+ "materiality_types": ["영향", "재무", "이중"],
+ "assessment_types": ["인권 영향평가", "환경 영향평가", "거버넌스 실사", "컴플라이언스 실사", "정보보안 실사"],
+ "modules": {
+  "1": "국제기구·시민사회 (UNGP·ILO·UN 글로벌 콤팩트·UNCAC)",
+  "2": "다자 행동강령 (OECD MNE·반뇌물·위험기반 실사·분쟁광물 가이드)",
+  "3": "지역 블록 규제 (EU CSDDD·CSRD/ESRS·EU AI법)",
+  "4": "개별 국가 법규 (Dodd-Frank·UFLPA·프랑스 실사법·대외무역법·공정거래법·산안법)",
+  "5": "산업 자율 표준 (RBA·GRI·ISSB·ISO 9001·14001·27001·45001·26000)",
+  "6": "탈중앙 검증 (탈중앙 프로토콜, D4D가 채우는 자리)"
+ },
+ "axis_meta": {
+  "책임 구조":   {"code": "ACC", "primary_source": "R-MIS",  "assessment": "거버넌스 실사",   "materiality_lean": "재무"},
+  "인권·안전":   {"code": "HR",  "primary_source": "HRMI",   "assessment": "인권 영향평가",   "materiality_lean": "영향"},
+  "규범 준수":   {"code": "CMP", "primary_source": "Sumsub", "assessment": "컴플라이언스 실사", "materiality_lean": "이중"},
+  "자원·전략":   {"code": "RES", "primary_source": "OSINT",  "assessment": "환경 영향평가",   "materiality_lean": "이중"},
+  "사이버 보안": {"code": "CYB", "primary_source": "OSINT",  "assessment": "정보보안 실사",   "materiality_lean": "재무"},
+  "조직문화":   {"code": "CUL", "primary_source": "OSINT",  "assessment": "인권 영향평가",   "materiality_lean": "영향"}
+ },
+ "indicators": [
+  {"id": "ACC-01", "axis": "책임 구조", "name": "지배구조 투명성", "sources": ["R-MIS", "Sumsub KYB"], "standards": ["OECD MNE", "상법"], "modules": [4, 5], "materiality": "재무", "assessment": "거버넌스 실사", "importance": "상", "provenance": ["K-ESG G부록5", "이크레더블 최대주주", "governance SPC"]},
+  {"id": "ACC-02", "axis": "책임 구조", "name": "감사 추적 가능성", "sources": ["R-MIS"], "standards": ["OECD 실사", "RBA E11"], "modules": [2, 5], "materiality": "이중", "assessment": "거버넌스 실사", "importance": "상", "provenance": ["RBA E9·E11", "K-ESG 내부감사", "governance Audit Trail"], "note": "FAI 추적 코어와 직결"},
+  {"id": "ACC-03", "axis": "책임 구조", "name": "책임 소재 정합", "sources": ["R-MIS"], "standards": ["UNGP", "OECD MNE"], "modules": [1, 2], "materiality": "재무", "assessment": "거버넌스 실사", "importance": "상", "provenance": ["RBA E1·E2", "governance 책임소재 불명확"]},
+  {"id": "ACC-04", "axis": "책임 구조", "name": "정보공시 투명성", "sources": ["자동수집", "제출"], "standards": ["GRI", "ISSB", "CSRD"], "modules": [3, 5], "materiality": "재무", "assessment": "거버넌스 실사", "importance": "중", "provenance": ["K-ESG P공시·G정보공개", "RBA D3"]},
+  {"id": "ACC-05", "axis": "책임 구조", "name": "재무 건전성", "sources": ["R-MIS"], "standards": ["ISSB", "상법"], "modules": [4, 5], "materiality": "재무", "assessment": "거버넌스 실사", "importance": "중", "provenance": ["이크레더블 재무안정성·우발채무·특수관계자"]},
+  {"id": "ACC-06", "axis": "책임 구조", "name": "리스크 관리 체계", "sources": ["R-MIS", "SAQ"], "standards": ["UNGP 17-24", "OECD 위험기반 실사"], "modules": [1, 2], "materiality": "이중", "assessment": "거버넌스 실사", "importance": "상", "provenance": ["RBA E4·E10", "governance 리스크 관리 부재"]},
+
+  {"id": "HR-01", "axis": "인권·안전", "name": "강제·아동노동 금지", "sources": ["HRMI", "SAQ"], "standards": ["ILO 29·105·138·182", "UNGP"], "modules": [1, 5], "materiality": "영향", "assessment": "인권 영향평가", "importance": "상", "provenance": ["K-ESG S-2-2·2-3", "RBA A1·A2", "글로벌 10"]},
+  {"id": "HR-02", "axis": "인권·안전", "name": "근로시간·임금 정당성", "sources": ["HRMI", "자동수집(임금체불)"], "standards": ["ILO 100", "ILO 노동기준"], "modules": [1, 5], "materiality": "영향", "assessment": "인권 영향평가", "importance": "상", "provenance": ["K-ESG S-2-4·2-5", "RBA A3·A4", "이크레더블 급여"]},
+  {"id": "HR-03", "axis": "인권·안전", "name": "차별·다양성", "sources": ["HRMI", "자동수집(장애인 고용)"], "standards": ["ILO 100·111", "UNGP"], "modules": [1, 5], "materiality": "영향", "assessment": "인권 영향평가", "importance": "중", "provenance": ["K-ESG S-3", "RBA A5", "글로벌 13"]},
+  {"id": "HR-04", "axis": "인권·안전", "name": "산업안전보건", "sources": ["자동수집(중대재해)", "인증"], "standards": ["ILO 155·187", "ISO 45001"], "modules": [1, 5], "materiality": "이중", "assessment": "인권 영향평가", "importance": "상", "provenance": ["K-ESG S-4·5·6", "RBA B1-B8", "이크레더블 안전경영"]},
+  {"id": "HR-05", "axis": "인권·안전", "name": "결사의 자유·단체교섭", "sources": ["HRMI", "SAQ"], "standards": ["ILO 87·98"], "modules": [1, 5], "materiality": "영향", "assessment": "인권 영향평가", "importance": "중", "provenance": ["K-ESG S-1-2·1-3", "RBA A6", "EcoVadis Social Dialogue"]},
+  {"id": "HR-06", "axis": "인권·안전", "name": "재하청·최종사용자 인권", "sources": ["OSINT", "HRMI", "MIPEX"], "standards": ["UNGP", "OECD 실사", "CSDDD"], "modules": [1, 2, 3], "materiality": "영향", "assessment": "인권 영향평가", "importance": "상", "provenance": ["글로벌 23", "EcoVadis 외부 이해관계자", "governance H레이어"], "note": "방산 diversion 연결"},
+
+  {"id": "CMP-01", "axis": "규범 준수", "name": "수출통제·전략물자", "sources": ["OSINT", "R-MIS"], "standards": ["바세나르 협정", "미 ITAR·EAR", "대외무역법"], "modules": [4], "materiality": "재무", "assessment": "컴플라이언스 실사", "importance": "상", "provenance": ["방산 신규 축", "governance C레이어"], "note": "방산 핵심"},
+  {"id": "CMP-02", "axis": "규범 준수", "name": "반부패·청렴", "sources": ["자동수집(제재이력)", "SAQ"], "standards": ["UNCAC", "OECD 반뇌물", "미 FCPA"], "modules": [1, 2, 4], "materiality": "이중", "assessment": "컴플라이언스 실사", "importance": "상", "provenance": ["K-ESG G-1-2", "RBA D1·D2", "글로벌 28"]},
+  {"id": "CMP-03", "axis": "규범 준수", "name": "공정거래", "sources": ["자동수집(공정위)"], "standards": ["OECD MNE", "공정거래법"], "modules": [2, 4], "materiality": "재무", "assessment": "컴플라이언스 실사", "importance": "중", "provenance": ["K-ESG G-1-3·S-10-2", "RBA D5", "글로벌 29"]},
+  {"id": "CMP-04", "axis": "규범 준수", "name": "분쟁광물 실사", "sources": ["OSINT", "SAQ"], "standards": ["OECD 분쟁광물 가이드", "RBA D7"], "modules": [2], "materiality": "이중", "assessment": "컴플라이언스 실사", "importance": "상", "provenance": ["RBA D7·VAP E3", "글로벌 22", "3TG와 코발트"]},
+  {"id": "CMP-05", "axis": "규범 준수", "name": "공급망 실사 체계", "sources": ["R-MIS", "SAQ"], "standards": ["OECD 위험기반 실사", "CSDDD", "RBA E12"], "modules": [2, 3, 5], "materiality": "이중", "assessment": "컴플라이언스 실사", "importance": "상", "provenance": ["글로벌 19·20·21·23", "EcoVadis 공급사 실사"]},
+  {"id": "CMP-06", "axis": "규범 준수", "name": "품질·제품안전", "sources": ["인증", "자동수집(리콜)"], "standards": ["ISO 9001", "AS9100", "제조물책임법"], "modules": [4, 5], "materiality": "재무", "assessment": "컴플라이언스 실사", "importance": "중", "provenance": ["이크레더블 품질경영", "글로벌 26", "K-ESG S-10"], "note": "방산 품질 결함은 임무 실패라 규범 준수로 흡수"},
+  {"id": "CMP-07", "axis": "규범 준수", "name": "규제·제재 이력", "sources": ["자동수집(공공데이터)"], "standards": ["GRI 2-27", "각국 제재"], "modules": [4], "materiality": "재무", "assessment": "컴플라이언스 실사", "importance": "중", "provenance": ["이크레더블 환경·사회 법률위반", "글로벌 31"]},
+
+  {"id": "RES-01", "axis": "자원·전략", "name": "전략물자·희소금속 의존", "sources": ["OSINT", "R-MIS"], "standards": ["OECD", "자원안보"], "modules": [2, 4], "materiality": "재무", "assessment": "환경 영향평가", "importance": "상", "provenance": ["방산 신규 축", "governance S레이어"], "note": "방산 핵심"},
+  {"id": "RES-02", "axis": "자원·전략", "name": "원산지·최종사용자 추적", "sources": ["OSINT", "Sumsub"], "standards": ["OECD 실사", "UFLPA"], "modules": [2, 4], "materiality": "이중", "assessment": "환경 영향평가", "importance": "상", "provenance": ["governance S레이어(diversion)", "글로벌 22", "RBA D7"]},
+  {"id": "RES-03", "axis": "자원·전략", "name": "온실가스·에너지", "sources": ["이크레더블 자동", "인증"], "standards": ["ISSB S2", "GRI 305"], "modules": [5], "materiality": "이중", "assessment": "환경 영향평가", "importance": "중", "provenance": ["K-ESG E-3", "RBA C8", "글로벌 2·3"]},
+  {"id": "RES-04", "axis": "자원·전략", "name": "유해물질·폐기물", "sources": ["자동수집", "SAQ"], "standards": ["ISO 14001", "바젤 협약"], "modules": [2, 5], "materiality": "영향", "assessment": "환경 영향평가", "importance": "중", "provenance": ["K-ESG E-4·2", "RBA C3·C4", "글로벌 7"]},
+  {"id": "RES-05", "axis": "자원·전략", "name": "용수·오염 관리", "sources": ["자동수집", "SAQ"], "standards": ["ISO 14001", "GRI 303"], "modules": [2, 5], "materiality": "영향", "assessment": "환경 영향평가", "importance": "하", "provenance": ["K-ESG E-5·6", "RBA C5·C7", "글로벌 4·6"]},
+  {"id": "RES-06", "axis": "자원·전략", "name": "환경경영·인허가", "sources": ["인증", "자동수집"], "standards": ["ISO 14001", "환경법"], "modules": [4, 5], "materiality": "재무", "assessment": "환경 영향평가", "importance": "중", "provenance": ["K-ESG E-1", "이크레더블 친환경", "글로벌 1"]},
+
+  {"id": "CYB-01", "axis": "사이버 보안", "name": "유출 자격증명 노출", "sources": ["OSINT(다크웹·유출채널)"], "standards": ["ISO 27001", "개인정보보호법"], "modules": [4, 5], "materiality": "재무", "assessment": "정보보안 실사", "importance": "상", "provenance": ["현재 MVP 엔진", "글로벌 30"], "note": "현재 MVP 첫 신호"},
+  {"id": "CYB-02", "axis": "사이버 보안", "name": "감염 단말·C2 활성", "sources": ["OSINT(위협 인텔)"], "standards": ["ISO 27001"], "modules": [5], "materiality": "재무", "assessment": "정보보안 실사", "importance": "상", "provenance": ["현재 MVP 엔진"]},
+  {"id": "CYB-03", "axis": "사이버 보안", "name": "정보보호 체계", "sources": ["인증(ISMS-P)", "SAQ"], "standards": ["ISMS-P", "ISO 27001"], "modules": [4, 5], "materiality": "재무", "assessment": "정보보안 실사", "importance": "중", "provenance": ["K-ESG S-9-1", "이크레더블 ISMS", "글로벌 30"]},
+  {"id": "CYB-04", "axis": "사이버 보안", "name": "개인정보·데이터 보호", "sources": ["자동수집", "SAQ"], "standards": ["GDPR", "개인정보보호법", "RBA D8"], "modules": [4, 5], "materiality": "이중", "assessment": "정보보안 실사", "importance": "중", "provenance": ["K-ESG S-9-2", "RBA D8", "글로벌 30"]},
+  {"id": "CYB-05", "axis": "사이버 보안", "name": "책임 있는 AI·데이터", "sources": ["SAQ", "공시"], "standards": ["EU AI법", "CSA"], "modules": [3, 5], "materiality": "재무", "assessment": "정보보안 실사", "importance": "하", "provenance": ["글로벌 35", "RBA D4"]},
+  {"id": "CYB-06", "axis": "사이버 보안", "name": "탈중앙 무결성 검증", "sources": ["온체인", "암호 증명"], "standards": ["탈중앙 프로토콜"], "modules": [6], "materiality": "재무", "assessment": "정보보안 실사", "importance": "상", "provenance": ["6모듈 6번(D4D가 채움)"], "note": "D4D 핵심"},
+
+  {"id": "CUL-01", "axis": "조직문화", "name": "이직·근속 안정성", "sources": ["OSINT", "이크레더블 자동"], "standards": ["정서 약신호", "ILO"], "modules": [5], "materiality": "이중", "assessment": "인권 영향평가", "importance": "상", "provenance": ["이크레더블 근속·고용유지"]},
+  {"id": "CUL-02", "axis": "조직문화", "name": "안전문화·의사소통", "sources": ["OSINT", "SAQ"], "standards": ["RBA B8", "ILO 155"], "modules": [5], "materiality": "영향", "assessment": "인권 영향평가", "importance": "중", "provenance": ["K-ESG S-6-5", "RBA B8", "EcoVadis"]},
+  {"id": "CUL-03", "axis": "조직문화", "name": "내부고발·구제 접근성", "sources": ["OSINT", "SAQ"], "standards": ["UNGP 29-31", "UNCAC 33", "RBA D6·E8"], "modules": [1, 5], "materiality": "영향", "assessment": "인권 영향평가", "importance": "상", "provenance": ["K-ESG S-2-6·G-1-4", "글로벌 14"]},
+  {"id": "CUL-04", "axis": "조직문화", "name": "냉소·억압 정서 신호", "sources": ["쿠론버스 정서 엔진(HSCF)"], "standards": ["정서 약신호 정량화"], "modules": [6], "materiality": "영향", "assessment": "인권 영향평가", "importance": "상", "provenance": ["쿠론버스 HSCF", "감정 리듬"], "note": "차별점 엔진"},
+  {"id": "CUL-05", "axis": "조직문화", "name": "교육훈련·역량", "sources": ["이크레더블", "SAQ"], "standards": ["ILO", "ISO 26000"], "modules": [5], "materiality": "영향", "assessment": "인권 영향평가", "importance": "하", "provenance": ["RBA E6", "이크레더블 복지·교육", "EcoVadis Career"]},
+  {"id": "CUL-06", "axis": "조직문화", "name": "조직문화 진단", "sources": ["이크레더블 인증", "SAQ"], "standards": ["RBA", "ISO 26000"], "modules": [5], "materiality": "영향", "assessment": "인권 영향평가", "importance": "중", "provenance": ["이크레더블 조직문화(성과공유·가족친화·RBA 가입)"]}
+ ]
+}

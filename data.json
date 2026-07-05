@@ -1,10 +1,10 @@
 {
  "summary": {
   "generated": "2026-06-26",
-  "registry_version": "1.0",
+  "registry_version": "1.9",
   "n_suppliers": 20,
   "n_active": 5,
-  "n_indicators": 37,
+  "n_indicators": 43,
   "alert_counts": {
    "긴급": 3,
    "경고": 3,
@@ -18,7 +18,391 @@
    "자원·전략",
    "사이버 보안",
    "조직문화"
-  ]
+  ],
+  "procurement": {
+   "question": "국가가 이 기업을 믿고 조달을 맡겨도 되는가",
+   "anchor": "한화에어로스페이스 (정점 기업, 입증 대상. 협력사 표본은 전원 가상)",
+   "six_questions": [
+    {
+     "id": "Q1",
+     "pillar": "연속성",
+     "pillar_en": "Continuity",
+     "question": "공급이 끊기지 않는가",
+     "risk": "납기·공급 중단, 자원 확보 실패",
+     "axes": [
+      "자원·전략"
+     ]
+    },
+    {
+     "id": "Q2",
+     "pillar": "보안성",
+     "pillar_en": "Security",
+     "question": "기술이 새지 않는가",
+     "risk": "기밀·설계·자격증명 유출",
+     "axes": [
+      "사이버 보안"
+     ]
+    },
+    {
+     "id": "Q3",
+     "pillar": "안정성",
+     "pillar_en": "Stability",
+     "question": "현장이 무너지지 않는가",
+     "risk": "현장 중단 (중대재해, 인력 이탈, 품질 문화)",
+     "axes": [
+      "인권·안전",
+      "조직문화"
+     ]
+    },
+    {
+     "id": "Q4",
+     "pillar": "적격성",
+     "pillar_en": "Compliance",
+     "question": "규제에 걸리지 않는가",
+     "risk": "수출 자격 상실 (통제·제재·분쟁광물 위반)",
+     "axes": [
+      "규범 준수"
+     ]
+    },
+    {
+     "id": "Q5",
+     "pillar": "건전성",
+     "pillar_en": "Solvency",
+     "question": "경영이 흔들리지 않는가",
+     "risk": "계약 상대방 붕괴 (재무 위기, 소유 변동)",
+     "axes": [
+      "책임 구조"
+     ]
+    },
+    {
+     "id": "Q6",
+     "pillar": "실재성",
+     "pillar_en": "Integrity",
+     "question": "서류로 속이지 않는가",
+     "risk": "서류와 실물 불일치 (위조 부품, 유령 시설)",
+     "axes": [],
+     "verification": [
+      "위성 실재 검증",
+      "Sumsub KYB"
+     ]
+    }
+   ],
+   "feeds": [
+    {
+     "id": "F1",
+     "name": "원자재·업스트림 공급망",
+     "focus": "단일 공급원, Tier 2 이하, 원자재 다변화, 비축량",
+     "pillar": "연속성",
+     "indicators": [
+      "RES-01",
+      "RES-02"
+     ],
+     "sources": [],
+     "note": "피드 9의 광물·무역 출처(USGS·IEA·UN Comtrade)를 교차 활용"
+    },
+    {
+     "id": "F2",
+     "name": "재무·계약 지속성",
+     "focus": "유동성, 부채, 현금흐름, 신용등급, 매출처 집중도",
+     "pillar": "건전성",
+     "indicators": [
+      "ACC-01",
+      "ACC-05"
+     ],
+     "sources": [
+      {
+       "name": "OpenDART",
+       "url": "https://engopendart.fss.or.kr/intro/main.do"
+      },
+      {
+       "name": "국세청 사업자 상태조회 API",
+       "url": "https://www.data.go.kr/data/15081808/openapi.do"
+      },
+      {
+       "name": "한국기업평가(Fitch 계열) 등급 공시",
+       "url": "https://www.korearatings.com"
+      },
+      {
+       "name": "한국신용평가(Moody's 계열) 등급 공시",
+       "url": "https://www.kisrating.com"
+      },
+      {
+       "name": "NICE신용평가 등급 공시",
+       "url": "https://www.nicerating.com"
+      }
+     ],
+     "note": "채권 등급은 정점·1차 대형 발행사만 커버하며 등급·전망·워치리스트가 공개 공시다. 후행 확정 신호로 쓴다(우리 약신호가 선행, 등급이 검증 짝). 2~4차 중소는 OpenDART 외감 공시와 국세청·국민연금 프록시"
+    },
+    {
+     "id": "F3",
+     "name": "지정학·수출통제·제재",
+     "focus": "제재·통제 리스트 대조, Entity List",
+     "pillar": "적격성",
+     "indicators": [
+      "CMP-01",
+      "CMP-07",
+      "RES-07"
+     ],
+     "sources": [
+      {
+       "name": "Consolidated Screening List API",
+       "url": "https://www.trade.gov/consolidated-screening-list"
+      },
+      {
+       "name": "OFAC Sanctions List Service",
+       "url": "https://ofac.treasury.gov/sanctions-list-service"
+      },
+      {
+       "name": "BIS Entity List (eCFR)",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/appendix-Supplement%20No.%204%20to%20Part%20744"
+      },
+      {
+       "name": "한국무역보험공사 국가위험 등급",
+       "url": "https://www.ksure.or.kr"
+      },
+      {
+       "name": "국가신용등급 공표(Fitch 등)",
+       "url": "https://www.fitchratings.com"
+      }
+     ]
+    },
+    {
+     "id": "F4",
+     "name": "생산 캐파·납기·제조 역량",
+     "focus": "가동률, 리드타임, 설비 노후도, 수율",
+     "pillar": "연속성",
+     "indicators": [
+      "RES-01"
+     ],
+     "sources": [],
+     "note": "수율·가동률은 대부분 비공개. 위성, 채용공고, 설비투자 공시, 사고 기사로 추정"
+    },
+    {
+     "id": "F5",
+     "name": "품질·위조부품·구성품 무결성",
+     "focus": "위조 전자부품, 원제조사·공인대리점 조달, 시험성적서, 형상관리, 결함·리콜",
+     "pillar": "실재성",
+     "indicators": [
+      "CMP-06",
+      "CMP-08"
+     ],
+     "sources": [
+      {
+       "name": "DFARS 252.246-7007 (위조 전자부품 탐지·회피 요건)",
+       "url": "https://www.acquisition.gov/dfars/252.246-7007-contractor-counterfeit-electronic-part-detection-and-avoidance-system."
+      }
+     ]
+    },
+    {
+     "id": "F6",
+     "name": "BCP·시설·유틸리티 복원력",
+     "focus": "복수 공장, 전력·용수, 화재·재해, 생산 이관 능력",
+     "pillar": "연속성",
+     "indicators": [
+      "RES-08"
+     ],
+     "sources": [
+      {
+       "name": "NASA FIRMS",
+       "url": "https://firms.modaps.eosdis.nasa.gov/api/"
+      },
+      {
+       "name": "GDACS",
+       "url": "https://gdacs.org/"
+      },
+      {
+       "name": "USGS Earthquake API",
+       "url": "https://earthquake.usgs.gov/fdsnws/event/1/"
+      }
+     ]
+    },
+    {
+     "id": "F7",
+     "name": "사이버·OT·SW 공급망 보안",
+     "focus": "취약점, 유출 자격증명, SBOM, OT 보안",
+     "pillar": "보안성",
+     "indicators": [
+      "CYB-01",
+      "CYB-02",
+      "CYB-03"
+     ],
+     "sources": [
+      {
+       "name": "CISA KEV",
+       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+       "name": "NVD CVE API",
+       "url": "https://nvd.nist.gov/developers/vulnerabilities"
+      },
+      {
+       "name": "FIRST EPSS",
+       "url": "https://www.first.org/epss/"
+      },
+      {
+       "name": "CISA SBOM",
+       "url": "https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom"
+      }
+     ]
+    },
+    {
+     "id": "F8",
+     "name": "산업보안·기술보호·내부자",
+     "focus": "기술자료 반출, 핵심 인력 이동, 출입·망분리 위반",
+     "pillar": "보안성",
+     "indicators": [
+      "CYB-07",
+      "CUL-01"
+     ],
+     "sources": [],
+     "note": "통제 로그(DLP·출입)는 OSINT가 아니라 업체 제공·감사 데이터. OSINT로는 유출 기사, 소송, 보안인증, 채용과 퇴직 패턴만 확인 가능"
+    },
+    {
+     "id": "F9",
+     "name": "노동·안전·환경 규제",
+     "focus": "핵심 엔지니어 이직, 파업, 산업재해, PFAS, 분쟁광물",
+     "pillar": "안정성",
+     "indicators": [
+      "HR-04",
+      "CUL-01",
+      "CMP-04"
+     ],
+     "sources": [
+      {
+       "name": "RBA Code of Conduct",
+       "url": "https://www.responsiblebusiness.org/code-of-conduct/"
+      },
+      {
+       "name": "EPA PFAS TSCA 8(a)(7)",
+       "url": "https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/tsca-section-8a7-reporting-and-recordkeeping"
+      },
+      {
+       "name": "USGS Mineral Commodity Summaries",
+       "url": "https://pubs.usgs.gov/publication/mcs2026"
+      },
+      {
+       "name": "IEA Critical Minerals",
+       "url": "https://www.iea.org/data-and-statistics/data-tools/critical-minerals-data-explorer"
+      },
+      {
+       "name": "UN Comtrade",
+       "url": "https://comtradeplus.un.org/TradeFlow"
+      },
+      {
+       "name": "국민연금 사업장 가입자 수(월별)",
+       "url": "https://www.data.go.kr"
+      },
+      {
+       "name": "한국ESG기준원 KCGS 등급 공개",
+       "url": "http://www.cgs.or.kr"
+      }
+     ]
+    },
+    {
+     "id": "F10",
+     "name": "방산 조달·적격 레일",
+     "focus": "방산업체 지정, 조달 계약 이력, 품질보증, 전략물자 판정",
+     "pillar": "적격성",
+     "indicators": [
+      "CMP-01",
+      "CMP-02",
+      "CMP-06",
+      "ACC-05"
+     ],
+     "sources": [
+      {
+       "name": "방위사업청",
+       "url": "https://www.dapa.go.kr"
+      },
+      {
+       "name": "국방전자조달(D2B)",
+       "url": "https://www.d2b.go.kr"
+      },
+      {
+       "name": "국방기술품질원(방산업체 경영분석)",
+       "url": "https://www.dtaq.re.kr"
+      },
+      {
+       "name": "무역안보관리원 Yestrade",
+       "url": "https://www.yestrade.go.kr"
+      },
+      {
+       "name": "나라장터(공공 계약)",
+       "url": "https://www.g2b.go.kr"
+      }
+     ],
+     "note": "본류 레일. 질문의 주어인 조달 당국이 데이터의 주인이다"
+    },
+    {
+     "id": "F11",
+     "name": "ESG 평가·지수 (baseline)",
+     "focus": "제3자 ESG 등급·지수 편입, 공시 기반 평판 baseline",
+     "pillar": "안정성",
+     "indicators": [
+      "RES-03",
+      "RES-06",
+      "ACC-04"
+     ],
+     "sources": [
+      {
+       "name": "DJSI (S&P Global CSA)",
+       "url": "https://www.spglobal.com/esg/csa/"
+      },
+      {
+       "name": "MSCI ESG Ratings",
+       "url": "https://www.msci.com/our-solutions/esg-investing/esg-ratings"
+      },
+      {
+       "name": "Sustainalytics ESG Risk Rating",
+       "url": "https://www.sustainalytics.com/esg-ratings"
+      },
+      {
+       "name": "한국ESG기준원 KCGS",
+       "url": "http://www.cgs.or.kr"
+      }
+     ],
+     "note": "제3자 ESG 평가는 표면 점수(baseline·peer 신호)다. 등급과 지수 편입은 공개, 상세 점수는 상용. 우리 엔진은 이 점수가 움직이기 전의 약신호를 그 아래에서 본다. 등급 하향과 지수 편출은 후행 확정 신호. 기후 전용(CDP)과 사회적 가치 지수는 조달 신뢰와 약하게 닿아 제외했고, 인권·강제노동 위험은 지수가 아니라 인권·안전 축(HRMI·RBA·UFLPA)이 직접 본다"
+    },
+    {
+     "id": "F12",
+     "name": "공공조달·거래 무결",
+     "focus": "부정당업자 제재, 내부거래·일감 몰아주기, 중소기업 확인, 지배구조 공시",
+     "pillar": "적격성",
+     "indicators": [
+      "CMP-09",
+      "ACC-07",
+      "ACC-05"
+     ],
+     "sources": [
+      {
+       "name": "조달청 부정당업자 제재(나라장터)",
+       "url": "https://www.g2b.go.kr"
+      },
+      {
+       "name": "공정거래위 기업집단포털(내부거래)",
+       "url": "https://www.egroup.go.kr"
+      },
+      {
+       "name": "중소기업현황정보시스템(sminfo)",
+       "url": "https://sminfo.mss.go.kr"
+      },
+      {
+       "name": "기업지배구조보고서(KRX KIND)",
+       "url": "https://kind.krx.co.kr"
+      }
+     ],
+     "note": "조달 도메인 고유의 무결 데이터. 부정당업자 지정은 입찰 배제라 적격성 직접 침해. 내부거래 급증은 자금 유출 정황. 중소기업현황은 2~4차 협력사 커버 공백을 메운다. 전부 공개"
+    }
+   ],
+   "axis_gloss": {
+    "책임 구조": "계약 상대방 신뢰. 재무와 소유가 계약 기간을 버티는가",
+    "인권·안전": "차단·중단 리스크. UFLPA 압류와 중대재해가 라인을 세우는가",
+    "규범 준수": "수출 자격. 통제와 제재 위반이 수출길을 막는가",
+    "자원·전략": "납기와 소재 안보. 원산지와 의존이 공급을 끊는가",
+    "사이버 보안": "기밀 보전. 설계와 자격증명이 새는가",
+    "조직문화": "인력·품질 지속. 사람이 남고 품질 문화가 사는가"
+   }
+  }
  },
  "suppliers": [
   {
@@ -36,15 +420,16 @@
      "axis": "책임 구조",
      "score": 80,
      "severity": "직접 침해",
-     "source": "R-MIS",
-     "signal": "R-MIS 6등급, 소유구조 불투명",
+     "source": "OpenDART",
+     "signal": "감사 의견 한정, 소유구조 불투명",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -75,7 +460,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -90,7 +477,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -105,7 +494,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -148,15 +538,16 @@
      "axis": "책임 구조",
      "score": 90,
      "severity": "직접 침해",
-     "source": "R-MIS",
-     "signal": "R-MIS 6등급, 소유구조 불투명",
+     "source": "OpenDART",
+     "signal": "감사 의견 한정, 소유구조 불투명",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -187,7 +578,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -202,7 +595,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -217,7 +612,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -260,15 +656,16 @@
      "axis": "책임 구조",
      "score": 49,
      "severity": "절차 미비",
-     "source": "R-MIS",
-     "signal": "R-MIS 5등급 진입, 실적 급변",
+     "source": "OpenDART",
+     "signal": "매출처 집중 심화, 실적 급변",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -299,7 +696,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -314,7 +713,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -329,7 +730,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -371,15 +773,16 @@
      "axis": "책임 구조",
      "score": 51,
      "severity": "구조 결함",
-     "source": "R-MIS",
-     "signal": "R-MIS 5등급 진입, 실적 급변",
+     "source": "OpenDART",
+     "signal": "매출처 집중 심화, 실적 급변",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -410,7 +813,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -425,7 +830,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -440,7 +847,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -482,15 +890,16 @@
      "axis": "책임 구조",
      "score": 46,
      "severity": "절차 미비",
-     "source": "R-MIS",
-     "signal": "R-MIS 5등급 진입, 실적 급변",
+     "source": "OpenDART",
+     "signal": "매출처 집중 심화, 실적 급변",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -521,7 +930,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -536,7 +947,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -551,7 +964,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -592,15 +1006,16 @@
      "axis": "책임 구조",
      "score": 76,
      "severity": "직접 침해",
-     "source": "R-MIS",
-     "signal": "R-MIS 6등급, 소유구조 불투명",
+     "source": "OpenDART",
+     "signal": "감사 의견 한정, 소유구조 불투명",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -631,7 +1046,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -646,7 +1063,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -661,7 +1080,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -702,15 +1122,16 @@
      "axis": "책임 구조",
      "score": 48,
      "severity": "절차 미비",
-     "source": "R-MIS",
-     "signal": "R-MIS 5등급 진입, 실적 급변",
+     "source": "OpenDART",
+     "signal": "매출처 집중 심화, 실적 급변",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -741,7 +1162,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -756,7 +1179,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -771,7 +1196,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -812,15 +1238,16 @@
      "axis": "책임 구조",
      "score": 46,
      "severity": "절차 미비",
-     "source": "R-MIS",
-     "signal": "R-MIS 5등급 진입, 실적 급변",
+     "source": "OpenDART",
+     "signal": "매출처 집중 심화, 실적 급변",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -851,7 +1278,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -866,7 +1295,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -881,7 +1312,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -921,15 +1353,16 @@
      "axis": "책임 구조",
      "score": 56,
      "severity": "구조 결함",
-     "source": "R-MIS",
-     "signal": "R-MIS 5등급 진입, 실적 급변",
+     "source": "OpenDART",
+     "signal": "매출처 집중 심화, 실적 급변",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -960,7 +1393,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -975,7 +1410,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -990,7 +1427,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -1030,15 +1468,16 @@
      "axis": "책임 구조",
      "score": 61,
      "severity": "구조 결함",
-     "source": "R-MIS",
-     "signal": "R-MIS 6등급, 소유구조 불투명",
+     "source": "OpenDART",
+     "signal": "감사 의견 한정, 소유구조 불투명",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -1069,7 +1508,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -1084,7 +1525,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -1099,7 +1542,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -1139,15 +1583,16 @@
      "axis": "책임 구조",
      "score": 23,
      "severity": "정상",
-     "source": "R-MIS",
-     "signal": "R-MIS 3등급 관찰",
+     "source": "OpenDART",
+     "signal": "공시 안정, 관찰 유지",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -1178,7 +1623,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -1193,7 +1640,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -1208,7 +1657,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -1248,15 +1698,16 @@
      "axis": "책임 구조",
      "score": 15,
      "severity": "정상",
-     "source": "R-MIS",
-     "signal": "R-MIS 3등급 관찰",
+     "source": "OpenDART",
+     "signal": "공시 안정, 관찰 유지",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -1287,7 +1738,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -1302,7 +1755,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -1317,7 +1772,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -1357,15 +1813,16 @@
      "axis": "책임 구조",
      "score": 44,
      "severity": "절차 미비",
-     "source": "R-MIS",
-     "signal": "R-MIS 5등급 진입, 실적 급변",
+     "source": "OpenDART",
+     "signal": "매출처 집중 심화, 실적 급변",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -1396,7 +1853,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -1411,7 +1870,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -1426,7 +1887,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -1466,15 +1928,16 @@
      "axis": "책임 구조",
      "score": 30,
      "severity": "절차 미비",
-     "source": "R-MIS",
-     "signal": "R-MIS 5등급 진입, 실적 급변",
+     "source": "OpenDART",
+     "signal": "매출처 집중 심화, 실적 급변",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -1505,7 +1968,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -1520,7 +1985,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -1535,7 +2002,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -1575,15 +2043,16 @@
      "axis": "책임 구조",
      "score": 21,
      "severity": "정상",
-     "source": "R-MIS",
-     "signal": "R-MIS 3등급 관찰",
+     "source": "OpenDART",
+     "signal": "공시 안정, 관찰 유지",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -1614,7 +2083,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -1629,7 +2100,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -1644,7 +2117,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -1684,15 +2158,16 @@
      "axis": "책임 구조",
      "score": 30,
      "severity": "절차 미비",
-     "source": "R-MIS",
-     "signal": "R-MIS 5등급 진입, 실적 급변",
+     "source": "OpenDART",
+     "signal": "매출처 집중 심화, 실적 급변",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -1723,7 +2198,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -1738,7 +2215,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -1753,7 +2232,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -1793,15 +2273,16 @@
      "axis": "책임 구조",
      "score": 20,
      "severity": "정상",
-     "source": "R-MIS",
-     "signal": "R-MIS 3등급 관찰",
+     "source": "OpenDART",
+     "signal": "공시 안정, 관찰 유지",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -1832,7 +2313,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -1847,7 +2330,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -1862,7 +2347,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -1902,15 +2388,16 @@
      "axis": "책임 구조",
      "score": 3,
      "severity": "정상",
-     "source": "R-MIS",
-     "signal": "R-MIS 3등급 관찰",
+     "source": "OpenDART",
+     "signal": "공시 안정, 관찰 유지",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -1941,7 +2428,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -1956,7 +2445,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -1971,7 +2462,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -2011,15 +2503,16 @@
      "axis": "책임 구조",
      "score": 16,
      "severity": "정상",
-     "source": "R-MIS",
-     "signal": "R-MIS 3등급 관찰",
+     "source": "OpenDART",
+     "signal": "공시 안정, 관찰 유지",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -2050,7 +2543,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -2065,7 +2560,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -2080,7 +2577,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {
@@ -2120,15 +2618,16 @@
      "axis": "책임 구조",
      "score": 21,
      "severity": "정상",
-     "source": "R-MIS",
-     "signal": "R-MIS 3등급 관찰",
+     "source": "OpenDART",
+     "signal": "공시 안정, 관찰 유지",
      "indicators": [
       "ACC-01",
       "ACC-02",
       "ACC-03",
       "ACC-04",
       "ACC-05",
-      "ACC-06"
+      "ACC-06",
+      "ACC-07"
      ]
     },
     {
@@ -2159,7 +2658,9 @@
       "CMP-04",
       "CMP-05",
       "CMP-06",
-      "CMP-07"
+      "CMP-07",
+      "CMP-08",
+      "CMP-09"
      ]
     },
     {
@@ -2174,7 +2675,9 @@
       "RES-03",
       "RES-04",
       "RES-05",
-      "RES-06"
+      "RES-06",
+      "RES-07",
+      "RES-08"
      ]
     },
     {
@@ -2189,7 +2692,8 @@
       "CYB-03",
       "CYB-04",
       "CYB-05",
-      "CYB-06"
+      "CYB-06",
+      "CYB-07"
      ]
     },
     {

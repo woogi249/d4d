@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Argentiel Sentinel · 한화에어로스페이스 혈관형 공급망 트리</title>
+<title>NIKKE · 한화에어로스페이스 혈관형 공급망 트리</title>
 <style>
   :root{
-    --bg:#0a0e14; --panel:#0f1621; --panel2:#0c121b; --panel3:#111a26;
-    --line:#2b3444; --line2:#3a4658;
-    --txt:#d7dee8; --dim:#8a93a3; --muted:#687386;
-    --silver:#c7cdd6; --silver2:#9aa3b2; --cyan:#22d3ee; --cyan2:#155e75;
-    --ok:#22c55e; --mid:#eab308; --high:#f59e0b; --crit:#ef4444;
-    --shadow:0 18px 60px rgba(0,0,0,.34);
+    --bg:#1c1a22; --panel:#26232c; --panel2:#2a2731; --panel3:#26232c;
+    --line:#2a2a32; --line2:#33333c;
+    --txt:#e8e8ee; --dim:#a2a2ae; --muted:#70707c;
+    --silver:#e8e8ee; --silver2:#a2a2ae; --cyan:#f5c518; --cyan2:rgba(245,197,24,0.15);
+    --ok:#4ade80; --mid:#facc15; --high:#f59e0b; --crit:#f87171;
+    --shadow:0 4px 20px rgba(0,0,0,.5);
   }
   *{box-sizing:border-box}
   html{background:var(--bg)}
   body{
     margin:0;
     background:
-      radial-gradient(1100px 560px at 52% -10%, #151f2e 0%, rgba(10,14,20,0) 58%),
-      linear-gradient(180deg, #0a0e14 0%, #081018 100%);
+      radial-gradient(1100px 560px at 52% -10%, rgba(245,197,24,0.05) 0%, rgba(28,26,34,0) 58%),
+      linear-gradient(180deg, #1c1a22 0%, #16141c 100%);
     color:var(--txt);
     font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     font-size:13px;
@@ -59,7 +59,7 @@
     font-size:22px;
     line-height:1.2;
     letter-spacing:.2px;
-    color:#eef2f7;
+    color:#ffffff;
     font-weight:900;
   }
   .header-meta{
@@ -76,7 +76,7 @@
   .sample-badge{
     border:1px solid var(--cyan2);
     color:var(--cyan);
-    background:rgba(34,211,238,.07);
+    background:rgba(245,197,24,.07);
     padding:4px 8px;
     font-size:10.5px;
     letter-spacing:1px;
@@ -91,7 +91,8 @@
     margin:14px 0 12px;
   }
   .metric{
-    background:linear-gradient(180deg, rgba(17,26,38,.96), rgba(12,18,27,.96));
+    transition:transform .18s ease, box-shadow .18s ease;
+    background:linear-gradient(180deg, rgba(32,29,38,.97), rgba(32,29,38,.97));
     border:1px solid var(--line);
     border-radius:8px;
     padding:10px 12px;
@@ -107,7 +108,7 @@
   }
   .metric .value{
     margin-top:7px;
-    color:#f4f7fb;
+    color:#ffffff;
     font-size:24px;
     line-height:1;
     font-weight:900;
@@ -124,50 +125,53 @@
     position:sticky;
     top:0;
     z-index:20;
-    display:grid;
-    grid-template-columns:minmax(260px,.8fr) minmax(460px,1.2fr) minmax(420px,1.1fr);
-    gap:10px;
-    align-items:stretch;
-    padding:10px 0 12px;
-    background:linear-gradient(180deg, rgba(10,14,20,.98), rgba(10,14,20,.88));
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+    padding:8px 0 10px;
+    background:linear-gradient(180deg, rgba(28,26,34,.97) 62%, rgba(28,26,34,.82));
     backdrop-filter:blur(14px);
-    border-bottom:1px solid rgba(43,52,68,.75);
   }
   .control-deck > *{min-width:0}
   .segmented,
   .scenario-set,
   .legend{
-    min-height:46px;
+    min-height:34px;
     display:flex;
     align-items:center;
     flex-wrap:wrap;
-    gap:7px;
-    background:rgba(15,22,33,.92);
+    gap:6px;
+    background:rgba(40,37,46,.85);
     border:1px solid var(--line);
-    border-radius:8px;
-    padding:8px;
+    border-radius:999px;
+    padding:4px 10px;
+    width:auto;
+    flex:0 1 auto;
   }
   .segmented button,
   .scenario-set button{
-    min-height:28px;
+    min-height:22px;
     border:1px solid transparent;
-    border-radius:6px;
-    padding:5px 10px;
-    color:#aeb8c6;
-    background:#0d1620;
+    border-radius:999px;
+    padding:3px 10px;
+    color:#a2a2ae;
+    background:#322f3a;
     font-size:11.5px;
     white-space:nowrap;
   }
+  .metric:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .segmented button:hover,.scenario-set button:hover{color:#fff;border-color:rgba(245,197,24,.5)}
   .segmented button[aria-pressed="true"],
   .scenario-set button[aria-pressed="true"]{
-    color:#071018;
+    color:#2a2731;
     background:var(--cyan);
     border-color:var(--cyan);
     font-weight:800;
   }
   .legend{
     justify-content:flex-start;
-    color:#b8c3d2;
+    color:var(--dim);
     font-size:10.5px;
   }
   .legend-title{
@@ -219,8 +223,8 @@
     min-width:0;
     overflow:hidden;
     background:
-      radial-gradient(580px 360px at 50% 50%, rgba(34,211,238,.075), transparent 64%),
-      linear-gradient(180deg, rgba(15,22,33,.92), rgba(9,15,23,.94));
+      radial-gradient(580px 360px at 50% 50%, rgba(245,197,24,.04), transparent 64%),
+      linear-gradient(180deg, rgba(32,29,38,.97), rgba(32,29,38,.98));
     border:1px solid var(--line);
     border-radius:8px;
     box-shadow:var(--shadow);
@@ -240,7 +244,7 @@
     align-items:center;
     min-height:24px;
     border:1px solid var(--line);
-    background:rgba(8,15,24,.78);
+    background:rgba(40,37,46,.88);
     color:var(--silver2);
     border-radius:6px;
     padding:3px 8px;
@@ -258,54 +262,65 @@
   }
   .ring-guide{
     fill:none;
-    stroke:rgba(154,163,178,.14);
+    stroke:rgba(255,255,255,.10);
     stroke-width:1.2;
     stroke-dasharray:5 9;
   }
   .grid-line{
-    stroke:rgba(43,52,68,.34);
+    stroke:rgba(255,255,255,.15);
     stroke-width:1;
   }
   .sector-label{
-    fill:rgba(199,205,214,.42);
+    fill:rgba(255,255,255,.4);
     font-size:10px;
     letter-spacing:1.3px;
     text-transform:uppercase;
   }
-  .taegeuk-core{
+  .core-disc{
+    fill:#242129;
+    stroke:rgba(245,197,24,.5);
+    stroke-width:1.6;
     filter:url(#softGlow);
   }
+  .core-ring{
+    fill:none;
+    stroke:rgba(245,197,24,.30);
+    stroke-width:1;
+    stroke-dasharray:3 8;
+    transform-origin:600px 380px;
+    animation:coreSpin 26s linear infinite;
+  }
+  .core-ring.r2{stroke-dasharray:2 6;animation-duration:18s;animation-direction:reverse}
+  .core-sweep{
+    transform-origin:600px 380px;
+    animation:coreSpin 5.5s linear infinite;
+  }
+  .core-sweep path{fill:rgba(245,197,24,.20)}
+  .core-dot{fill:var(--cyan)}
+  @keyframes coreSpin{to{transform:rotate(360deg)}}
   .taegeuk-pulse{
     fill:none;
-    stroke:var(--pulse-color, rgba(34,211,238,.7));
-    stroke-width:2.6;
-    opacity:.78;
+    stroke:var(--pulse-color, rgba(245,197,24,.55));
+    stroke-width:1.4;
+    opacity:.5;
     transform-origin:600px 380px;
     animation:corePulse var(--pulse-speed, 2.8s) ease-in-out infinite;
     filter:url(#softGlow);
   }
-  .taegeuk-disc{fill:#1d4ed8}
-  .taegeuk-red{fill:#ef4444}
-  .taegeuk-outline{
-    fill:none;
-    stroke:rgba(34,211,238,.82);
-    stroke-width:1.8;
-    filter:url(#softGlow);
-  }
   .core-label-plate{
-    fill:rgba(8,14,22,.68);
-    stroke:rgba(34,211,238,.26);
+    fill:rgba(40,37,46,.88);
+    stroke:rgba(245,197,24,.26);
     stroke-width:1;
     rx:8;
   }
   .core-caption{
-    fill:#edf5fb;
+    fill:#ffffff;
     font-size:15px;
     font-weight:900;
     letter-spacing:.1px;
   }
   .core-sub{
-    fill:#7f8ba0;
+    fill:#a2a2ae;
     font-size:10px;
     letter-spacing:1.5px;
     text-transform:uppercase;
@@ -342,14 +357,35 @@
   .link-group{
     transition:opacity .16s ease, filter .16s ease;
   }
+  /* ── 위험단계·중요도 차등 강조 ── */
+  .link-group.risk-critical .vessel-base{opacity:.92;animation:critBlink 1.05s ease-in-out infinite}
+  .link-group.risk-critical .vessel-flow{filter:drop-shadow(0 0 5px var(--crit))}
+  .link-group.risk-critical .vessel-halo{animation-duration:.95s}
+  .link-group.risk-warning .vessel-base{opacity:.8}
+  .link-group.risk-warning .vessel-flow{filter:drop-shadow(0 0 3px var(--high))}
+  .link-group.risk-warning .vessel-halo{animation-duration:1.5s}
+  .link-group.risk-caution .vessel-base{opacity:.6}
+  .link-group.risk-observe .vessel-base{opacity:.38}
+  .link-group.risk-observe .vessel-flow{opacity:.5}
+  @keyframes critBlink{0%,100%{opacity:.95}50%{opacity:.42}}
+  .node.risk-critical .node-spof-ring{stroke:var(--crit);animation-duration:.9s;opacity:.85}
+  .node.risk-warning .node-spof-ring{stroke:var(--high);animation-duration:1.5s;opacity:.6}
+  .node.risk-caution .node-spof-ring{stroke:var(--mid);animation-duration:1.9s;opacity:.5}
+  .node.risk-critical .node-shell{animation:shellGlow 1.15s ease-in-out infinite}
+  .node.risk-warning .node-shell{filter:drop-shadow(0 0 4px rgba(245,158,11,.4))}
+  @keyframes shellGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(248,113,113,.35))}50%{filter:drop-shadow(0 0 10px rgba(248,113,113,.85))}}
   .link-group.dimmed-link .vessel-base{opacity:.11}
   .link-group.dimmed-link .vessel-flow{opacity:.04}
   .link-group.dimmed-link .vessel-halo{opacity:.04}
+  /* 흐림 상태에선 점멸/글로우/흐름 애니메이션 정지 — 선택된 혈관만 강조 */
+  .link-group.dimmed-link .vessel-base{animation:none}
+  .link-group.dimmed-link .vessel-flow{animation:none;filter:none}
+  .link-group.dimmed-link .vessel-halo{animation:none}
   .link-group.focused-link .vessel-base,
   .link-group.selected-link .vessel-base{
     opacity:1;
     filter:url(#softGlow);
-    stroke-width:calc(var(--line-width, 4px) + 2px);
+    stroke-width:calc(var(--line-width, 4px) + 0.4px);
   }
   .link-group.focused-link .vessel-flow,
   .link-group.selected-link .vessel-flow{
@@ -375,51 +411,54 @@
   .node.dragging,
   svg.is-dragging .node{cursor:grabbing}
   .node-core rect{
-    fill:#101b26;
-    stroke:rgba(199,205,214,.68);
+    fill:#26232c;
+    stroke:rgba(255,255,255,.18);
     stroke-width:1.2;
     rx:6;
     filter:url(#nodeShadow);
   }
   .node-core.selected rect,
   .node.selected .node-shell{
-    stroke:#f5fbff;
+    stroke:#e8e8ee;
     stroke-width:2.2;
   }
   .node-core text{
-    fill:#eef2f7;
+    fill:#ffffff;
     font-size:13px;
     font-weight:800;
     text-anchor:middle;
     dominant-baseline:middle;
   }
   .node-shell{
-    fill:#111a26;
+    fill:#26232c;
     stroke-width:1.8;
     filter:url(#nodeShadow);
   }
-  .node-mid .node-shell{fill:#0d1721}
-  .node-outer .node-shell{fill:#131b27}
+  .node-mid .node-shell{fill:#2a2731}
+  .node-outer .node-shell{fill:#26232c}
   .node text{
     user-select:none;
   }
   .node-label-bg{
-    fill:rgba(8,14,22,.78);
-    stroke:rgba(43,52,68,.82);
+    fill:rgba(32,29,38,.95);
+    stroke:rgba(255,255,255,.10);
     stroke-width:1;
     rx:5;
   }
   .node-label{
-    fill:#dce5ef;
+    fill:#e8e8ee;
     font-size:11px;
     font-weight:700;
     letter-spacing:0;
   }
   .node-label.sub{
-    fill:#8f9aac;
+    fill:#a2a2ae;
     font-size:9.5px;
     font-weight:600;
   }
+  .node{cursor:pointer}
+  .node .node-shell{transition:filter .15s ease}
+  .node:hover .node-shell{filter:brightness(1.3) drop-shadow(0 0 6px rgba(245,197,24,.35))}
   .node-spof-ring{
     fill:none;
     stroke:var(--crit);
@@ -433,9 +472,9 @@
     position:sticky;
     top:74px;
     min-width:0;
-    background:linear-gradient(180deg, rgba(15,22,33,.98), rgba(12,18,27,.98));
+    background:linear-gradient(180deg, rgba(32,29,38,.98), rgba(32,29,38,.98));
     border:1px solid var(--line);
-    border-top:2px solid var(--silver);
+    border-top:2px solid rgba(255,255,255,.18);
     border-radius:8px;
     box-shadow:var(--shadow);
     overflow:hidden;
@@ -443,7 +482,7 @@
   .inspector-head{
     padding:14px 14px 12px;
     border-bottom:1px solid var(--line);
-    background:rgba(17,26,38,.72);
+    background:rgba(255,255,255,.04);
   }
   .inspector-kicker{
     color:var(--cyan);
@@ -456,7 +495,7 @@
     margin:5px 0 0;
     font-size:18px;
     line-height:1.25;
-    color:#f4f7fb;
+    color:#ffffff;
   }
   .detail-grid{
     display:grid;
@@ -465,7 +504,7 @@
   }
   .detail-row{
     border:1px solid var(--line);
-    background:rgba(12,18,27,.78);
+    background:rgba(32,29,38,.6);
     border-radius:6px;
     padding:9px 10px;
   }
@@ -478,7 +517,7 @@
   }
   .detail-row .v{
     margin-top:4px;
-    color:#cbd5e1;
+    color:#e8e8ee;
     font-size:12px;
   }
   .status-line{
@@ -494,15 +533,15 @@
     padding:2px 7px;
     border-radius:6px;
     border:1px solid var(--line2);
-    background:#0b131d;
-    color:#b8c3d2;
+    background:#2a2731;
+    color:#a2a2ae;
     font-size:10.5px;
     white-space:nowrap;
   }
   .pill b{color:var(--cyan);font-weight:800}
-  .pill.warning{border-color:rgba(245,158,11,.5);color:#fed7aa}
-  .pill.critical{border-color:rgba(239,68,68,.6);color:#fecaca}
-  .pill.ok{border-color:rgba(34,197,94,.5);color:#bbf7d0}
+  .pill.warning{border-color:rgba(245,158,11,.5);color:#b56f00}
+  .pill.critical{border-color:rgba(239,68,68,.6);color:#f87171}
+  .pill.ok{border-color:rgba(34,197,94,.5);color:#15803d}
   .notice{
     margin-top:12px;
     color:var(--dim);
@@ -523,8 +562,8 @@
     to{stroke-dashoffset:-72}
   }
   @keyframes linePulse{
-    0%,100%{opacity:.18;stroke-width:var(--halo-width, 9px)}
-    50%{opacity:.47;stroke-width:calc(var(--halo-width, 9px) + 5px)}
+    0%,100%{opacity:.18;stroke-width:var(--halo-width, 5px)}
+    50%{opacity:.47;stroke-width:calc(var(--halo-width, 5px) + 5px)}
   }
   @keyframes pulse{
     0%,100%{transform:scale(1);opacity:.45}
@@ -569,7 +608,7 @@
 <div class="page">
   <header>
     <div>
-      <div class="ey">Argentiel Sentinel</div>
+      <div class="ey">NIKKE</div>
       <h1>한화에어로스페이스 4대 사업군 · 혈관형 공급망 트리</h1>
     </div>
     <div class="header-meta">
@@ -645,7 +684,7 @@
             </feMerge>
           </filter>
           <filter id="nodeShadow" x="-40%" y="-40%" width="180%" height="180%">
-            <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity=".32"></feDropShadow>
+            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity=".5"></feDropShadow>
           </filter>
           <clipPath id="coreDiscClip">
             <circle cx="600" cy="380" r="86"></circle>
@@ -664,13 +703,11 @@
         <g id="linksLayer"></g>
         <g id="coreLayer">
           <circle id="corePulse" class="taegeuk-pulse" cx="600" cy="380" r="98"></circle>
-          <g class="taegeuk-core" clip-path="url(#coreDiscClip)">
-            <circle class="taegeuk-disc" cx="600" cy="380" r="86"></circle>
-            <rect class="taegeuk-red" x="514" y="294" width="172" height="86"></rect>
-            <circle class="taegeuk-red" cx="557" cy="380" r="43"></circle>
-            <circle class="taegeuk-disc" cx="643" cy="380" r="43"></circle>
-          </g>
-          <circle class="taegeuk-outline" cx="600" cy="380" r="86"></circle>
+          <circle class="core-disc" cx="600" cy="380" r="86"></circle>
+          <circle class="core-ring" cx="600" cy="380" r="64"></circle>
+          <circle class="core-ring r2" cx="600" cy="380" r="42"></circle>
+          <g class="core-sweep"><path d="M600 380 L600 296 A84 84 0 0 1 646 309 Z"></path></g>
+          <circle class="core-dot" cx="600" cy="380" r="3.5"></circle>
           <rect class="core-label-plate" x="496" y="360" width="208" height="52"></rect>
           <text class="core-caption" x="600" y="382" text-anchor="middle">4대 사업군 코어</text>
           <text class="core-sub" x="600" y="402" text-anchor="middle">Hanwha Aerospace</text>
@@ -714,7 +751,7 @@
     <b>데이터 주의:</b> 이 화면의 협력사·공정·위험도는 구현 검증용 샘플입니다. 실제 방산 공급망의 정밀 품목, 수량, 납품 관계는 공개 자료 수준을 넘지 않도록 별도 비공개 데이터로 관리해야 합니다.
   </div>
   <div class="foot">
-    <b>Argentiel Sentinel</b> · flow_chart.html · 순수 HTML/CSS/JS SVG 구현 · 선 굵기=임무중요도 · 색=위험 단계 · 속도=공급 긴급도 · 점선=미검증 OSINT · 맥박=SPOF/병목
+    <b>NIKKE</b> · flow_chart.html · 순수 HTML/CSS/JS SVG 구현 · 선 굵기=임무중요도 · 색=위험 단계 · 속도=공급 긴급도 · 점선=미검증 OSINT · 맥박=SPOF/병목
   </div>
 </div>
 
@@ -891,10 +928,10 @@ const FLOW_DATA = {
 };
 
 const RISK = {
-  observe: { label:"관찰", color:"#22c55e", rank:1 },
-  caution: { label:"주의", color:"#eab308", rank:2 },
+  observe: { label:"관찰", color:"#4ade80", rank:1 },
+  caution: { label:"주의", color:"#facc15", rank:2 },
   warning: { label:"경고", color:"#f59e0b", rank:3 },
-  critical: { label:"긴급", color:"#ef4444", rank:4 }
+  critical: { label:"긴급", color:"#f87171", rank:4 }
 };
 
 const CX = 600;
@@ -963,12 +1000,16 @@ function applyLinkScenario(link) {
   return { ...link, ...override };
 }
 
-function lineWidth(importance) {
-  return 1.5 + (importance || 3) * 1.15;
+function lineWidth(link) {
+  const base = 0.6 + (link.importance || 3) * 0.7;
+  const mult = link.risk === "critical" ? 1.35 : link.risk === "warning" ? 1.15 : 1;
+  return base * mult;
 }
 
-function flowSpeed(velocity) {
-  return `${Math.max(.75, 4.2 - (velocity || 2) * .62)}s`;
+function flowSpeed(link) {
+  const base = Math.max(.75, 4.2 - (link.velocity || 2) * .62);
+  const mult = link.risk === "critical" ? .5 : link.risk === "warning" ? .75 : link.risk === "observe" ? 1.35 : 1;
+  return `${(base * mult).toFixed(2)}s`;
 }
 
 function pathBetween(source, target) {
@@ -1006,11 +1047,11 @@ function renderLinks(nodes) {
     if (!source || !target) return;
 
     const risk = RISK[link.risk] || RISK.observe;
-    const width = lineWidth(link.importance);
+    const width = lineWidth(link);
     const d = pathBetween(source, target);
     const filteringByNode = selectedKind === "node" && selectedId !== "overview";
     const connectedToSelected = filteringByNode && (link.from === selectedId || link.to === selectedId);
-    const classNames = ["link-group"];
+    const classNames = ["link-group", `risk-${link.risk || "observe"}`];
     if (selectedKind === "link" && selectedId === link.id) classNames.push("selected-link");
     if (connectedToSelected) classNames.push("focused-link");
     if (filteringByNode && !connectedToSelected) classNames.push("dimmed-link");
@@ -1025,9 +1066,9 @@ function renderLinks(nodes) {
         class:"vessel-halo",
         d,
         stroke:risk.color,
-        "stroke-width":width + 6
+        "stroke-width":width + 1.5
       });
-      halo.style.setProperty("--halo-width", `${width + 6}px`);
+      halo.style.setProperty("--halo-width", `${width + 1.5}px`);
       group.appendChild(halo);
     }
 
@@ -1043,9 +1084,9 @@ function renderLinks(nodes) {
       class:"vessel-flow",
       d,
       stroke:risk.color,
-      "stroke-width":Math.max(2, width + 1)
+      "stroke-width":Math.max(1.4, width)
     });
-    flow.style.setProperty("--flow-speed", flowSpeed(link.velocity));
+    flow.style.setProperty("--flow-speed", flowSpeed(link));
     group.appendChild(flow);
 
     const hit = svgEl("path", { class:"link-hit", d });
@@ -1074,7 +1115,7 @@ function renderNodes(nodes) {
 function renderCoreNode(node) {
   const risk = RISK[node.risk] || RISK.observe;
   const group = svgEl("g", {
-    class:`node node-core ${selectedKind === "node" && selectedId === node.id ? "selected" : ""} ${dragState && dragState.id === node.id ? "dragging" : ""}`,
+    class:`node node-core risk-${node.risk || "observe"} ${selectedKind === "node" && selectedId === node.id ? "selected" : ""} ${dragState && dragState.id === node.id ? "dragging" : ""}`,
     transform:`translate(${node.x} ${node.y})`,
     role:"button",
     tabindex:"0",
@@ -1106,7 +1147,7 @@ function renderFlowNode(node) {
   const labelX = side * (radius + (node.layer === "outer" ? 17 : 13));
   const anchor = side < 0 ? "end" : "start";
   const group = svgEl("g", {
-    class:`node node-${node.layer} ${selectedKind === "node" && selectedId === node.id ? "selected" : ""} ${dragState && dragState.id === node.id ? "dragging" : ""}`,
+    class:`node node-${node.layer} risk-${node.risk || "observe"} ${selectedKind === "node" && selectedId === node.id ? "selected" : ""} ${dragState && dragState.id === node.id ? "dragging" : ""}`,
     transform:`translate(${node.x.toFixed(1)} ${node.y.toFixed(1)})`,
     role:"button",
     tabindex:"0",
@@ -1250,7 +1291,7 @@ function updateMetrics(links) {
 
   const scenarioPressure = FLOW_DATA.scenarios[activeScenario].pressure || 1;
   const pulseIntensity = Math.min(5, Math.max(1, scenarioPressure + Math.floor(urgent / 7)));
-  const color = pulseIntensity >= 4 ? RISK.critical.color : pulseIntensity >= 3 ? RISK.warning.color : "rgba(34,211,238,.82)";
+  const color = pulseIntensity >= 4 ? RISK.critical.color : pulseIntensity >= 3 ? RISK.warning.color : "rgba(245,197,24,.82)";
   corePulse.style.setProperty("--pulse-color", color);
   corePulse.style.setProperty("--pulse-speed", `${Math.max(.78, 3.1 - pulseIntensity * .38)}s`);
 }

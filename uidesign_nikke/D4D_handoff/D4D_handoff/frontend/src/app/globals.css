@@ -1,0 +1,583 @@
+/* ── Third-party CSS (must precede @tailwind directives per CSS spec) ── */
+@import '@xyflow/react/dist/style.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Font variables are injected by next/font ── */
+
+/* ── NIKKE 다크 디자인 토큰 ──
+   차콜 블랙 위 카나리아 골드(주 액센트). 경보 4색은 리스크에만. */
+:root {
+  /* Pretendard 를 브랜드 지정 서체로. 기존 컴포넌트가 참조하는 --font-syne /
+     --font-ibm-plex-sans 도 Pretendard 로 매핑해 전면 반영. 모노는 데이터 코드용. */
+  --font-pretendard: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-syne: var(--font-pretendard);
+  --font-ibm-plex-sans: var(--font-pretendard);
+
+  /* ── 다크 차콜 팔레트 (Vision 대시보드 레퍼런스 + 카나리아 골드) ──
+     스플래시(골드 배경)와 이어지는 근흑 차콜 콘솔. */
+  --bg-base: #1c1a22;       /* 근흑 (페이지 배경) */
+  --bg-surface: #242129;    /* 카드/패널 */
+  --bg-card: #2a2731;
+  --border-subtle: rgba(255,255,255,0.07); /* 헤어라인(약) */
+  --border-muted: rgba(255,255,255,0.13);  /* 헤어라인 — 셀 테두리 가시성 강화 */
+  --text-primary: #e8e8ee;  /* 주 텍스트 */
+  --text-bright: #ffffff;   /* 강조(가장 밝음) */
+  --text-secondary: #a2a2ae;/* 라벨 */
+  --text-muted: #70707c;    /* 메타 */
+  --accent: #f5c518;        /* 카나리아 골드 — 액센트/라이브 */
+  --signal: #f5c518;
+  /* 실버 메탈릭 그라디언트(브랜드 강조용) */
+  --silver-metal: linear-gradient(150deg, #f3f2ef 0%, #cbc8c0 34%, #9d9a92 62%, #6f6d67 100%);
+  /* 경보 신호등 — 리스크 판정에만, 브랜드 장식 금지 */
+  /* 리스크 4단계 — 신호등(위험=빨강). 다크 배경 가독성 기준 */
+  --risk-critical: #ff6666; /* 긴급 — 빨강 */
+  --risk-high: #f59e0b;     /* 경고 — 주황 */
+  --risk-medium: #eab308;   /* 주의 — 골드 */
+  --risk-clear: #34d399;    /* 관찰 — 초록 */
+  --risk-low: #7b7f8a;      /* 중립/무데이터 */
+}
+
+/* ── Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-pretendard);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 근흑 그라디언트 워시 + 아주 옅은 헤어라인 그리드 */
+  background-image:
+    radial-gradient(1100px 720px at 50% -12%, rgba(245, 197, 24, 0.05) 0%, transparent 58%),
+    radial-gradient(900px 600px at 88% 4%, rgba(255, 255, 255, 0.03) 0%, transparent 55%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 46px);
+}
+
+/* ── 글래스모피즘 유틸리티 (다크 프로스티드 글래스) ──
+   골드 브랜드를 유지한 채 유리 질감·블러·부드러운 테두리·내부 글로우로 세련되게. */
+.glass {
+  background: linear-gradient(160deg, rgba(40, 37, 46, 0.92), rgba(32, 29, 38, 0.82));
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+}
+.glass-soft {
+  background: linear-gradient(160deg, rgba(40, 37, 46, 0.82), rgba(32, 29, 38, 0.68));
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+.glass-hairline {
+  background: rgba(35, 32, 42, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+}
+/* 은은한 골드 오브 (다크 배경 장식) */
+.metal-orb {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, rgba(245,197,24,0.35) 0%, rgba(245,197,24,0.12) 40%, transparent 100%);
+  filter: blur(2px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 스캔라인 오버레이 제거 — 사용하지 않음 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: none;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* ── Custom animations ── */
+
+/* Utility keyframes used in inline styles (not via Tailwind class) */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes row-pulse {
+  0%, 100% { background-color: rgba(239, 68, 68, 0.035); }
+  50%       { background-color: rgba(239, 68, 68, 0.075); }
+}
+
+@keyframes prime-scan {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes node-glow-critical {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.45),
+                0 0 12px rgba(239, 68, 68, 0.3),
+                0 0 30px rgba(239, 68, 68, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.7),
+                0 0 20px rgba(239, 68, 68, 0.55),
+                0 0 50px rgba(239, 68, 68, 0.25);
+  }
+}
+
+@keyframes node-glow-high {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45),
+                0 0 12px rgba(245, 158, 11, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.7),
+                0 0 20px rgba(245, 158, 11, 0.45);
+  }
+}
+
+/* Active-compromise row pulse */
+.row-compromised {
+  animation: row-pulse 3s ease-in-out infinite;
+}
+
+/* 리스트 호버 — 커서 댄 행만 남기고 주변은 흐려짐 */
+.hover-dim > button { transition: opacity 0.2s ease; }
+.hover-dim:hover > button:not(:hover) { opacity: 0.45; }
+
+/* 전역 네비 호버 */
+#fixed-nav a:hover { color: var(--text-bright) !important; }
+
+/* 바 채움 스윕 — 로드 시 왼쪽에서 차오름 */
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.bar-grow {
+  transform-origin: left center;
+  animation: bar-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* 1순위 위험 — 골드 점멸 표시 */
+@keyframes alert-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.12; }
+}
+.alert-blink {
+  animation: alert-blink 1s ease-in-out infinite;
+}
+
+/* Graph node glows */
+.node-glow-critical {
+  animation: node-glow-critical 2.5s ease-in-out infinite;
+}
+.node-glow-high {
+  animation: node-glow-high 3s ease-in-out infinite;
+}
+
+/* ── React Flow overrides (다크) ── */
+.react-flow {
+  background: var(--bg-base);
+}
+
+.react-flow__background {
+  background: var(--bg-base);
+}
+
+/* Active-path edges: thicker, red, animated flow */
+.react-flow__edge.active-path .react-flow__edge-path {
+  stroke: #ff6666 !important;
+  stroke-width: 2.5 !important;
+  filter: drop-shadow(0 0 4px rgba(255, 102, 102, 0.55));
+}
+
+/* Default edges */
+.react-flow__edge-path {
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 1.5;
+}
+
+/* Animated edge dash flow */
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 8 4;
+  animation: edge-flow 1.4s linear infinite;
+}
+
+@keyframes edge-flow {
+  to { stroke-dashoffset: -36; }
+}
+
+/* Node handles — hide them visually, keep them functional */
+.react-flow__handle {
+  background: transparent !important;
+  border: none !important;
+  width: 8px !important;
+  height: 8px !important;
+  min-width: unset !important;
+  min-height: unset !important;
+}
+
+.react-flow__node {
+  border-radius: 0;
+}
+
+/* ── Typography utilities ── */
+.font-display {
+  font-family: var(--font-syne, ui-sans-serif), sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-ibm-plex-mono, ui-monospace), monospace;
+}
+
+/* ── Prose ── */
+.truncate-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   스플래시 (카나리아 골드) — 우측 대시보드 프리뷰가 좌측으로
+   이동·확대되며 콘솔로 꽉 차는 FLIP 전환. (src/app/page.tsx)
+   ═══════════════════════════════════════════════════════════ */
+.splash-root {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding: 34px 52px 30px;
+  background: linear-gradient(135deg, #f0c64a, #dfae2b);
+  color: #141414;
+  overflow: hidden;
+}
+.splash-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.splash-root::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 30% 20%, transparent 55%, rgba(0, 0, 0, 0.14));
+}
+.splash-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.splash-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 46fr 54fr;
+  gap: 48px;
+  align-items: center;
+  min-height: 0;
+  position: relative;
+  z-index: 1;
+}
+.splash-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: rgba(20, 20, 20, 0.55);
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+.splash-chip {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  border: 1.5px solid rgba(20, 20, 20, 0.5);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 600;
+}
+.splash-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  color: rgba(20, 20, 20, 0.78);
+  border-bottom: 2px solid rgba(20, 20, 20, 0.35);
+  padding-bottom: 9px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+.splash-eyebrow .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #141414;
+  animation: splash-blink 1.6s infinite;
+}
+@keyframes splash-blink { 50% { opacity: 0.25; } }
+.splash-h1 {
+  font-size: clamp(38px, 4.6vw, 68px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin-bottom: 26px;
+  word-break: keep-all;
+}
+.splash-h1 .thin {
+  display: block;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  font-size: 0.62em;
+  color: rgba(20, 20, 20, 0.72);
+  margin-bottom: 10px;
+}
+.splash-sub {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 600;
+  color: rgba(20, 20, 20, 0.66);
+  letter-spacing: 0.06em;
+  margin-bottom: 46px;
+}
+.splash-sub::before {
+  content: '';
+  width: 34px;
+  height: 2px;
+  background: rgba(20, 20, 20, 0.5);
+  flex: none;
+}
+.splash-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.splash-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #141414;
+  color: #f0c64a;
+  border: none;
+  border-radius: 999px;
+  padding: 17px 30px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.01em;
+  transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+.splash-cta small {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  opacity: 0.65;
+  font-weight: 600;
+}
+.splash-cta .arr { transition: transform 0.25s; }
+/* 샴페인 시머 — 블랙 필 위 광택 스윕 */
+.splash-cta {
+  position: relative;
+  overflow: hidden;
+}
+.splash-cta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(240, 198, 74, 0.22), transparent);
+  transform: skewX(-18deg);
+  animation: cta-sheen 3.2s ease-in-out infinite;
+}
+@keyframes cta-sheen {
+  0%, 55% { left: -80%; }
+  85%, 100% { left: 130%; }
+}
+.splash-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34); }
+.splash-cta:hover .arr { transform: translateX(4px); }
+.splash-hint {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(20, 20, 20, 0.55);
+}
+.splash-hint kbd {
+  border: 1.5px solid rgba(20, 20, 20, 0.4);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-family: inherit;
+}
+.splash-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #141414;
+}
+.splash-wordmark .mark-chip {
+  background: #141414;
+  border-radius: 8px;
+  padding: 5px 6px;
+  display: flex;
+  align-items: center;
+  line-height: 0;
+}
+.splash-wordmark .wm-name {
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  font-size: 15px;
+  line-height: 1;
+}
+.splash-wordmark .wm-sub {
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 8px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(20, 20, 20, 0.6);
+  line-height: 1;
+  margin-top: 3px;
+}
+/* 우측 슬롯 — 대시보드가 날아 들어가는 자리 */
+.splash-slot {
+  position: relative;
+  width: 100%;
+  justify-self: end;
+  max-width: 940px;
+}
+/* 입장 스태거 */
+.splash-root [data-r] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+body.splash-ready .splash-root [data-r] { opacity: 1; transform: none; }
+body.splash-ready [data-r='1'] { transition-delay: 0.05s; }
+body.splash-ready [data-r='2'] { transition-delay: 0.15s; }
+body.splash-ready [data-r='3'] { transition-delay: 0.25s; }
+body.splash-ready [data-r='4'] { transition-delay: 0.35s; }
+/* 콘솔 진입 시 좌측 카피 플라이아웃 */
+body.splash-entering .splash-root .splash-copy,
+body.splash-entering .splash-root .splash-top,
+body.splash-entering .splash-root .splash-bottom {
+  opacity: 0 !important;
+  transform: translateX(-46px) !important;
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.5, 0, 0.8, 0.4) !important;
+}
+body.splash-entered .splash-root { visibility: hidden; }
+
+/* 대시보드 스테이지 — 풀사이즈 고정, 슬롯으로 균일 스케일 축소 */
+.dash-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  transform-origin: 0 0;
+  transform: translate(var(--tx, 120vw), var(--ty, 20vh)) scale(var(--s, 0.4));
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
+  transition: transform 0.95s cubic-bezier(0.22, 0.85, 0.2, 1),
+    border-radius 0.95s cubic-bezier(0.22, 0.85, 0.2, 1);
+  opacity: 0;
+  background: var(--bg-base);
+}
+body.splash-ready .dash-stage {
+  opacity: 1;
+  transition: transform 0.95s cubic-bezier(0.22, 0.85, 0.2, 1),
+    border-radius 0.95s cubic-bezier(0.22, 0.85, 0.2, 1),
+    opacity 0.8s 0.3s ease;
+}
+body.splash-entering .dash-stage,
+body.splash-entered .dash-stage {
+  transform: none;
+  border-radius: 0;
+}
+body.splash-entered .dash-stage {
+  cursor: default;
+  box-shadow: none;
+}
+/* 진입 전에는 내부 인터랙션(iframe 포함) 차단 */
+.dash-stage .dash-inner { pointer-events: none; height: 100%; }
+body.splash-entered .dash-stage .dash-inner { pointer-events: auto; }
+
+/* 스플래시 동안 전역 네비 숨김 */
+body.splash-hold #fixed-nav {
+  opacity: 0;
+  pointer-events: none;
+}
+#fixed-nav { transition: opacity 0.5s ease 0.6s; }
+
+/* ESC 복귀 힌트 */
+.splash-esc {
+  position: fixed;
+  bottom: 16px;
+  right: 20px;
+  z-index: 30;
+  font-family: var(--font-ibm-plex-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity 0.4s ease 1s;
+  pointer-events: none;
+}
+body.splash-entered .splash-esc { opacity: 0.8; }
+.splash-esc kbd {
+  border: 1px solid var(--border-muted);
+  border-radius: 4px;
+  padding: 2px 6px;
+}

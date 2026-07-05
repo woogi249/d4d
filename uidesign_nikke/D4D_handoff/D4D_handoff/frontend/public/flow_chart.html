@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIKKE · 한화에어로스페이스 혈관형 공급망 트리</title>
+<style>
+  :root{
+    --bg:#1c1a22; --panel:#26232c; --panel2:#2a2731; --panel3:#26232c;
+    --line:#2a2a32; --line2:#33333c;
+    --txt:#e8e8ee; --dim:#a2a2ae; --muted:#70707c;
+    --silver:#e8e8ee; --silver2:#a2a2ae; --cyan:#f5c518; --cyan2:rgba(245,197,24,0.15);
+    --ok:#4ade80; --mid:#facc15; --high:#f59e0b; --crit:#f87171;
+    --shadow:0 4px 20px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 560px at 52% -10%, rgba(245,197,24,0.05) 0%, rgba(28,26,34,0) 58%),
+      linear-gradient(180deg, #1c1a22 0%, #16141c 100%);
+    color:var(--txt);
+    font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:13px;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  button{
+    font:inherit;
+    color:inherit;
+    background:none;
+    border:0;
+    cursor:pointer;
+  }
+  .page{
+    width:min(1560px,100%);
+    margin:0 auto;
+    padding:24px 24px 34px;
+  }
+  header{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:18px;
+    padding:0 0 14px;
+    border-bottom:1px solid var(--line);
+  }
+  header > *{min-width:0}
+  .ey{
+    color:var(--silver);
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    font-weight:800;
+  }
+  h1{
+    margin:2px 0 0;
+    font-size:22px;
+    line-height:1.2;
+    letter-spacing:.2px;
+    color:#ffffff;
+    font-weight:900;
+  }
+  .header-meta{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:8px;
+    color:var(--dim);
+    font-size:11.5px;
+    min-width:0;
+  }
+  .header-meta span:not(.sample-badge){min-width:0;overflow-wrap:anywhere}
+  .sample-badge{
+    border:1px solid var(--cyan2);
+    color:var(--cyan);
+    background:rgba(245,197,24,.07);
+    padding:4px 8px;
+    font-size:10.5px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-weight:800;
+    border-radius:6px;
+  }
+  .summary{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(150px,1fr));
+    gap:10px;
+    margin:14px 0 12px;
+  }
+  .metric{
+    transition:transform .18s ease, box-shadow .18s ease;
+    background:linear-gradient(180deg, rgba(32,29,38,.97), rgba(32,29,38,.97));
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px;
+    min-height:76px;
+  }
+  .metric .label{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    color:var(--dim);
+    font-size:11px;
+  }
+  .metric .value{
+    margin-top:7px;
+    color:#ffffff;
+    font-size:24px;
+    line-height:1;
+    font-weight:900;
+  }
+  .metric .note{
+    margin-top:5px;
+    color:var(--muted);
+    font-size:10.5px;
+  }
+  .metric.urgent{border-color:rgba(239,68,68,.5);box-shadow:0 0 0 1px rgba(239,68,68,.08) inset}
+  .metric.urgent .value{color:var(--crit)}
+  .metric.good .value{color:var(--ok)}
+  .control-deck{
+    position:sticky;
+    top:0;
+    z-index:20;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+    padding:8px 0 10px;
+    background:linear-gradient(180deg, rgba(28,26,34,.97) 62%, rgba(28,26,34,.82));
+    backdrop-filter:blur(14px);
+  }
+  .control-deck > *{min-width:0}
+  .segmented,
+  .scenario-set,
+  .legend{
+    min-height:34px;
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+    background:rgba(40,37,46,.85);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 10px;
+    width:auto;
+    flex:0 1 auto;
+  }
+  .segmented button,
+  .scenario-set button{
+    min-height:22px;
+    border:1px solid transparent;
+    border-radius:999px;
+    padding:3px 10px;
+    color:#a2a2ae;
+    background:#322f3a;
+    font-size:11.5px;
+    white-space:nowrap;
+  }
+  .metric:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .segmented button:hover,.scenario-set button:hover{color:#fff;border-color:rgba(245,197,24,.5)}
+  .segmented button[aria-pressed="true"],
+  .scenario-set button[aria-pressed="true"]{
+    color:#2a2731;
+    background:var(--cyan);
+    border-color:var(--cyan);
+    font-weight:800;
+  }
+  .legend{
+    justify-content:flex-start;
+    color:var(--dim);
+    font-size:10.5px;
+  }
+  .legend-title{
+    color:var(--silver);
+    font-weight:800;
+    letter-spacing:1.8px;
+    text-transform:uppercase;
+    margin-right:2px;
+  }
+  .risk-dot{
+    display:inline-block;
+    width:9px;
+    height:9px;
+    margin-right:4px;
+    border-radius:50%;
+    vertical-align:-1px;
+  }
+  .swatch-line{
+    display:inline-block;
+    width:31px;
+    height:0;
+    margin:0 5px 0 2px;
+    border-top:3px solid var(--silver2);
+    vertical-align:middle;
+  }
+  .swatch-line.thick{border-top-width:6px}
+  .swatch-line.dashed{border-top-style:dashed}
+  .pulse-swatch{
+    display:inline-block;
+    width:12px;
+    height:12px;
+    margin:0 4px 0 2px;
+    border:2px solid var(--crit);
+    border-radius:50%;
+    vertical-align:-3px;
+    animation:pulse 1.35s ease-in-out infinite;
+  }
+  .workspace{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 334px;
+    gap:12px;
+    margin-top:12px;
+    align-items:start;
+    min-width:0;
+  }
+  .chart-shell{
+    position:relative;
+    min-height:760px;
+    min-width:0;
+    overflow:hidden;
+    background:
+      radial-gradient(580px 360px at 50% 50%, rgba(245,197,24,.04), transparent 64%),
+      linear-gradient(180deg, rgba(32,29,38,.97), rgba(32,29,38,.98));
+    border:1px solid var(--line);
+    border-radius:8px;
+    box-shadow:var(--shadow);
+  }
+  .chart-title{
+    position:absolute;
+    left:14px;
+    top:12px;
+    z-index:2;
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    align-items:center;
+  }
+  .chart-title span{
+    display:inline-flex;
+    align-items:center;
+    min-height:24px;
+    border:1px solid var(--line);
+    background:rgba(40,37,46,.88);
+    color:var(--silver2);
+    border-radius:6px;
+    padding:3px 8px;
+    font-size:10.5px;
+  }
+  .chart-title strong{
+    color:var(--cyan);
+    font-weight:800;
+  }
+  svg{
+    display:block;
+    width:100%;
+    height:auto;
+    min-height:760px;
+  }
+  .ring-guide{
+    fill:none;
+    stroke:rgba(255,255,255,.10);
+    stroke-width:1.2;
+    stroke-dasharray:5 9;
+  }
+  .grid-line{
+    stroke:rgba(255,255,255,.15);
+    stroke-width:1;
+  }
+  .sector-label{
+    fill:rgba(255,255,255,.4);
+    font-size:10px;
+    letter-spacing:1.3px;
+    text-transform:uppercase;
+  }
+  .core-disc{
+    fill:#242129;
+    stroke:rgba(245,197,24,.5);
+    stroke-width:1.6;
+    filter:url(#softGlow);
+  }
+  .core-ring{
+    fill:none;
+    stroke:rgba(245,197,24,.30);
+    stroke-width:1;
+    stroke-dasharray:3 8;
+    transform-origin:600px 380px;
+    animation:coreSpin 26s linear infinite;
+  }
+  .core-ring.r2{stroke-dasharray:2 6;animation-duration:18s;animation-direction:reverse}
+  .core-sweep{
+    transform-origin:600px 380px;
+    animation:coreSpin 5.5s linear infinite;
+  }
+  .core-sweep path{fill:rgba(245,197,24,.20)}
+  .core-dot{fill:var(--cyan)}
+  @keyframes coreSpin{to{transform:rotate(360deg)}}
+  .taegeuk-pulse{
+    fill:none;
+    stroke:var(--pulse-color, rgba(245,197,24,.55));
+    stroke-width:1.4;
+    opacity:.5;
+    transform-origin:600px 380px;
+    animation:corePulse var(--pulse-speed, 2.8s) ease-in-out infinite;
+    filter:url(#softGlow);
+  }
+  .core-label-plate{
+    fill:rgba(40,37,46,.88);
+    stroke:rgba(245,197,24,.26);
+    stroke-width:1;
+    rx:8;
+  }
+  .core-caption{
+    fill:#ffffff;
+    font-size:15px;
+    font-weight:900;
+    letter-spacing:.1px;
+  }
+  .core-sub{
+    fill:#a2a2ae;
+    font-size:10px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+  }
+  .vessel-base{
+    fill:none;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    opacity:.66;
+    vector-effect:non-scaling-stroke;
+  }
+  .vessel-base.unverified{
+    stroke-dasharray:6 9;
+    opacity:.58;
+  }
+  .vessel-flow{
+    fill:none;
+    stroke-linecap:round;
+    stroke-dasharray:1 23;
+    stroke-dashoffset:0;
+    opacity:.92;
+    animation:vesselFlow var(--flow-speed, 2.8s) linear infinite;
+    vector-effect:non-scaling-stroke;
+    pointer-events:none;
+  }
+  .vessel-halo{
+    fill:none;
+    stroke-linecap:round;
+    opacity:.28;
+    animation:linePulse 1.6s ease-in-out infinite;
+    vector-effect:non-scaling-stroke;
+    pointer-events:none;
+  }
+  .link-group{
+    transition:opacity .16s ease, filter .16s ease;
+  }
+  /* ── 위험단계·중요도 차등 강조 ── */
+  .link-group.risk-critical .vessel-base{opacity:.92;animation:critBlink 1.05s ease-in-out infinite}
+  .link-group.risk-critical .vessel-flow{filter:drop-shadow(0 0 5px var(--crit))}
+  .link-group.risk-critical .vessel-halo{animation-duration:.95s}
+  .link-group.risk-warning .vessel-base{opacity:.8}
+  .link-group.risk-warning .vessel-flow{filter:drop-shadow(0 0 3px var(--high))}
+  .link-group.risk-warning .vessel-halo{animation-duration:1.5s}
+  .link-group.risk-caution .vessel-base{opacity:.6}
+  .link-group.risk-observe .vessel-base{opacity:.38}
+  .link-group.risk-observe .vessel-flow{opacity:.5}
+  @keyframes critBlink{0%,100%{opacity:.95}50%{opacity:.42}}
+  .node.risk-critical .node-spof-ring{stroke:var(--crit);animation-duration:.9s;opacity:.85}
+  .node.risk-warning .node-spof-ring{stroke:var(--high);animation-duration:1.5s;opacity:.6}
+  .node.risk-caution .node-spof-ring{stroke:var(--mid);animation-duration:1.9s;opacity:.5}
+  .node.risk-critical .node-shell{animation:shellGlow 1.15s ease-in-out infinite}
+  .node.risk-warning .node-shell{filter:drop-shadow(0 0 4px rgba(245,158,11,.4))}
+  @keyframes shellGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(248,113,113,.35))}50%{filter:drop-shadow(0 0 10px rgba(248,113,113,.85))}}
+  .link-group.dimmed-link .vessel-base{opacity:.11}
+  .link-group.dimmed-link .vessel-flow{opacity:.04}
+  .link-group.dimmed-link .vessel-halo{opacity:.04}
+  /* 흐림 상태에선 점멸/글로우/흐름 애니메이션 정지 — 선택된 혈관만 강조 */
+  .link-group.dimmed-link .vessel-base{animation:none}
+  .link-group.dimmed-link .vessel-flow{animation:none;filter:none}
+  .link-group.dimmed-link .vessel-halo{animation:none}
+  .link-group.focused-link .vessel-base,
+  .link-group.selected-link .vessel-base{
+    opacity:1;
+    filter:url(#softGlow);
+    stroke-width:calc(var(--line-width, 4px) + 0.4px);
+  }
+  .link-group.focused-link .vessel-flow,
+  .link-group.selected-link .vessel-flow{
+    opacity:1;
+    filter:url(#softGlow);
+  }
+  .link-group.focused-link .vessel-halo,
+  .link-group.selected-link .vessel-halo{
+    opacity:.58;
+  }
+  .link-hit{
+    fill:none;
+    stroke:transparent;
+    stroke-width:18;
+    pointer-events:stroke;
+  }
+  .node{
+    cursor:grab;
+    outline:none;
+    touch-action:none;
+  }
+  .node:active,
+  .node.dragging,
+  svg.is-dragging .node{cursor:grabbing}
+  .node-core rect{
+    fill:#26232c;
+    stroke:rgba(255,255,255,.18);
+    stroke-width:1.2;
+    rx:6;
+    filter:url(#nodeShadow);
+  }
+  .node-core.selected rect,
+  .node.selected .node-shell{
+    stroke:#e8e8ee;
+    stroke-width:2.2;
+  }
+  .node-core text{
+    fill:#ffffff;
+    font-size:13px;
+    font-weight:800;
+    text-anchor:middle;
+    dominant-baseline:middle;
+  }
+  .node-shell{
+    fill:#26232c;
+    stroke-width:1.8;
+    filter:url(#nodeShadow);
+  }
+  .node-mid .node-shell{fill:#2a2731}
+  .node-outer .node-shell{fill:#26232c}
+  .node text{
+    user-select:none;
+  }
+  .node-label-bg{
+    fill:rgba(32,29,38,.95);
+    stroke:rgba(255,255,255,.10);
+    stroke-width:1;
+    rx:5;
+  }
+  .node-label{
+    fill:#e8e8ee;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0;
+  }
+  .node-label.sub{
+    fill:#a2a2ae;
+    font-size:9.5px;
+    font-weight:600;
+  }
+  .node{cursor:pointer}
+  .node .node-shell{transition:filter .15s ease}
+  .node:hover .node-shell{filter:brightness(1.3) drop-shadow(0 0 6px rgba(245,197,24,.35))}
+  .node-spof-ring{
+    fill:none;
+    stroke:var(--crit);
+    stroke-width:2;
+    opacity:.62;
+    animation:pulse 1.4s ease-in-out infinite;
+    transform-box:fill-box;
+    transform-origin:center;
+  }
+  .inspector{
+    position:sticky;
+    top:74px;
+    min-width:0;
+    background:linear-gradient(180deg, rgba(32,29,38,.98), rgba(32,29,38,.98));
+    border:1px solid var(--line);
+    border-top:2px solid rgba(255,255,255,.18);
+    border-radius:8px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .inspector-head{
+    padding:14px 14px 12px;
+    border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.04);
+  }
+  .inspector-kicker{
+    color:var(--cyan);
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-weight:800;
+  }
+  .inspector h2{
+    margin:5px 0 0;
+    font-size:18px;
+    line-height:1.25;
+    color:#ffffff;
+  }
+  .detail-grid{
+    display:grid;
+    gap:10px;
+    padding:13px 14px 15px;
+  }
+  .detail-row{
+    border:1px solid var(--line);
+    background:rgba(32,29,38,.6);
+    border-radius:6px;
+    padding:9px 10px;
+  }
+  .detail-row .k{
+    color:var(--dim);
+    font-size:10.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    font-weight:800;
+  }
+  .detail-row .v{
+    margin-top:4px;
+    color:#e8e8ee;
+    font-size:12px;
+  }
+  .status-line{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:7px;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    min-height:22px;
+    padding:2px 7px;
+    border-radius:6px;
+    border:1px solid var(--line2);
+    background:#2a2731;
+    color:#a2a2ae;
+    font-size:10.5px;
+    white-space:nowrap;
+  }
+  .pill b{color:var(--cyan);font-weight:800}
+  .pill.warning{border-color:rgba(245,158,11,.5);color:#b56f00}
+  .pill.critical{border-color:rgba(239,68,68,.6);color:#f87171}
+  .pill.ok{border-color:rgba(34,197,94,.5);color:#15803d}
+  .notice{
+    margin-top:12px;
+    color:var(--dim);
+    font-size:11px;
+    border-top:1px solid var(--line);
+    padding-top:10px;
+  }
+  .notice b{color:var(--silver)}
+  .foot{
+    margin-top:12px;
+    color:var(--dim);
+    font-size:11px;
+    border-top:1px solid var(--line);
+    padding-top:10px;
+  }
+  .foot b{color:var(--silver)}
+  @keyframes vesselFlow{
+    to{stroke-dashoffset:-72}
+  }
+  @keyframes linePulse{
+    0%,100%{opacity:.18;stroke-width:var(--halo-width, 5px)}
+    50%{opacity:.47;stroke-width:calc(var(--halo-width, 5px) + 5px)}
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);opacity:.45}
+    50%{transform:scale(1.25);opacity:.9}
+  }
+  @keyframes corePulse{
+    0%,100%{transform:scale(1);opacity:.35}
+    50%{transform:scale(1.075);opacity:.92}
+  }
+  @media (max-width:1240px){
+    .control-deck{grid-template-columns:1fr 1fr}
+    .legend{grid-column:1/-1}
+    .workspace{grid-template-columns:minmax(0,1fr)}
+    .inspector{position:relative;top:auto}
+  }
+  @media (max-width:760px){
+    .page{padding:16px 12px 24px}
+    header{align-items:stretch;flex-direction:column}
+    header > *{width:100%}
+    .header-meta{justify-content:flex-start;width:100%}
+    .header-meta span:not(.sample-badge){flex:1 1 100%}
+    h1{font-size:18px}
+    .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .control-deck{grid-template-columns:1fr;position:relative}
+    .segmented,.scenario-set,.legend{overflow-x:auto}
+    .legend{flex-wrap:nowrap}
+    .legend > span{white-space:nowrap;flex:0 0 auto}
+    .chart-shell{min-height:560px;overflow:auto}
+    .chart-shell svg{width:920px;max-width:none;min-width:920px;min-height:620px}
+    .metric{min-height:68px;padding:9px 10px}
+    .metric .value{font-size:21px}
+  }
+  @media (max-width:620px){
+    .summary{grid-template-columns:1fr}
+  }
+  @media (max-width:460px){
+    .segmented button,.scenario-set button{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="ey">NIKKE</div>
+      <h1>한화에어로스페이스 4대 사업군 · 혈관형 공급망 트리</h1>
+    </div>
+    <div class="header-meta">
+      <span class="sample-badge">Sample / Synthetic</span>
+      <span>공개 가능한 샘플 데이터 · 실제 업체명은 FLOW_DATA 교체</span>
+    </div>
+  </header>
+
+  <section class="summary" aria-label="핵심 공급망 지표">
+    <div class="metric" id="metricSpof">
+      <div class="label"><span>SPOF 경로</span><span>병목</span></div>
+      <div class="value">0</div>
+      <div class="note">단일 실패점 또는 대체불가 노드</div>
+    </div>
+    <div class="metric urgent" id="metricUrgent">
+      <div class="label"><span>긴급 흐름</span><span>속도·위험</span></div>
+      <div class="value">0</div>
+      <div class="note">긴급 단계 또는 고속 공급 압력</div>
+    </div>
+    <div class="metric" id="metricUnverified">
+      <div class="label"><span>미검증 OSINT</span><span>점선</span></div>
+      <div class="value">0</div>
+      <div class="note">공개 첩보만 존재하는 연결</div>
+    </div>
+    <div class="metric good" id="metricAlternate">
+      <div class="label"><span>대체 공급 가능 경로</span><span>회복력</span></div>
+      <div class="value">0</div>
+      <div class="note">샘플상 우회 가능한 연결</div>
+    </div>
+  </section>
+
+  <section class="control-deck" aria-label="차트 제어 및 범례">
+    <div class="segmented" role="group" aria-label="혈관망 전환">
+      <button type="button" data-tab="materials" aria-pressed="true">원자재 혈관망</button>
+      <button type="button" data-tab="companies" aria-pressed="false">기업/가공 혈관망</button>
+    </div>
+    <div class="scenario-set" role="group" aria-label="시나리오">
+      <button type="button" data-scenario="normal" aria-pressed="true">평시</button>
+      <button type="button" data-scenario="rawStop" aria-pressed="false">원자재 중단</button>
+      <button type="button" data-scenario="exportControl" aria-pressed="false">수출통제</button>
+      <button type="button" data-scenario="factoryAccident" aria-pressed="false">공장 사고</button>
+      <button type="button" data-scenario="cyber" aria-pressed="false">사이버/산업보안</button>
+    </div>
+    <div class="legend" aria-label="시각 인코딩 범례">
+      <span class="legend-title">Legend</span>
+      <span><i class="risk-dot" style="background:var(--ok)"></i>관찰</span>
+      <span><i class="risk-dot" style="background:var(--mid)"></i>주의</span>
+      <span><i class="risk-dot" style="background:var(--high)"></i>경고</span>
+      <span><i class="risk-dot" style="background:var(--crit)"></i>긴급</span>
+      <span><i class="swatch-line"></i>중요도 낮음</span>
+      <span><i class="swatch-line thick"></i>중요도 높음</span>
+      <span><i class="swatch-line dashed"></i>미검증</span>
+      <span><i class="pulse-swatch"></i>SPOF/병목</span>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section class="chart-shell" aria-label="혈관형 공급망 SVG 차트">
+      <div class="chart-title">
+        <span><strong id="modeLabel">원자재 혈관망</strong></span>
+        <span id="scenarioLabel">평시</span>
+        <span>외곽 → 가공/모듈 → 4대 사업군</span>
+      </div>
+      <svg id="flowSvg" viewBox="0 0 1200 760" role="img" aria-labelledby="svgTitle svgDesc">
+        <title id="svgTitle">한화에어로스페이스 4대 사업군 혈관형 공급망 트리</title>
+        <desc id="svgDesc">외곽 원자재 또는 협력사 노드가 중간 가공 노드를 거쳐 중앙 4대 사업군으로 유입되는 위험 인코딩 차트입니다.</desc>
+        <defs>
+          <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+            <feMerge>
+              <feMergeNode in="blur"></feMergeNode>
+              <feMergeNode in="SourceGraphic"></feMergeNode>
+            </feMerge>
+          </filter>
+          <filter id="nodeShadow" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity=".5"></feDropShadow>
+          </filter>
+          <clipPath id="coreDiscClip">
+            <circle cx="600" cy="380" r="86"></circle>
+          </clipPath>
+        </defs>
+        <g id="staticLayer">
+          <path class="ring-guide" d="M600 94 C765 95 995 206 1032 350 C1071 501 885 644 600 691 C315 644 129 501 168 350 C205 206 435 95 600 94Z"></path>
+          <path class="ring-guide" d="M600 203 C704 204 849 274 872 368 C897 469 778 566 600 594 C422 566 303 469 328 368 C351 274 496 204 600 203Z"></path>
+          <line class="grid-line" x1="600" y1="96" x2="600" y2="684"></line>
+          <line class="grid-line" x1="168" y1="380" x2="1032" y2="380"></line>
+          <text class="sector-label" x="756" y="210">우주/발사체</text>
+          <text class="sector-label" x="364" y="210">항공엔진</text>
+          <text class="sector-label" x="300" y="570">지상화력체계</text>
+          <text class="sector-label" x="786" y="570">유도무기</text>
+        </g>
+        <g id="linksLayer"></g>
+        <g id="coreLayer">
+          <circle id="corePulse" class="taegeuk-pulse" cx="600" cy="380" r="98"></circle>
+          <circle class="core-disc" cx="600" cy="380" r="86"></circle>
+          <circle class="core-ring" cx="600" cy="380" r="64"></circle>
+          <circle class="core-ring r2" cx="600" cy="380" r="42"></circle>
+          <g class="core-sweep"><path d="M600 380 L600 296 A84 84 0 0 1 646 309 Z"></path></g>
+          <circle class="core-dot" cx="600" cy="380" r="3.5"></circle>
+          <rect class="core-label-plate" x="496" y="360" width="208" height="52"></rect>
+          <text class="core-caption" x="600" y="382" text-anchor="middle">4대 사업군 코어</text>
+          <text class="core-sub" x="600" y="402" text-anchor="middle">Hanwha Aerospace</text>
+        </g>
+        <g id="nodesLayer"></g>
+      </svg>
+    </section>
+
+    <aside class="inspector" aria-label="상세 패널">
+      <div class="inspector-head">
+        <div class="inspector-kicker" id="detailType">선택 노드</div>
+        <h2 id="detailTitle">4대 사업군 코어</h2>
+        <div class="status-line" id="detailStatus"></div>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-row">
+          <div class="k">연결 사업군</div>
+          <div class="v" id="detailUnits">지상화력체계 · 우주/발사체 · 항공엔진 · 유도무기</div>
+        </div>
+        <div class="detail-row">
+          <div class="k">핵심 소재/공정</div>
+          <div class="v" id="detailProcess">원자재, 단조/주조, 열처리, 정밀가공, 복합재, 전장, 추진기관, 센서/제어</div>
+        </div>
+        <div class="detail-row">
+          <div class="k">위험 단계</div>
+          <div class="v" id="detailRisk">시나리오별 중앙 혈류 압력 반영</div>
+        </div>
+        <div class="detail-row">
+          <div class="k">SPOF / 검증 상태</div>
+          <div class="v" id="detailValidation">중앙 코어는 전체 병목 압력을 집계합니다.</div>
+        </div>
+        <div class="detail-row">
+          <div class="k">근거 태그</div>
+          <div class="status-line" id="detailEvidence"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="notice">
+    <b>데이터 주의:</b> 이 화면의 협력사·공정·위험도는 구현 검증용 샘플입니다. 실제 방산 공급망의 정밀 품목, 수량, 납품 관계는 공개 자료 수준을 넘지 않도록 별도 비공개 데이터로 관리해야 합니다.
+  </div>
+  <div class="foot">
+    <b>NIKKE</b> · flow_chart.html · 순수 HTML/CSS/JS SVG 구현 · 선 굵기=임무중요도 · 색=위험 단계 · 속도=공급 긴급도 · 점선=미검증 OSINT · 맥박=SPOF/병목
+  </div>
+</div>
+
+<script>
+const FLOW_DATA = {
+  businessUnits: [
+    {
+      id: "bu-space", name: "우주/발사체", sector: "상단 우측", x: 672, y: 326,
+      risk: "caution", impact: 5, process: "발사체 구조재, 추진기관, 전장/제어", evidence: ["공시", "조달", "OSINT"], verified: true,
+      connectedUnits: ["우주/발사체"]
+    },
+    {
+      id: "bu-engine", name: "항공엔진", sector: "상단 좌측", x: 528, y: 326,
+      risk: "warning", impact: 5, process: "내열합금, 티타늄, 정밀가공, 열처리", evidence: ["공시", "업체제출", "OSINT"], verified: true,
+      connectedUnits: ["항공엔진"]
+    },
+    {
+      id: "bu-ground", name: "지상화력체계", sector: "하단 좌측", x: 528, y: 438,
+      risk: "observe", impact: 4, process: "특수강, 단조/주조, 전장 모듈", evidence: ["조달", "업체제출"], verified: true,
+      connectedUnits: ["지상화력체계"]
+    },
+    {
+      id: "bu-guided", name: "유도무기", sector: "하단 우측", x: 672, y: 438,
+      risk: "warning", impact: 5, process: "센서/제어, 추진제 원료, 전자부품", evidence: ["공시", "OSINT", "조달"], verified: true,
+      connectedUnits: ["유도무기"]
+    }
+  ],
+  materialNodes: [
+    { id:"mat-titanium", name:"티타늄", layer:"outer", angle:302, kind:"원자재", risk:"warning", impact:5, process:"항공엔진 블레이드·발사체 구조재", connectedUnits:["항공엔진","우주/발사체"], evidence:["OSINT","조달","위성"], verified:false, spof:true, alternate:false },
+    { id:"mat-steel", name:"특수강", layer:"outer", angle:238, kind:"원자재", risk:"caution", impact:4, process:"포신·차체·고하중 구조재", connectedUnits:["지상화력체계"], evidence:["업체제출","조달"], verified:true, spof:false, alternate:true },
+    { id:"mat-aluminum", name:"알루미늄 합금", layer:"outer", angle:212, kind:"원자재", risk:"observe", impact:3, process:"경량 구조재·하우징", connectedUnits:["항공엔진","우주/발사체"], evidence:["공시","업체제출"], verified:true, spof:false, alternate:true },
+    { id:"mat-carbon", name:"탄소섬유", layer:"outer", angle:150, kind:"원자재", risk:"caution", impact:4, process:"복합재 동체·노즐·보강재", connectedUnits:["우주/발사체","항공엔진"], evidence:["OSINT","공시"], verified:false, spof:false, alternate:true },
+    { id:"mat-rare", name:"희소금속", layer:"outer", angle:34, kind:"원자재", risk:"warning", impact:5, process:"센서·자석·고온 합금 첨가", connectedUnits:["항공엔진","유도무기"], evidence:["OSINT","조달"], verified:false, spof:true, alternate:false },
+    { id:"mat-electronics", name:"전자부품", layer:"outer", angle:64, kind:"원자재", risk:"warning", impact:5, process:"전장 모듈·제어기·통신부", connectedUnits:["유도무기","지상화력체계","우주/발사체"], evidence:["공시","OSINT","업체제출"], verified:false, spof:true, alternate:false },
+    { id:"mat-propellant", name:"추진제 원료", layer:"outer", angle:118, kind:"원자재", risk:"critical", impact:5, process:"로켓·유도무기 추진계 원료", connectedUnits:["우주/발사체","유도무기"], evidence:["조달","OSINT"], verified:true, spof:true, alternate:false },
+    { id:"mat-chemicals", name:"특수화학물질", layer:"outer", angle:92, kind:"원자재", risk:"caution", impact:4, process:"접착·코팅·고에너지 소재", connectedUnits:["우주/발사체","유도무기"], evidence:["공시","업체제출"], verified:true, spof:false, alternate:true },
+    { id:"proc-forge", name:"단조/주조", layer:"middle", angle:246, kind:"가공", risk:"caution", impact:4, process:"소재 성형·대형 구조재", connectedUnits:["지상화력체계","항공엔진"], evidence:["업체제출","조달"], verified:true, spof:false, alternate:true },
+    { id:"proc-heat", name:"열처리", layer:"middle", angle:288, kind:"가공", risk:"warning", impact:4, process:"내열·강도 확보 공정", connectedUnits:["항공엔진","유도무기"], evidence:["업체제출","OSINT"], verified:false, spof:true, alternate:false },
+    { id:"proc-precision", name:"정밀가공", layer:"middle", angle:322, kind:"가공", risk:"warning", impact:5, process:"엔진·유도부품 정밀 절삭", connectedUnits:["항공엔진","유도무기","우주/발사체"], evidence:["조달","업체제출"], verified:true, spof:true, alternate:false },
+    { id:"proc-composite", name:"복합재 성형", layer:"middle", angle:166, kind:"가공", risk:"caution", impact:4, process:"탄소섬유 적층·성형·경화", connectedUnits:["우주/발사체","항공엔진"], evidence:["OSINT","위성"], verified:false, spof:false, alternate:true },
+    { id:"proc-avionics", name:"전장 모듈", layer:"middle", angle:54, kind:"모듈", risk:"warning", impact:5, process:"전자제어·통신·전력 모듈", connectedUnits:["유도무기","지상화력체계","우주/발사체"], evidence:["공시","OSINT","업체제출"], verified:false, spof:true, alternate:false },
+    { id:"proc-propulsion", name:"추진기관 소재", layer:"middle", angle:118, kind:"소재", risk:"critical", impact:5, process:"고에너지 원료·노즐·연소부 소재", connectedUnits:["우주/발사체","유도무기"], evidence:["조달","공시"], verified:true, spof:true, alternate:false },
+    { id:"proc-sensor", name:"센서/제어", layer:"middle", angle:24, kind:"모듈", risk:"warning", impact:5, process:"탐색기·제어컴퓨터·구동부", connectedUnits:["유도무기","지상화력체계"], evidence:["OSINT","조달"], verified:false, spof:true, alternate:false }
+  ],
+  companyNodes: [
+    { id:"co-ti-raw", name:"가상 티타늄 제련 A", layer:"outer", angle:302, kind:"Tier 2+ 원소재", risk:"warning", impact:5, process:"티타늄 스폰지·잉곳 샘플 공급", connectedUnits:["항공엔진","우주/발사체"], evidence:["OSINT","위성"], verified:false, spof:true, alternate:false },
+    { id:"co-steel-raw", name:"가상 특수강 B", layer:"outer", angle:238, kind:"Tier 2+ 원소재", risk:"caution", impact:4, process:"고강도 특수강 봉재·판재", connectedUnits:["지상화력체계"], evidence:["업체제출","조달"], verified:true, spof:false, alternate:true },
+    { id:"co-al-raw", name:"가상 경량합금 C", layer:"outer", angle:212, kind:"Tier 2+ 원소재", risk:"observe", impact:3, process:"알루미늄 합금 압출·판재", connectedUnits:["우주/발사체","항공엔진"], evidence:["공시","업체제출"], verified:true, spof:false, alternate:true },
+    { id:"co-carbon-raw", name:"가상 복합소재 D", layer:"outer", angle:150, kind:"Tier 2+ 원소재", risk:"caution", impact:4, process:"탄소섬유 프리프레그", connectedUnits:["우주/발사체","항공엔진"], evidence:["OSINT","공시"], verified:false, spof:false, alternate:true },
+    { id:"co-rare-raw", name:"가상 희소금속 E", layer:"outer", angle:34, kind:"Tier 2+ 원소재", risk:"warning", impact:5, process:"희소금속 산화물·합금 첨가제", connectedUnits:["항공엔진","유도무기"], evidence:["OSINT","조달"], verified:false, spof:true, alternate:false },
+    { id:"co-chip-raw", name:"가상 전자부품 F", layer:"outer", angle:64, kind:"Tier 2+ 부품", risk:"warning", impact:5, process:"제어 IC·전력반도체·커넥터", connectedUnits:["유도무기","우주/발사체","지상화력체계"], evidence:["OSINT","업체제출"], verified:false, spof:true, alternate:false },
+    { id:"co-chem-raw", name:"가상 추진화학 G", layer:"outer", angle:118, kind:"Tier 2+ 화학", risk:"critical", impact:5, process:"추진제 전구체·특수 첨가제", connectedUnits:["우주/발사체","유도무기"], evidence:["조달","공시"], verified:true, spof:true, alternate:false },
+    { id:"co-sec-raw", name:"가상 보안장비 H", layer:"outer", angle:92, kind:"Tier 2+ 장비", risk:"caution", impact:4, process:"산업보안 장비·운영 계정", connectedUnits:["유도무기","항공엔진"], evidence:["OSINT","업체제출"], verified:false, spof:false, alternate:true },
+    { id:"co-forge-t1", name:"가상 단조 T1", layer:"middle", angle:246, kind:"Tier 1 가공", risk:"caution", impact:4, process:"단조·주조·대형 소재 성형", connectedUnits:["지상화력체계","항공엔진"], evidence:["업체제출","조달"], verified:true, spof:false, alternate:true },
+    { id:"co-heat-t1", name:"가상 열처리 T1", layer:"middle", angle:288, kind:"Tier 1 가공", risk:"warning", impact:4, process:"진공 열처리·표면처리", connectedUnits:["항공엔진","유도무기"], evidence:["OSINT","업체제출"], verified:false, spof:true, alternate:false },
+    { id:"co-machining-t1", name:"가상 정밀가공 T1", layer:"middle", angle:322, kind:"Tier 1 가공", risk:"warning", impact:5, process:"5축 가공·비파괴검사", connectedUnits:["항공엔진","유도무기","우주/발사체"], evidence:["조달","업체제출"], verified:true, spof:true, alternate:false },
+    { id:"co-composite-t1", name:"가상 복합재 T1", layer:"middle", angle:166, kind:"Tier 1 가공", risk:"caution", impact:4, process:"복합재 적층·오토클레이브", connectedUnits:["우주/발사체","항공엔진"], evidence:["OSINT","위성"], verified:false, spof:false, alternate:true },
+    { id:"co-avionics-t1", name:"가상 전장모듈 T1", layer:"middle", angle:54, kind:"Tier 1 모듈", risk:"warning", impact:5, process:"제어보드·통신·전력 모듈", connectedUnits:["유도무기","우주/발사체","지상화력체계"], evidence:["공시","OSINT"], verified:false, spof:true, alternate:false },
+    { id:"co-propulsion-t1", name:"가상 추진기관 T1", layer:"middle", angle:118, kind:"Tier 1 모듈", risk:"critical", impact:5, process:"추진기관 소재·연소부 모듈", connectedUnits:["우주/발사체","유도무기"], evidence:["조달","공시"], verified:true, spof:true, alternate:false },
+    { id:"co-sensor-t1", name:"가상 센서제어 T1", layer:"middle", angle:24, kind:"Tier 1 모듈", risk:"warning", impact:5, process:"탐색기·제어컴퓨터·액추에이터", connectedUnits:["유도무기","지상화력체계"], evidence:["OSINT","조달"], verified:false, spof:true, alternate:false }
+  ],
+  // Flow routing is controlled here. Change each link's from/to IDs to reroute a vessel.
+  links: {
+    materials: [
+      { id:"m-l01", from:"mat-titanium", to:"proc-heat", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"m-l02", from:"mat-titanium", to:"proc-precision", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"m-l03", from:"mat-steel", to:"proc-forge", importance:4, velocity:2, risk:"caution", verified:true, spof:false, alternate:true },
+      { id:"m-l04", from:"mat-aluminum", to:"proc-precision", importance:3, velocity:2, risk:"observe", verified:true, spof:false, alternate:true },
+      { id:"m-l05", from:"mat-carbon", to:"proc-composite", importance:4, velocity:3, risk:"caution", verified:false, spof:false, alternate:true },
+      { id:"m-l06", from:"mat-rare", to:"proc-sensor", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"m-l07", from:"mat-rare", to:"proc-heat", importance:4, velocity:3, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"m-l08", from:"mat-electronics", to:"proc-avionics", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"m-l09", from:"mat-propellant", to:"proc-propulsion", importance:5, velocity:5, risk:"critical", verified:true, spof:true, alternate:false },
+      { id:"m-l10", from:"mat-chemicals", to:"proc-propulsion", importance:4, velocity:3, risk:"caution", verified:true, spof:false, alternate:true },
+      { id:"m-l11", from:"mat-chemicals", to:"proc-composite", importance:3, velocity:2, risk:"caution", verified:true, spof:false, alternate:true },
+      { id:"m-l12", from:"proc-forge", to:"bu-ground", importance:4, velocity:2, risk:"caution", verified:true, spof:false, alternate:true },
+      { id:"m-l13", from:"proc-forge", to:"bu-engine", importance:3, velocity:2, risk:"caution", verified:true, spof:false, alternate:true },
+      { id:"m-l14", from:"proc-heat", to:"bu-engine", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"m-l15", from:"proc-heat", to:"bu-guided", importance:4, velocity:3, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"m-l16", from:"proc-precision", to:"bu-engine", importance:5, velocity:4, risk:"warning", verified:true, spof:true, alternate:false },
+      { id:"m-l17", from:"proc-precision", to:"bu-guided", importance:5, velocity:4, risk:"warning", verified:true, spof:true, alternate:false },
+      { id:"m-l18", from:"proc-precision", to:"bu-space", importance:4, velocity:3, risk:"caution", verified:true, spof:false, alternate:true },
+      { id:"m-l19", from:"proc-composite", to:"bu-space", importance:4, velocity:3, risk:"caution", verified:false, spof:false, alternate:true },
+      { id:"m-l20", from:"proc-composite", to:"bu-engine", importance:3, velocity:2, risk:"caution", verified:false, spof:false, alternate:true },
+      { id:"m-l21", from:"proc-avionics", to:"bu-guided", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"m-l22", from:"proc-avionics", to:"bu-ground", importance:4, velocity:3, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"m-l23", from:"proc-avionics", to:"bu-space", importance:4, velocity:3, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"m-l24", from:"proc-propulsion", to:"bu-space", importance:5, velocity:5, risk:"critical", verified:true, spof:true, alternate:false },
+      { id:"m-l25", from:"proc-propulsion", to:"bu-guided", importance:5, velocity:5, risk:"critical", verified:true, spof:true, alternate:false },
+      { id:"m-l26", from:"proc-sensor", to:"bu-guided", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"m-l27", from:"proc-sensor", to:"bu-ground", importance:4, velocity:3, risk:"warning", verified:false, spof:true, alternate:false }
+    ],
+    companies: [
+      { id:"c-l01", from:"co-ti-raw", to:"co-heat-t1", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"c-l02", from:"co-ti-raw", to:"co-machining-t1", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"c-l03", from:"co-steel-raw", to:"co-forge-t1", importance:4, velocity:2, risk:"caution", verified:true, spof:false, alternate:true },
+      { id:"c-l04", from:"co-al-raw", to:"co-machining-t1", importance:3, velocity:2, risk:"observe", verified:true, spof:false, alternate:true },
+      { id:"c-l05", from:"co-carbon-raw", to:"co-composite-t1", importance:4, velocity:3, risk:"caution", verified:false, spof:false, alternate:true },
+      { id:"c-l06", from:"co-rare-raw", to:"co-sensor-t1", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"c-l07", from:"co-chip-raw", to:"co-avionics-t1", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"c-l08", from:"co-chem-raw", to:"co-propulsion-t1", importance:5, velocity:5, risk:"critical", verified:true, spof:true, alternate:false },
+      { id:"c-l09", from:"co-sec-raw", to:"co-avionics-t1", importance:4, velocity:3, risk:"caution", verified:false, spof:false, alternate:true },
+      { id:"c-l10", from:"co-sec-raw", to:"co-sensor-t1", importance:3, velocity:3, risk:"caution", verified:false, spof:false, alternate:true },
+      { id:"c-l11", from:"co-forge-t1", to:"bu-ground", importance:4, velocity:2, risk:"caution", verified:true, spof:false, alternate:true },
+      { id:"c-l12", from:"co-forge-t1", to:"bu-engine", importance:3, velocity:2, risk:"caution", verified:true, spof:false, alternate:true },
+      { id:"c-l13", from:"co-heat-t1", to:"bu-engine", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"c-l14", from:"co-heat-t1", to:"bu-guided", importance:4, velocity:3, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"c-l15", from:"co-machining-t1", to:"bu-engine", importance:5, velocity:4, risk:"warning", verified:true, spof:true, alternate:false },
+      { id:"c-l16", from:"co-machining-t1", to:"bu-guided", importance:5, velocity:4, risk:"warning", verified:true, spof:true, alternate:false },
+      { id:"c-l17", from:"co-machining-t1", to:"bu-space", importance:4, velocity:3, risk:"caution", verified:true, spof:false, alternate:true },
+      { id:"c-l18", from:"co-composite-t1", to:"bu-space", importance:4, velocity:3, risk:"caution", verified:false, spof:false, alternate:true },
+      { id:"c-l19", from:"co-composite-t1", to:"bu-engine", importance:3, velocity:2, risk:"caution", verified:false, spof:false, alternate:true },
+      { id:"c-l20", from:"co-avionics-t1", to:"bu-guided", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"c-l21", from:"co-avionics-t1", to:"bu-ground", importance:4, velocity:3, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"c-l22", from:"co-avionics-t1", to:"bu-space", importance:4, velocity:3, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"c-l23", from:"co-propulsion-t1", to:"bu-space", importance:5, velocity:5, risk:"critical", verified:true, spof:true, alternate:false },
+      { id:"c-l24", from:"co-propulsion-t1", to:"bu-guided", importance:5, velocity:5, risk:"critical", verified:true, spof:true, alternate:false },
+      { id:"c-l25", from:"co-sensor-t1", to:"bu-guided", importance:5, velocity:4, risk:"warning", verified:false, spof:true, alternate:false },
+      { id:"c-l26", from:"co-sensor-t1", to:"bu-ground", importance:4, velocity:3, risk:"warning", verified:false, spof:true, alternate:false }
+    ]
+  },
+  scenarios: {
+    normal: {
+      label:"평시", pressure:1, nodeOverrides:{}, linkOverrides:{}
+    },
+    rawStop: {
+      label:"원자재 중단", pressure:4,
+      nodeOverrides:{
+        "mat-titanium":{risk:"critical", velocity:5}, "mat-rare":{risk:"critical", velocity:5}, "mat-propellant":{risk:"critical", velocity:5},
+        "co-ti-raw":{risk:"critical", velocity:5}, "co-rare-raw":{risk:"critical", velocity:5}, "co-chem-raw":{risk:"critical", velocity:5},
+        "proc-propulsion":{risk:"critical"}, "co-propulsion-t1":{risk:"critical"}
+      },
+      linkOverrides:{
+        "m-l01":{risk:"critical", velocity:5}, "m-l02":{risk:"critical", velocity:5}, "m-l06":{risk:"critical", velocity:5}, "m-l09":{risk:"critical", velocity:5},
+        "m-l24":{risk:"critical", velocity:5}, "m-l25":{risk:"critical", velocity:5},
+        "c-l01":{risk:"critical", velocity:5}, "c-l02":{risk:"critical", velocity:5}, "c-l06":{risk:"critical", velocity:5}, "c-l08":{risk:"critical", velocity:5},
+        "c-l23":{risk:"critical", velocity:5}, "c-l24":{risk:"critical", velocity:5}
+      }
+    },
+    exportControl: {
+      label:"수출통제", pressure:3,
+      nodeOverrides:{
+        "mat-electronics":{risk:"critical", velocity:5}, "mat-rare":{risk:"critical", velocity:5}, "proc-avionics":{risk:"critical"},
+        "co-chip-raw":{risk:"critical", velocity:5}, "co-rare-raw":{risk:"critical", velocity:5}, "co-avionics-t1":{risk:"critical"}
+      },
+      linkOverrides:{
+        "m-l06":{risk:"critical", velocity:5}, "m-l08":{risk:"critical", velocity:5}, "m-l21":{risk:"critical", velocity:5}, "m-l23":{risk:"critical", velocity:5},
+        "c-l06":{risk:"critical", velocity:5}, "c-l07":{risk:"critical", velocity:5}, "c-l20":{risk:"critical", velocity:5}, "c-l22":{risk:"critical", velocity:5}
+      }
+    },
+    factoryAccident: {
+      label:"공장 사고", pressure:3,
+      nodeOverrides:{
+        "proc-heat":{risk:"critical", velocity:5}, "proc-precision":{risk:"critical", velocity:5}, "proc-composite":{risk:"warning", velocity:4},
+        "co-heat-t1":{risk:"critical", velocity:5}, "co-machining-t1":{risk:"critical", velocity:5}, "co-composite-t1":{risk:"warning", velocity:4}
+      },
+      linkOverrides:{
+        "m-l14":{risk:"critical", velocity:5}, "m-l15":{risk:"critical", velocity:5}, "m-l16":{risk:"critical", velocity:5}, "m-l17":{risk:"critical", velocity:5},
+        "c-l13":{risk:"critical", velocity:5}, "c-l14":{risk:"critical", velocity:5}, "c-l15":{risk:"critical", velocity:5}, "c-l16":{risk:"critical", velocity:5}
+      }
+    },
+    cyber: {
+      label:"사이버/산업보안", pressure:4,
+      nodeOverrides:{
+        "mat-electronics":{risk:"critical", velocity:5}, "proc-avionics":{risk:"critical", velocity:5}, "proc-sensor":{risk:"critical", velocity:5},
+        "co-chip-raw":{risk:"critical", velocity:5}, "co-sec-raw":{risk:"warning", velocity:4}, "co-avionics-t1":{risk:"critical", velocity:5}, "co-sensor-t1":{risk:"critical", velocity:5}
+      },
+      linkOverrides:{
+        "m-l08":{risk:"critical", velocity:5}, "m-l21":{risk:"critical", velocity:5}, "m-l22":{risk:"critical", velocity:5}, "m-l26":{risk:"critical", velocity:5}, "m-l27":{risk:"critical", velocity:5},
+        "c-l07":{risk:"critical", velocity:5}, "c-l09":{risk:"warning", velocity:4}, "c-l20":{risk:"critical", velocity:5}, "c-l21":{risk:"critical", velocity:5}, "c-l25":{risk:"critical", velocity:5}, "c-l26":{risk:"critical", velocity:5}
+      }
+    }
+  }
+};
+
+const RISK = {
+  observe: { label:"관찰", color:"#4ade80", rank:1 },
+  caution: { label:"주의", color:"#facc15", rank:2 },
+  warning: { label:"경고", color:"#f59e0b", rank:3 },
+  critical: { label:"긴급", color:"#f87171", rank:4 }
+};
+
+const CX = 600;
+const CY = 380;
+const SVG_NS = "http://www.w3.org/2000/svg";
+let activeTab = "materials";
+let activeScenario = "normal";
+let selectedId = "overview";
+let selectedKind = "node";
+let dragState = null;
+const nodePositions = {};
+
+const svg = document.getElementById("flowSvg");
+const linksLayer = document.getElementById("linksLayer");
+const nodesLayer = document.getElementById("nodesLayer");
+const corePulse = document.getElementById("corePulse");
+
+function svgEl(tag, attrs = {}) {
+  const element = document.createElementNS(SVG_NS, tag);
+  Object.entries(attrs).forEach(([key, value]) => {
+    if (value !== undefined && value !== null) element.setAttribute(key, value);
+  });
+  return element;
+}
+
+function radialPoint(angle, layer) {
+  const rad = (angle - 90) * Math.PI / 180;
+  const rx = layer === "outer" ? 440 : 280;
+  const ry = layer === "outer" ? 302 : 194;
+  const topPinch = Math.max(0, -Math.sin(rad)) * 0.12;
+  const lowerLift = Math.max(0, Math.sin(rad)) * 24;
+  return {
+    x: CX + Math.cos(rad) * rx * (1 - topPinch),
+    y: CY + Math.sin(rad) * ry + lowerLift
+  };
+}
+
+function positionedNode(node) {
+  const point = node.x !== undefined && node.y !== undefined
+    ? { x: node.x, y: node.y }
+    : radialPoint(node.angle, node.layer);
+  const override = nodePositions[node.id];
+  return { ...node, x: override ? override.x : point.x, y: override ? override.y : point.y };
+}
+
+function activeNodes() {
+  const source = activeTab === "materials" ? FLOW_DATA.materialNodes : FLOW_DATA.companyNodes;
+  return [...source.map(positionedNode), ...FLOW_DATA.businessUnits.map(positionedNode)];
+}
+
+function nodeMap() {
+  return new Map(activeNodes().map(node => [node.id, applyNodeScenario(node)]));
+}
+
+function currentLinks() {
+  return FLOW_DATA.links[activeTab].map(applyLinkScenario);
+}
+
+function applyNodeScenario(node) {
+  const override = FLOW_DATA.scenarios[activeScenario].nodeOverrides[node.id] || {};
+  return { ...node, ...override };
+}
+
+function applyLinkScenario(link) {
+  const override = FLOW_DATA.scenarios[activeScenario].linkOverrides[link.id] || {};
+  return { ...link, ...override };
+}
+
+function lineWidth(link) {
+  const base = 0.6 + (link.importance || 3) * 0.7;
+  const mult = link.risk === "critical" ? 1.35 : link.risk === "warning" ? 1.15 : 1;
+  return base * mult;
+}
+
+function flowSpeed(link) {
+  const base = Math.max(.75, 4.2 - (link.velocity || 2) * .62);
+  const mult = link.risk === "critical" ? .5 : link.risk === "warning" ? .75 : link.risk === "observe" ? 1.35 : 1;
+  return `${(base * mult).toFixed(2)}s`;
+}
+
+function pathBetween(source, target) {
+  const dx = target.x - source.x;
+  const dy = target.y - source.y;
+  const sourcePull = source.layer === "outer" ? .38 : .44;
+  const targetPull = target.id && target.id.startsWith("bu-") ? .18 : .30;
+  const bend = Math.sign((source.x - CX) || 1) * Math.min(54, Math.abs(dx) * .14);
+  const c1x = source.x + dx * sourcePull - bend;
+  const c1y = source.y + dy * sourcePull;
+  const c2x = target.x - dx * targetPull + bend;
+  const c2y = target.y - dy * targetPull;
+  return `M ${source.x.toFixed(1)} ${source.y.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${target.x.toFixed(1)} ${target.y.toFixed(1)}`;
+}
+
+function splitLabel(name) {
+  if (name.length <= 8) return [name];
+  const delimiters = [" ", "/", "·", "-"];
+  for (const delimiter of delimiters) {
+    if (name.includes(delimiter)) {
+      const parts = name.split(delimiter).filter(Boolean);
+      if (parts.length === 2) return [parts[0] + (delimiter === " " ? "" : delimiter), parts[1]];
+      if (parts.length > 2) return [parts.slice(0, 2).join(delimiter), parts.slice(2).join(delimiter)];
+    }
+  }
+  const cut = Math.ceil(name.length / 2);
+  return [name.slice(0, cut), name.slice(cut)];
+}
+
+function renderLinks(nodes) {
+  linksLayer.replaceChildren();
+  currentLinks().forEach(link => {
+    const source = nodes.get(link.from);
+    const target = nodes.get(link.to);
+    if (!source || !target) return;
+
+    const risk = RISK[link.risk] || RISK.observe;
+    const width = lineWidth(link);
+    const d = pathBetween(source, target);
+    const filteringByNode = selectedKind === "node" && selectedId !== "overview";
+    const connectedToSelected = filteringByNode && (link.from === selectedId || link.to === selectedId);
+    const classNames = ["link-group", `risk-${link.risk || "observe"}`];
+    if (selectedKind === "link" && selectedId === link.id) classNames.push("selected-link");
+    if (connectedToSelected) classNames.push("focused-link");
+    if (filteringByNode && !connectedToSelected) classNames.push("dimmed-link");
+    const group = svgEl("g", {
+      class: classNames.join(" "),
+      "data-link-id": link.id
+    });
+    group.style.setProperty("--line-width", `${width}px`);
+
+    if (link.spof) {
+      const halo = svgEl("path", {
+        class:"vessel-halo",
+        d,
+        stroke:risk.color,
+        "stroke-width":width + 1.5
+      });
+      halo.style.setProperty("--halo-width", `${width + 1.5}px`);
+      group.appendChild(halo);
+    }
+
+    const base = svgEl("path", {
+      class:`vessel-base ${link.verified ? "" : "unverified"}`,
+      d,
+      stroke:risk.color,
+      "stroke-width":width
+    });
+    group.appendChild(base);
+
+    const flow = svgEl("path", {
+      class:"vessel-flow",
+      d,
+      stroke:risk.color,
+      "stroke-width":Math.max(1.4, width)
+    });
+    flow.style.setProperty("--flow-speed", flowSpeed(link));
+    group.appendChild(flow);
+
+    const hit = svgEl("path", { class:"link-hit", d });
+    hit.addEventListener("click", () => {
+      selectedKind = "link";
+      selectedId = link.id;
+      render();
+    });
+    group.appendChild(hit);
+    linksLayer.appendChild(group);
+  });
+}
+
+function renderNodes(nodes) {
+  nodesLayer.replaceChildren();
+  const list = [...nodes.values()].sort((a, b) => {
+    const order = { outer:1, middle:2, undefined:3 };
+    return (order[a.layer] || 3) - (order[b.layer] || 3);
+  });
+  list.forEach(node => {
+    if (node.id.startsWith("bu-")) renderCoreNode(node);
+    else renderFlowNode(node);
+  });
+}
+
+function renderCoreNode(node) {
+  const risk = RISK[node.risk] || RISK.observe;
+  const group = svgEl("g", {
+    class:`node node-core risk-${node.risk || "observe"} ${selectedKind === "node" && selectedId === node.id ? "selected" : ""} ${dragState && dragState.id === node.id ? "dragging" : ""}`,
+    transform:`translate(${node.x} ${node.y})`,
+    role:"button",
+    tabindex:"0",
+    "aria-label":node.name
+  });
+  group.addEventListener("pointerdown", event => startNodeDrag(event, node.id));
+  group.addEventListener("click", () => selectNode(node.id));
+  group.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") selectNode(node.id);
+  });
+  const rect = svgEl("rect", {
+    x:-58, y:-22, width:116, height:44,
+    stroke:risk.color
+  });
+  const text = svgEl("text", { x:0, y:0 });
+  splitLabel(node.name).slice(0, 2).forEach((line, index, lines) => {
+    const tspan = svgEl("tspan", { x:0, dy:index === 0 ? (lines.length > 1 ? "-.35em" : "0") : "1.15em" });
+    tspan.textContent = line;
+    text.appendChild(tspan);
+  });
+  group.append(rect, text);
+  nodesLayer.appendChild(group);
+}
+
+function renderFlowNode(node) {
+  const risk = RISK[node.risk] || RISK.observe;
+  const radius = 10 + (node.impact || 3) * 2.7;
+  const side = node.x < CX ? -1 : 1;
+  const labelX = side * (radius + (node.layer === "outer" ? 17 : 13));
+  const anchor = side < 0 ? "end" : "start";
+  const group = svgEl("g", {
+    class:`node node-${node.layer} risk-${node.risk || "observe"} ${selectedKind === "node" && selectedId === node.id ? "selected" : ""} ${dragState && dragState.id === node.id ? "dragging" : ""}`,
+    transform:`translate(${node.x.toFixed(1)} ${node.y.toFixed(1)})`,
+    role:"button",
+    tabindex:"0",
+    "aria-label":node.name
+  });
+  group.addEventListener("pointerdown", event => startNodeDrag(event, node.id));
+  group.addEventListener("click", () => selectNode(node.id));
+  group.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") selectNode(node.id);
+  });
+
+  if (node.spof) {
+    group.appendChild(svgEl("circle", {
+      class:"node-spof-ring",
+      cx:0, cy:0, r:radius + 5
+    }));
+  }
+  group.appendChild(svgEl("circle", {
+    class:"node-shell",
+    cx:0, cy:0, r:radius,
+    stroke:risk.color
+  }));
+  group.appendChild(svgEl("circle", {
+    cx:0, cy:0, r:Math.max(3, radius * .28),
+    fill:risk.color,
+    opacity:.92
+  }));
+
+  const text = svgEl("text", {
+    class:"node-label",
+    x:labelX,
+    y:-5,
+    "text-anchor":anchor
+  });
+  const lines = splitLabel(node.name).slice(0, 2);
+  lines.forEach((line, index) => {
+    const tspan = svgEl("tspan", { x:labelX, dy:index === 0 ? "0" : "1.15em" });
+    tspan.textContent = line;
+    text.appendChild(tspan);
+  });
+  const sub = svgEl("tspan", {
+    class:"node-label sub",
+    x:labelX,
+    dy:"1.25em"
+  });
+  sub.textContent = node.kind;
+  text.appendChild(sub);
+  group.appendChild(text);
+  nodesLayer.appendChild(group);
+
+  const bbox = text.getBBox();
+  const padX = 7;
+  const bg = svgEl("rect", {
+    class:"node-label-bg",
+    x:bbox.x - padX,
+    y:bbox.y - 4,
+    width:bbox.width + padX * 2,
+    height:bbox.height + 8
+  });
+  group.insertBefore(bg, text);
+}
+
+function selectNode(id) {
+  selectedKind = "node";
+  selectedId = id;
+  render();
+}
+
+function clientToSvgPoint(event) {
+  const point = svg.createSVGPoint();
+  point.x = event.clientX;
+  point.y = event.clientY;
+  const matrix = svg.getScreenCTM();
+  if (!matrix) return { x: CX, y: CY };
+  const converted = point.matrixTransform(matrix.inverse());
+  return { x: converted.x, y: converted.y };
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function startNodeDrag(event, id) {
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+  const node = nodeMap().get(id);
+  if (!node) return;
+  const point = clientToSvgPoint(event);
+  dragState = {
+    id,
+    offsetX: node.x - point.x,
+    offsetY: node.y - point.y
+  };
+  selectedKind = "node";
+  selectedId = id;
+  svg.classList.add("is-dragging");
+  document.addEventListener("pointermove", dragNode);
+  document.addEventListener("pointerup", stopNodeDrag);
+  document.addEventListener("pointercancel", stopNodeDrag);
+  event.preventDefault();
+  render();
+}
+
+function dragNode(event) {
+  if (!dragState) return;
+  const point = clientToSvgPoint(event);
+  nodePositions[dragState.id] = {
+    x: clamp(point.x + dragState.offsetX, 70, 1130),
+    y: clamp(point.y + dragState.offsetY, 70, 690)
+  };
+  event.preventDefault();
+  render();
+}
+
+function stopNodeDrag(event) {
+  if (!dragState) return;
+  document.removeEventListener("pointermove", dragNode);
+  document.removeEventListener("pointerup", stopNodeDrag);
+  document.removeEventListener("pointercancel", stopNodeDrag);
+  dragState = null;
+  svg.classList.remove("is-dragging");
+  if (event) event.preventDefault();
+  render();
+}
+
+function updateMetrics(links) {
+  const nodes = [...nodeMap().values()].filter(node => !node.id.startsWith("bu-"));
+  const spof = links.filter(link => link.spof).length;
+  const urgent = links.filter(link => link.velocity >= 4 || link.risk === "critical").length;
+  const unverifiedIds = new Set();
+  links.forEach(link => {
+    if (!link.verified) unverifiedIds.add(link.id);
+  });
+  nodes.forEach(node => {
+    if (!node.verified) unverifiedIds.add(node.id);
+  });
+  const alternate = links.filter(link => link.alternate).length;
+  setMetric("metricSpof", spof);
+  setMetric("metricUrgent", urgent);
+  setMetric("metricUnverified", unverifiedIds.size);
+  setMetric("metricAlternate", alternate);
+
+  const scenarioPressure = FLOW_DATA.scenarios[activeScenario].pressure || 1;
+  const pulseIntensity = Math.min(5, Math.max(1, scenarioPressure + Math.floor(urgent / 7)));
+  const color = pulseIntensity >= 4 ? RISK.critical.color : pulseIntensity >= 3 ? RISK.warning.color : "rgba(245,197,24,.82)";
+  corePulse.style.setProperty("--pulse-color", color);
+  corePulse.style.setProperty("--pulse-speed", `${Math.max(.78, 3.1 - pulseIntensity * .38)}s`);
+}
+
+function setMetric(id, value) {
+  document.querySelector(`#${id} .value`).textContent = value;
+}
+
+function updateDetails(nodes, links) {
+  document.getElementById("modeLabel").textContent = activeTab === "materials" ? "원자재 혈관망" : "기업/가공 혈관망";
+  document.getElementById("scenarioLabel").textContent = FLOW_DATA.scenarios[activeScenario].label;
+
+  if (selectedKind === "link") {
+    const link = links.find(item => item.id === selectedId);
+    if (link) return updateLinkDetails(link, nodes);
+  }
+  const node = nodes.get(selectedId);
+  if (node) return updateNodeDetails(node);
+  updateOverviewDetails(links);
+}
+
+function updateNodeDetails(node) {
+  const risk = RISK[node.risk] || RISK.observe;
+  document.getElementById("detailType").textContent = node.id.startsWith("bu-") ? "중앙 사업군" : node.kind || "선택 노드";
+  document.getElementById("detailTitle").textContent = node.name;
+  document.getElementById("detailUnits").textContent = (node.connectedUnits || []).join(" · ") || node.name;
+  document.getElementById("detailProcess").textContent = node.process || "샘플 공정 정보 없음";
+  document.getElementById("detailRisk").innerHTML = `<span style="color:${risk.color};font-weight:900">● ${risk.label}</span> · 영향도 ${node.impact || 3}/5`;
+  document.getElementById("detailValidation").textContent = `${node.spof ? "SPOF/병목 후보" : "병목 아님"} · ${node.verified ? "검증 완료" : "미검증 OSINT 포함"} · ${node.alternate ? "대체 경로 있음" : "대체 경로 제한"}`;
+  renderStatus([
+    { label:risk.label, cls:node.risk === "critical" ? "critical" : node.risk === "warning" ? "warning" : "ok" },
+    { label:node.spof ? "SPOF" : "분산 가능", cls:node.spof ? "critical" : "ok" },
+    { label:node.verified ? "검증" : "미검증", cls:node.verified ? "ok" : "warning" }
+  ]);
+  renderEvidence(node.evidence || []);
+}
+
+function updateLinkDetails(link, nodes) {
+  const source = nodes.get(link.from);
+  const target = nodes.get(link.to);
+  const risk = RISK[link.risk] || RISK.observe;
+  document.getElementById("detailType").textContent = "선택 경로";
+  document.getElementById("detailTitle").textContent = `${source ? source.name : link.from} → ${target ? target.name : link.to}`;
+  document.getElementById("detailUnits").textContent = target && target.connectedUnits ? target.connectedUnits.join(" · ") : "연결 사업군 집계";
+  document.getElementById("detailProcess").textContent = `${source && source.process ? source.process : "공급 출발"} → ${target && target.process ? target.process : "중앙 코어"}`;
+  document.getElementById("detailRisk").innerHTML = `<span style="color:${risk.color};font-weight:900">● ${risk.label}</span> · 임무중요도 ${link.importance}/5 · 공급 긴급도 ${link.velocity}/5`;
+  document.getElementById("detailValidation").textContent = `${link.spof ? "SPOF/병목 경로" : "일반 경로"} · ${link.verified ? "검증 완료" : "미검증 OSINT"} · ${link.alternate ? "대체 가능" : "대체 제한"}`;
+  renderStatus([
+    { label:risk.label, cls:link.risk === "critical" ? "critical" : link.risk === "warning" ? "warning" : "ok" },
+    { label:`중요도 ${link.importance}/5`, cls:link.importance >= 5 ? "warning" : "" },
+    { label:`속도 ${link.velocity}/5`, cls:link.velocity >= 5 ? "critical" : link.velocity >= 4 ? "warning" : "" },
+    { label:link.verified ? "검증" : "미검증", cls:link.verified ? "ok" : "warning" }
+  ]);
+  const evidence = [...new Set([...(source && source.evidence ? source.evidence : []), ...(target && target.evidence ? target.evidence : [])])];
+  renderEvidence(evidence);
+}
+
+function updateOverviewDetails(links) {
+  const critical = links.filter(link => link.risk === "critical").length;
+  const warning = links.filter(link => link.risk === "warning").length;
+  document.getElementById("detailType").textContent = "선택 노드";
+  document.getElementById("detailTitle").textContent = "4대 사업군 코어";
+  document.getElementById("detailUnits").textContent = "지상화력체계 · 우주/발사체 · 항공엔진 · 유도무기";
+  document.getElementById("detailProcess").textContent = "원자재, 단조/주조, 열처리, 정밀가공, 복합재 성형, 전장 모듈, 추진기관 소재, 센서/제어";
+  document.getElementById("detailRisk").textContent = `현재 시나리오 기준 긴급 ${critical}개 · 경고 ${warning}개 경로`;
+  document.getElementById("detailValidation").textContent = "중앙 코어는 선택한 혈관망의 병목·검증·대체 가능성을 집계합니다.";
+  renderStatus([
+    { label:FLOW_DATA.scenarios[activeScenario].label, cls:critical > 0 ? "critical" : warning > 0 ? "warning" : "ok" },
+    { label:activeTab === "materials" ? "원자재" : "기업/가공", cls:"" },
+    { label:"샘플 데이터", cls:"warning" }
+  ]);
+  renderEvidence(["OSINT","업체제출","공시","조달","위성"]);
+}
+
+function renderStatus(items) {
+  const container = document.getElementById("detailStatus");
+  container.replaceChildren();
+  items.forEach(item => {
+    const pill = document.createElement("span");
+    pill.className = `pill ${item.cls || ""}`;
+    pill.textContent = item.label;
+    container.appendChild(pill);
+  });
+}
+
+function renderEvidence(tags) {
+  const container = document.getElementById("detailEvidence");
+  container.replaceChildren();
+  tags.forEach(tag => {
+    const pill = document.createElement("span");
+    pill.className = "pill";
+    pill.innerHTML = `<b>#</b>${tag}`;
+    container.appendChild(pill);
+  });
+}
+
+function render() {
+  const nodes = nodeMap();
+  const links = currentLinks();
+  renderLinks(nodes);
+  renderNodes(nodes);
+  updateMetrics(links);
+  updateDetails(nodes, links);
+}
+
+document.querySelectorAll("[data-tab]").forEach(button => {
+  button.addEventListener("click", () => {
+    activeTab = button.dataset.tab;
+    selectedId = "overview";
+    selectedKind = "node";
+    document.querySelectorAll("[data-tab]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    render();
+  });
+});
+
+document.querySelectorAll("[data-scenario]").forEach(button => {
+  button.addEventListener("click", () => {
+    activeScenario = button.dataset.scenario;
+    document.querySelectorAll("[data-scenario]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>

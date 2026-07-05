@@ -1,0 +1,20 @@
+observation_id,company_id,observation_type,value,source_id,evidence_text,confidence,verification_status
+PPO-0002,CMP-0018,capability,"special steels, special alloys, forged products, 1.2 million ton annual steelmaking capacity",SRC-0012,"SeAH CSS official introduction states it produces special steels, special alloys, and forged products with 1.2 million tons of annual steelmaking capacity.",4,confirmed
+PPO-0003,CMP-0022,research_center,KIMS-Hanwha joint research center for aircraft engine core materials,SRC-0013,KIMS press release states the joint center will localize core materials for aircraft engines.,5,confirmed
+PPO-0001,CMP-0013,business_scope,investment casting and aircraft engine parts,SRC-0011,Korea Lost-Wax official history page describes precision casting and aircraft engine parts business context.,4,partial
+PPO-0004,CMP-0019,accreditation_registry,IECEE registry identifies KTL and KOLAS accreditation,SRC-0014,IECEE registry page lists Korea Testing Laboratory and shows KOLAS accreditation.,4,partial
+PPO-0005,CMP-0005,platform_context,FA-50 has been deployed and operated by ROKAF since 2013,SRC-0010,KAI FA-50 official page states the aircraft has been deployed and operated in the Republic of Korea Air Force since 2013.,4,confirmed
+PPO-GF-0101,CMP-0102,applied_model,K9 and K55A1 howitzer armament,SRC-GF-0005,Hyundai WIA official page lists K9/K55A1 artillery products.,4,partial
+PPO-GF-0102,CMP-0103,applied_model,MT881 engine applied to K-9 and K-10,SRC-GF-0006,STX official MT881 page lists K-9 and K-10 as applied equipment.,4,confirmed
+PPO-GF-0103,CMP-0105,applied_model,K9 gun/turret drive and hydropneumatic suspension,SRC-GF-0009,MNC official page lists K9 drive system and suspension products.,4,partial
+PPO-GF-0104,CMP-0106,material_context,K9 armor steel,SRC-GF-0010,POSCO newsroom describes K9 armor steel application.,4,partial
+PPO-GF-0105,CMP-0107,applied_model,Export Chunmoo add-on armor,SRC-GF-0011,Samyang Comtech official page lists add-on plates for export Chunmoo.,4,partial
+PPO-GF-0106,CMP-0114,localization_partner,Homar-K launcher production and K9/Krab cooperation,SRC-GF-0019,HSW official release describes increased cooperation with Hanwha Aerospace.,5,confirmed
+PPO-GF-0107,CMP-0115,localization_partner,Homar-K vehicle/chassis partner context,SRC-GF-0018,Hanwha Aerospace Europe page names Jelcz in Homar-K EC3 agreement context.,5,confirmed
+PPO-GM-0201,CMP-0122,technology_dependency,BAE anti-jamming GPS for Hanwha Deep Strike Capability,SRC-GM-0011,Hanwha official release says BAE anti-jamming GPS will be integrated into guided weapons.,5,confirmed
+PPO-GM-0202,CMP-0112,localization_partner,CGR-080 guided missile JV and technology transfer in Poland,SRC-GM-0003,Hanwha official release says Hanwha and WB Group signed a JV agreement for CGR-080 local production.,5,confirmed
+PPO-GM-0203,CMP-0121,guided_weapon_portfolio,"Cheongung, long-range SAM, 130mm guided rocket, KGGB, Hae-gung and Hae-sung",SRC-GM-0007,LIG official guided weapons page lists multiple guided weapon products.,4,partial
+PPO-GM-0204,CMP-0101,radar_dependency,L-SAM and M-SAM multi-function radar,SRC-GM-0006,Hanwha Systems official page describes L-SAM MFR and M-SAM MFR.,4,confirmed
+PPO-GM-0205,CMP-0108,warhead_candidate,Cheongeom warhead preferred-bidder evidence,SRC-GM-0014,Yonhap report quoting DAPA identifies Poongsan for the LAH air-to-ground missile warhead.,3,needs_review
+PPO-GM-0206,CMP-0005,platform_context,LAH platform has air-to-ground guided missile payload capability,SRC-GM-0016,KAI official LAH page lists air-to-ground guided missile armament capability.,4,confirmed
+PPO-GM-0207,CMP-0123,testing_certification,WITU joint qualification testing for ammunition and propellants,SRC-GM-0018,WITU cooperation source describes joint qualification testing and life-cycle research.,3,partial

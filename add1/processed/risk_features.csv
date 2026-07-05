@@ -1,0 +1,29 @@
+company_id,program_id,part_id,material_id,criticality_score,substitutability_score,customer_concentration_score,material_volatility_score,certification_dependency_score,geo_exposure_score,evidence_coverage_score,overall_priority,source_id,notes
+CMP-0001,PRG-0001,,,5,5,4,4,4,3,5,5,SRC-0001,"Anchor exposure to P&W GTF RSP; 2026 Q1 backlog is KRW 11,354,087 million and contract lifecycle runs to 2060."
+CMP-0003,PRG-0003,PRT-0015,,4,4,3,3,4,3,5,4,SRC-0001,GE9X/LEAP long-term contract and high-value engine parts.
+CMP-0004,PRG-0010,PRT-0018,,5,5,3,3,5,3,4,4,SRC-0001,Rolls-Royce Trent turbine seal segment contract is long-duration and hot-section related.
+CMP-0005,PRG-0005,PRT-0014,,4,4,3,2,3,2,5,4,SRC-0001,T-50 family GE F404 engine supply contract with defense relevance.
+CMP-0018,PRG-0001,,MAT-0001,5,5,3,5,5,2,5,5,SRC-0004,Waspaloy for P&W GTF is high-criticality material with qualification dependency.
+CMP-0013,,PRT-0013,MAT-0007,5,5,2,5,5,2,5,5,SRC-0004,Single-crystal turbine blade/high-temperature part development partner.
+CMP-0015,,PRT-0013,MAT-0007,5,5,2,5,5,2,4,4,SRC-0004,Turbine blade/high-temperature part development partner; site/certification scope needs review.
+CMP-0016,,PRT-0013,MAT-0007,5,5,2,5,5,2,4,4,SRC-0004,Turbine blade/high-temperature part development partner; site/certification scope needs review.
+CMP-0017,,PRT-0012,MAT-0006,4,4,2,3,5,2,4,4,SRC-0004,Coating-material partner; exact OEM supply scope needs confirmation.
+CMP-0007,,PRT-0011,MAT-0009,3,3,2,3,3,3,5,3,SRC-0001,Major named purchase source; exact item mix requires follow-up.
+CMP-0008,,PRT-0011,MAT-0009,4,4,2,4,4,3,5,4,SRC-0001,Major named purchase source; likely specialized aerospace component/material supplier.
+CMP-0009,,PRT-0011,MAT-0009,4,4,2,4,4,3,5,4,SRC-0001,Major named purchase source; forging bottleneck relevance.
+CMP-0006,PRG-0006,PRT-0020,,5,5,4,3,4,2,5,5,SRC-0001,KF-21 engine first-production and remaining engine contracts are large defense-program exposures.
+CMP-0004,PRG-0010,PRT-0018,,5,5,3,3,5,3,4,4,SRC-0001,Rolls-Royce Trent turbine seal segment contract is long-duration and hot-section related.
+CMP-0103,PRG-0101,PRT-0102,,5,5,3,3,4,2,4,5,SRC-GF-0006,K9/K10 engine dependency based on STX applied-equipment evidence.
+CMP-0102,PRG-0101,PRT-0101,,5,4,3,2,4,2,4,4,SRC-GF-0005,K9 armament applied-model evidence from Hyundai WIA.
+CMP-0105,PRG-0101,PRT-0104,,4,4,3,2,4,2,4,4,SRC-GF-0009,K9 drive system and suspension supplier candidate.
+CMP-0106,PRG-0101,PRT-0106,MAT-0101,4,4,3,4,3,2,4,4,SRC-GF-0010,Armor steel material exposure candidate.
+CMP-0108,PRG-0101,PRT-0116,MAT-0103,4,4,2,4,4,2,3,4,SRC-GF-0012,155mm projectile capability; direct supply edge needs confirmation.
+CMP-0113,PRG-0104,PRT-0109,,5,5,4,3,5,4,5,5,SRC-GF-0017,Homar-K CGR-080 Polish production JV is a high-priority localization node.
+CMP-0114,PRG-0104,PRT-0111,,5,4,4,3,5,4,5,5,SRC-GF-0019,HSW is a confirmed Homar-K localization partner.
+CMP-0122,PRG-0201,PRT-0203,MAT-0203,5,5,3,3,5,4,5,5,SRC-GM-0011,Anti-jamming GPS is a high-criticality guidance dependency for Deep Strike Capability.
+CMP-0113,PRG-0202,PRT-0201,,5,5,4,3,5,4,5,5,SRC-GM-0002,Hanwha WB Advanced System is the confirmed Polish CGR-080 production vehicle.
+CMP-0101,PRG-0204,PRT-0205,,5,5,3,2,5,2,4,5,SRC-GM-0006,Hanwha Systems MFR is a critical sensor dependency for L-SAM/M-SAM.
+CMP-0121,PRG-0205,PRT-0210,,5,5,3,3,5,2,3,4,SRC-GM-0014,LIG guidance/seeker role for Cheongeom is based on historical preferred-bidder evidence and needs current confirmation.
+CMP-0108,PRG-0205,PRT-0211,MAT-0202,4,4,2,4,4,2,3,4,SRC-GM-0014,Poongsan warhead role for Cheongeom is based on historical preferred-bidder evidence and needs current confirmation.
+CMP-0123,PRG-0201,PRT-0202,MAT-0201,3,3,3,4,5,4,3,4,SRC-GM-0018,WITU is a certification/testing dependency for local ammunition and propellant ecosystem.
+CMP-0124,PRG-0203,PRT-0214,,4,4,2,3,4,2,2,3,SRC-GM-0008,Kia vehicle platform relationship is an evidence gap and should not be treated as confirmed.

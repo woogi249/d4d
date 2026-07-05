@@ -1,0 +1,7 @@
+cert_id,company_id,site_id,certification_name,scope,valid_from,valid_to,source_id,evidence_text,confidence,verification_status
+CRT-0001,CMP-0013,,NADCAP,"International special-process certification referenced for turbine blade and high-temperature-part work.",,,,SRC-0004,5,partial
+CRT-0002,CMP-0013,,KOLAS,"Testing/calibration accreditation referenced in localization press release context.",,,,SRC-0004,5,partial
+CRT-0003,CMP-0015,,NADCAP,"International certification referenced for domestic precision casting partners as a group; company-specific scope needs confirmation.",,,,SRC-0004,3,needs_review
+CRT-0004,CMP-0016,,NADCAP,"International certification referenced for domestic precision casting partners as a group; company-specific scope needs confirmation.",,,,SRC-0004,3,needs_review
+CRT-0005,CMP-0019,,KOLAS,"Testing institution; exact aerospace engine testing scope needs confirmation.",,,,SRC-0004,4,partial
+CRT-0006,CMP-0020,,KOLAS,"Testing institution; exact aerospace engine testing scope needs confirmation.",,,,SRC-0004,4,partial

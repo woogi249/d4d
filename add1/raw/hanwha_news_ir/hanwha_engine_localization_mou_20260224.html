@@ -1,0 +1,731 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  
+<script src="/assets/js/util/mobile-detect.min.js"></script>
+<script>
+	const md = new MobileDetect(window.navigator.userAgent)
+	const isMobile = md.mobile()
+	const isDesktop	= !isMobile;
+</script>
+<script>
+	let	host	= location.host,
+		sub		= host.replace(/\..+/gi, "");
+
+	let	isPSite	= false,
+		isMSite = false;
+
+	switch(sub) {
+		case "hdm"  :	isPSite = false;	isMSite = !isPSite;		host = host.replace(/^hdm\./i   , "hdw\.");	    break;
+		case "m"    :	isPSite = false;	isMSite = !isPSite;		host = host.replace(/^m\./i     , "www\.");     break;
+		case "hdw"  :	isPSite = true;		isMSite = !isPSite;		host = host.replace(/^hdw\./i   , "hdm\.");	    break;
+		case "www"  :	isPSite = true;		isMSite = !isPSite;		host = host.replace(/^www\./i   , "m\.");	    break;
+	}
+	let	goToWeb	= isMSite && !isMobile,		    
+		goToMob = isPSite && isMobile,			
+		http	= location.protocol,
+		path	= location.pathname,
+		param	= location.search;
+	if( goToWeb || goToMob ) top.location.href = http + "//" + host + path + param;
+</script>
+  
+
+
+
+
+
+	
+	
+	
+
+
+
+
+
+
+
+<title>뉴스룸 | 한화에어로스페이스</title>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+
+
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+
+<meta name="keywords" content="한화에어로스페이스, hanwha aerospace, 한화디펜스, hanwha defense, 한화, 누리호, 나로호, 우주발사체, 위성서비스, 방산기업, 무기체계, 국방로봇, k9, 레드백, redback, 한화에어로스페이스 소식, 한화에어로스페이스 페이스북, 한화에어로스페이스 유튜브, 한화에어로스페이스 보도자료, 한화에어로스페이스 링크드인">
+<meta name="description" content="한화에어로스페이스의 다양한 소식을 만나보세요.">
+
+
+<!-- facebook -->
+<meta property="og:title" content="뉴스룸 | 한화에어로스페이스">
+<meta property="og:description" content="한화에어로스페이스의 다양한 소식을 만나보세요.">
+<!-- 2023.09.08 뉴스룸 각 게시글 별 다른 공유 이미지 보여주기 -->
+
+
+
+	
+		
+			<meta property="og:image" content="https://m.hanwhaaerospace.com/files/imageView.do?id=53cdf772-27eb-448a-9b4f-dba3a3dff1cc">
+		
+	
+	
+
+<meta property="og:type" content="website">
+
+<!-- naver -->
+<meta name="naver-site-verification" content="12f412ec27846b462535d4eb69fd33e973dd7514"/>
+  
+  <link rel="shortcut icon" href="/assets/content/favicon.ico" />
+
+  <!-- [TODO ] webfont : 추후 라이브에서 사용가능한지 체크 필요 -->
+  <link rel="stylesheet" href="https://use.typekit.net/blh6uew.css">
+
+  
+    
+      <link href="/assets/bundle/css/media.css?v=250401" rel="stylesheet"/>
+    
+    
+  
+
+  <script>
+    document.documentElement.style.setProperty('--cover-height', window.innerHeight+'px');
+  </script>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2S4E1VZ3DW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-2S4E1VZ3DW');
+  </script>
+  <!-- // Global site tag (gtag.js) - Google Analytics -->
+
+  <script>
+    let lang = "kor"
+    function setTagging(eventName, param ) {
+      const eName = lang === 'eng' ? eventName + '_eng' : eventName
+      gtag('event', eName)
+    }
+  </script>
+  <script src="/assets/js/translate/common.js?v=250401"></script>
+</head>
+<body>
+
+  <header class="header light down" id="header">
+    <div class="header-inner">
+      <div class="header--logo" id="headerSwitchBtn">
+        <a onclick="setTagging('m_gnb_home')" href="/kor/index.do" class="home" data-cursor="click">
+          <span class="a11y">한화 로고</span>
+        </a>
+      </div>
+
+      <div class="menu menu--lang btn3-en">
+        <a onclick="setTagging('m_gnb_language')" href="#" class="menu__region is-active" data-cursor="click">KOR</a>
+        <span class="bar"></span>
+        <a onclick="setTagging('m_gnb_language')" href="#" class="menu__region" data-cursor="click">ENG</a>
+      </div>
+
+      <div class="menu btn1-en">
+        <a href="#" onclick="setTagging('m_gnb_allmenu')" class="menu__hamburger init" data-cursor="click">
+          <span class="a11y">메뉴</span>
+          <div class="icon">
+            <svg id="menu-top" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+              <g transform="translate(-989 -89)">
+                <g transform="translate(989 89)">
+                  <rect data-name="rect" width="22" height="22" opacity="0"/>
+                  <g data-name="menu" transform="translate(-379.5 -33.25)">
+                    <path data-name="menu-top" d="M20,.75H0V-.75H20Z" fill="#fff" transform="translate(380.5 44.25)"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <svg id="menu-mid" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+              <g transform="translate(-989 -89)">
+                <g transform="translate(989 89)">
+                  <rect data-name="rect" width="22" height="22" opacity="0"/>
+                  <g data-name="menu" transform="translate(-379.5 -33.25)">
+                    <path data-name="menu-mid" d="M20,.75H0V-.75H20Z" fill="#fff" transform="translate(380.5 44.25)"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <svg id="menu-bot" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+              <g transform="translate(-989 -89)">
+                <g transform="translate(989 89)">
+                  <rect data-name="rect" width="22" height="22" opacity="0"/>
+                  <g data-name="menu" transform="translate(-379.5 -33.25)">
+                    <path data-name="menu-bot" d="M20,.75H0V-.75H20Z" fill="#fff" transform="translate(380.5 44.25)"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+    <div class="nav-map pb-b2">
+
+      <div class="nav-map__wrap">
+        <div class="nav-map__inner">
+          <ul class="nm">
+            <!-- Who We Are -->
+            <li class="nm__menu">
+              <a onclick="setTagging('m_gnb_whoweare')" class="nm__d1-link" href="#" data-cursor="click"><span>Who We Are</span><i></i></a>
+              <div class="nm__wrap">
+                <ul class="nm__list">
+                  <li class="nm__item btn1-kr">
+                    <a onclick="setTagging('m_gnb_about')" class="nm__link btn1-kr" href="/kor/whoweare/about.do" data-cursor="click" target-page="about" data-trn-key="common-02">기업 소개</a>
+                  </li>
+                  <li class="nm__item btn1-kr">
+                    <a onclick="setTagging('m_gnb_history')" class="nm__link btn1-kr" href="/kor/whoweare/history.do" data-cursor="click" target-page="history" data-trn-key="common-03">연혁</a>
+                  </li>
+                  <li class="nm__item btn1-kr has-sub">
+                    <a onclick="setTagging('m_gnb_location')" class="nm__link btn1-kr" href="/kor/whoweare/location/domestic.do" data-cursor="click" target-page="location" data-trn-key="common-04">사업장 소개</a>
+                    <ul class="nm__sub btn3-kr">
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_location_domestic')" class="nm__sub-link" href="/kor/whoweare/location/domestic.do" data-cursor="click" target-page="domestic" data-sub="0" data-trn-key="common-05">국내사업장</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_location_overseas')" class="nm__sub-link" href="/kor/whoweare/location/overseas.do" data-cursor="click" target-page="overseas" data-sub="1" data-trn-key="common-06">해외사업장</a>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <!-- Why We Exist -->
+            <li class="nm__menu _link">
+              <a onclick="setTagging('m_gnb_whyweexist')" class="nm__d1-link" href="/kor/whyweexist.do" data-cursor="click"><span>Why We Exist</span><i></i></a>
+            </li>
+            <!-- What We Do -->
+            <li class="nm__menu">
+              <a onclick="setTagging('m_gnb_whatwedo')" class="nm__d1-link" href="#" data-cursor="click"><span>What We Do</span><i></i></a>
+              <div class="nm__wrap">
+                <ul class="nm__list">
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_showroom')" class="nm__link btn1-en" target-page="showroom" href="/kor/showroom.do">Virtual Showroom</a>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_sustainablet')" class="nm__link btn1-en" target-page="sustainable-tech" href="/kor/whatwedo/sustainable-tech.do">Sustainable
+                        Technologies</a>
+                  </li>
+                  <li class="nm__item has-sub">
+                    <a onclick="setTagging('m_gnb_product')" class="nm__link btn1-en" href="/kor/whatwedo/product/space.do">Products &amp;
+                        Services</a>
+                    <ul class="nm__sub btn3-en">
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_product_space')" class="nm__sub-link " target-page="space" href="/kor/whatwedo/product/space.do">Space</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_product_air')" class="nm__sub-link" target-page="air" href="/kor/whatwedo/product/air.do">Air</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_product_land')" class="nm__sub-link" target-page="land" href="/kor/whatwedo/product/land.do">Land</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_product_sea')" class="nm__sub-link" target-page="sea" href="/kor/whatwedo/product/sea.do">Sea</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_discover')" class="nm__link btn1-en" target-page="discover" href="/kor/whatwedo/discover.do">Discover</a>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_protect')" class="nm__link btn1-en" target-page="protect" href="/kor/whatwedo/protect.do">Protect</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <!-- IR -->
+            <li class="nm__menu">
+              <a onclick="setTagging('m_gnb_ir')" class="nm__d1-link" href="#" data-cursor="click"><span>IR</span><i></i></a>
+              <div class="nm__wrap">
+                <ul class="nm__list">
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_earning-release')" class="nm__link btn1-kr" target-page="earning-release" href="/kor/ir/earning-release.do" data-trn-key="common-37">실적발표</a>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_ir-event')" class="nm__link btn1-kr" target-page="ir-event" href="/kor/ir/ir-event.do" data-trn-key="common-38">IR 일정</a>
+                  </li>
+                  <li class="nm__item has-sub">
+                    <a onclick="setTagging('m_gnb_financial-info')" class="nm__link btn1-kr" href="/kor/ir/financial-info/finance01.do" data-trn-key="common-39">재무정보</a>
+                    <ul class="nm__sub btn3-kr">
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_finance01')" class="nm__sub-link" target-page="financial-info" href="/kor/ir/financial-info/finance01.do" data-trn-key="common-391">연결 재무제표</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_finance02')" class="nm__sub-link" target-page="financial-info" href="/kor/ir/financial-info/finance02.do" data-trn-key="common-392">별도 재무제표</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_stock-info')" class="nm__link btn1-kr" target-page="stock-info" href="/kor/ir/stock-info.do" data-trn-key="common-40">주식정보</a>
+                  </li>
+                  
+                    <li class="nm__item">
+                      <a onclick="setTagging('m_gnb_invest-info')" class="nm__link btn1-kr" target-page="invest-info" href="/kor/ir/invest-info.do">공시정보</a>
+                    </li>
+                  
+                  <li class="nm__item has-sub">
+                    
+                      <a onclick="setTagging('m_gnb_finance')" class="nm__link btn1-kr" href="/kor/ir/finance/notice.do">전자공고</a>
+                    
+                    
+                    <ul class="nm__sub  btn3-kr">
+                      
+                        <li class="nm__sub-item">
+                          <a onclick="setTagging('m_gnb_finance_notice')" class="nm__sub-link" target-page="finance" href="/kor/ir/finance/notice.do">공고</a>
+                        </li>
+                      
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_finance_business-report')" class="nm__sub-link" target-page="finance" href="/kor/ir/finance/business-report.do" data-trn-key="common-421">사업보고서</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_finance_audit-report')" class="nm__sub-link" target-page="finance" href="/kor/ir/finance/audit-report.do" data-trn-key="common-422">감사보고서</a>
+                      </li>
+                    </ul>
+                  </li>
+                  
+                </ul>
+              </div>
+            </li>
+            <!-- News & Media -->
+            <li class="nm__menu">
+              <a onclick="setTagging('m_gnb_media')" class="nm__d1-link" href="#" data-cursor="click"><span>News &amp; Media</span><i></i></a>
+              <div class="nm__wrap">
+                <ul class="nm__list">
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_newsroom')" class="nm__link btn1-kr" href="/kor/media/newsroom/list.do" target-page="newsroom"  data-trn-key="common-16">뉴스룸</a>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_library')" class="nm__link btn1-kr" href="/kor/media/library/list.do" target-page="library"  data-trn-key="common-17">라이브러리</a>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_notice')" class="nm__link btn1-kr" href="/kor/media/notice/list.do" target-page="notice"  data-trn-key="common-18">공지사항</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <!-- ESG -->
+            <li class="nm__menu">
+              <a onclick="setTagging('m_gnb_esg')" class="nm__d1-link" href="#" data-cursor="click"><span>ESG</span><i></i></a>
+              <div class="nm__wrap">
+                <ul class="nm__list">
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_sustain-business')" class="nm__link btn1-kr " target-page="sustain-business" href="/kor/esg/sustain-business.do"  data-trn-key="common-19">지속가능경영</a>
+                  </li>
+                  <li class="nm__item has-sub">
+                    <a onclick="setTagging('m_gnb_compliance')" class="nm__link btn1-kr" href="/kor/esg/compliance/introduce.do"  data-trn-key="common-20">윤리준법경영</a>
+                    <ul class="nm__sub btn3-kr">
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_compliance_introduce')" class="nm__sub-link" target-page="compliance" href="/kor/esg/compliance/introduce.do"  data-trn-key="common-21">윤리준법경영 소개</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_compliance_program')" class="nm__sub-link" target-page="compliance" href="/kor/esg/compliance/program.do"  data-trn-key="common-22">주요 프로그램</a>
+                      </li>
+                      
+                        <li class="nm__sub-item">
+                          <a onclick="setTagging('m_gnb_compliance_report')" class="nm__sub-link" target-page="compliance" href="/kor/esg/compliance/report.do">윤리∙준법 경영 위반 신고</a>
+                        </li>
+                      
+                    </ul>
+                  </li>
+                  <li class="nm__item has-sub">
+                    <a onclick="setTagging('m_gnb_ehs')" class="nm__link btn1-kr" href="/kor/esg/ehs/introduce.do" data-trn-key="common-23">환경안전보건경영</a>
+                    <ul class="nm__sub btn3-kr">
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_ehs_introduce')" class="nm__sub-link " target-page="ehs" href="/kor/esg/ehs/introduce.do" data-sub="0" data-trn-key="common-24">환경안전보건경영 소개</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_ehs_program')" class="nm__sub-link" target-page="ehs" href="/kor/esg/ehs/program.do" data-sub="1" data-trn-key="common-25">주요 프로그램</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_winwin')" class="nm__link btn1-kr" target-page="winwin" href="/kor/esg/winwin.do" data-trn-key="common-26">상생경영</a>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_social-contribution')" class="nm__link btn1-kr"  target-page="social-contribution"  href="/kor/esg/social-contribution.do" data-trn-key="common-27">사회공헌</a>
+                  </li>
+
+                   <!-- [24.01.30] IR -> ESG로 위치 변경  -->
+                  <li class="nm__item has-sub">
+                    <a onclick="setTagging('m_gnb_association')" class="nm__link btn1-kr" href="/kor/esg/association/governance.do" data-trn-key="common-41">기업지배구조</a>
+                    <ul class="nm__sub btn3-kr">
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_association_governance')" class="nm__sub-link" target-page="association" href="/kor/esg/association/governance.do" data-trn-key="common-41">기업지배구조</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_association_directors')" class="nm__sub-link" target-page="association" href="/kor/esg/association/directors.do" data-trn-key="common-411">이사회</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_association_regulations')" class="nm__sub-link" target-page="association" href="/kor/esg/association/regulations.do" data-trn-key="common-412">정관 및 기타규정</a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <!-- [24.01.30] 주요실적 페이지 주석처리 -->
+
+
+
+
+
+                </ul>
+              </div>
+            </li>
+            <!-- Careers -->
+            <li class="nm__menu">
+              <a onclick="setTagging('m_gnb_goto_careers')" class="nm__d1-link" target-page="social-contribution" href="/kor/careers/talent.do" data-cursor="click"><span>Careers</span><i></i></a>
+              <div class="nm__wrap">
+                <ul class="nm__list">
+                  <li class="nm__item btn1-kr">
+                    <a class="nm__link btn1-kr" href="/kor/careers/talent.do" data-cursor="click" target-page="talent" onclick="setTagging('m_gnb_talent')" data-trn-key="common-28">인재상</a>
+                  </li>
+                  <!-- <li class="nm__item btn1-kr">
+                    <a class="nm__link btn1-kr" href="/kor/careers/hr.do" data-cursor="click" target-page="hr" data-trn-key="common-29">인사제도</a>
+                  </li> -->
+                  <li class="nm__item btn1-kr">
+                    <a class="nm__link btn1-kr" href="/kor/careers/recruit.do" data-cursor="click" target-page="recruit" onclick="setTagging('m_gnb_recruit')" data-trn-key="common-30">채용안내</a>
+                  </li>
+                  <li class="nm__item btn1-kr"></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+
+          <div class="outlink-wrap">
+            <ul class="outlink-list">
+              <!-- <li class="outlink-item">
+                
+                  <a href="https://aero-mob.doesbook.kr/kor/contact.do" target="_blank" class="bttn bttn-txt--circle" size="m" color="white"><span class="txt" data-trn-key="common-31" data-txt="고객문의">고객문의</span><span class="icon"></span></a>
+                
+                
+              </li> -->
+              <li class="outlink-item">
+                <a  onclick="setTagging('m_allmenu_goto_visit')" href="https://vist.hanwhaaerospace.co.kr/index.html" target="_blank" class="bttn bttn-txt--circle" size="m" color="white"><span class="txt" data-trn-key="common-36" data-txt="방문신청">방문신청</span><span class="icon"></span></a>
+              </li>
+              
+                <li class="outlink-item">
+                  <a  onclick="setTagging('m_allmenu_goto_srm')" href="https://srm.hanwhaaerospace.co.kr/index.html" target="_blank" class="bttn bttn-txt--circle" size="m" color="white"><span class="txt" data-txt="고객문의">전자조달시스템</span><span class="icon"></span></a>
+                </li>
+              
+            </ul>
+
+          </div>
+
+          
+
+        </div>
+      </div>
+    </div>
+
+	
+	<div id="scroll-wrapper" data-scroll-container page-name="newsroom">
+
+		<main class="main sub news">
+            <div class="newsroom-view">
+                <section class="section section--news-view">
+                    <div class="container ">
+                        <div  motion-target>
+                            <span class="btn2-en platform">NEWS</span>
+                            <h2 class="headline-4-kr title">한화에어로스페이스, 항공엔진 소재∙부품 자립화 위한 상생협의체 출범</h2>
+                            <span class="btn3-en date">2026. 02. 24</span>
+                          
+                            <div class="notice-contents">
+                                
+                                <div class="detail-img btn2-en">
+                                    <img src="/files/imageView.do?id=f14b4913-ef40-4712-ba51-3fcbacc51c92" alt="&#39;항공엔진 소재&middot;부품 자립화 및 상생협력 협약식&#39;에서 참석자들이 기념 촬영하고 있다.">
+                                </div>
+                                
+                                
+                                
+                                
+                                
+                                <p class="body3 gray2 notice-contents-text from-editor"></p>
+                                <div class="stack-l"></div>
+
+                                
+                                
+                                <div class="notice-attach-files">
+                                    
+                                        <h5 class="title body5">이 보도자료의 더 많은 자료를 확인해보세요.</h5>
+                                    
+                                        
+                                    
+                                    <div>
+                                        
+                                            <a  href="/files/down.do?id=442ce437-4764-4a2b-8b05-e834212aaafa"  class="bttn bttn-txt--ico notice-download" size="s" download="[보도자료]한화에어로스페이스, 항공엔진 소재·부품 자립화 위한 상생협의체 출범.docx">
+                                                <span class="txt">[보도자료]한화에어로스페이스, 항공엔진 소재·부품 자립화 위한 상생협의체 출범.docx</span>
+                                                <span class="icon"><img src="/assets/content/common/icon/ico-download.svg"></span>
+                                            </a>
+                                        
+                                        
+                                            <a href="/files/down.do?id=ff61e193-5520-41d6-af21-8659eb38467f" class="bttn bttn-txt--ico notice-download" size="s" download="사진1. 24일 경남 창원특례시 한화에어로스페이스 1사업장 본관 대강당에서 열린 ″항공엔진 소재·부품 자립화 및 상생협력 협약식″에서 참석자들이 기념 촬영하고 있다..jpg">
+                                                <span class="txt">사진1. 24일 경남 창원특례시 한화에어로스페이스 1사업장 본관 대강당에서 열린 ″항공엔진 소재·부품 자립화 및 상생협력 협약식″에서 참석자들이 기념 촬영하고 있다..jpg</span>
+                                                <span class="icon"><img src="/assets/content/common/icon/ico-download.svg"></span>
+                                            </a>
+                                        
+                                        
+                                        
+                                        
+                                    </div>
+                                    <div class="stack-l"></div>
+                                </div>
+                                
+                            </div>
+
+                            
+                            <div class="post-link">
+                                
+                                  <a href="/kor/media/newsroom/view.do?seq=602" class="previous-post body2">
+                                    <span data-trn-key="newsroom-view-01">이전글</span>
+                                    <span class="post-name">한화에어로스페이스, 루마니아 K9 생산시설 착공&hellip;유럽 현지화 거점 구축</span>
+                                  </a>
+                                
+                                
+                                  <a href="/kor/media/newsroom/view.do?seq=604" class="next-post body2">
+                                    <span data-trn-key="newsroom-view-02">다음글</span>
+                                    <span class="post-name">한화에어로스페이스, 글로벌 LNG 유통사업 첫 진출</span>
+                                  </a>
+                                
+                            </div>   
+                            
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+		</main>
+	
+		
+
+
+
+
+    
+    
+    
+        <footer class="footer">
+    
+
+
+<div class="footer-container">
+    <div class="func">
+        
+            
+            
+                <a href="#" data-cursor="click" data-label="맨 위로 이동" class="btn-scroll-top bttn bttn-scroll" color="black" dir="top"><span class="icon"></span></a>
+            
+        
+    </div>
+
+    <div class="footer-inner">
+        <div class="footer-wrap">
+
+            <ul class="fd-list fd-list--util btn2-kr">
+                <li class="fd-item">
+                    <a href="/kor/privacy-policy.do" class="fd-link" data-cursor="click" data-trn-key="common-33" style="color:#f37321; font-weight: 600;">개인정보 처리방침</a>
+                </li>
+                <li class="fd-item">
+                    <a href="/kor/terms-of-service.do" class="fd-link" data-cursor="click" data-trn-key="common-32">이용약관</a>
+                </li>
+                <li class="fd-item">
+                    <a href="/kor/sitemap.do" class="fd-link" data-cursor="click" data-trn-key="common-34">사이트맵</a>
+                </li>
+                <li class="fd-item">
+                    <a onclick="setTagging('m_footer_goto_visit')" href="https://visit.hanwhaaerospace.co.kr" target="_blank" class="fd-link" data-cursor="click"
+                       data-trn-key="common-36">방문신청</a>
+                </li>
+                
+                    <li class="fd-item">
+                        <a onclick="setTagging('m_footer_goto_srm')" href="https://srm.hanwhaaerospace.co.kr/index.html" target="_blank" class="fd-link"
+                           data-cursor="click">전자조달시스템</a>
+                    </li>
+                
+                
+                    <li class="fd-item">
+                        <a onclick="setTagging('m_footer_goto_compliance_report')" href="/kor/esg/compliance/report.do" class="fd-link" data-cursor="click"
+                           style="color : black; font-weight: 600;">윤리∙준법 경영 위반 신고</a>
+                    </li>
+                
+                
+                    <li class="fd-item">
+                        <a onclick="setTagging('m_footer_goto_certificate')" href="/kor/certificate.do" class="fd-link" data-cursor="click"
+                           style="color : black; font-weight: 600;">퇴직자 경력증명서 발급</a>
+                    </li>
+                
+            </ul>
+
+            <!-- <div class="select-wrap">
+          
+            
+            
+              <div class="popupbox">
+            
+          
+            <button type="button" class="popupbox__selection btn1-kr" data-cursor="click" data-select-popup="1" data-trn-key="common-35">관련 기관 전체보기</button>
+          </div>
+        </div> -->
+
+            <div class="selectbox" type="footer">
+                <button type="button" class="selectbox__selection __footer__" data-select-popup="1" data-trn-key="common-35">관련 기관 전체보기</button>
+                <div class="selectbox__dropdown"></div>
+            </div>
+            <!-- .select-wrap -->
+
+
+            <div class="footer__bot btn2-kr">
+                <div class="util">
+                    <p class="copyright">86, Cheonggyecheon-ro, Jung-gu, Seoul Copyright © 2023 <span class="cp-name">Hanwha Aerospace</span> All Rights Reserved.</p>
+                    <ul class="social">
+                        <!-- <li onclick="setTagging('m_footer_goto_blog')" class="social__item"><a class="social__link social__link--blog" href="https://blog.naver.com/haspr" target="_blank" data-cursor="click"><span class="a11y">블로그 링크</span></a></li> -->
+                        <li onclick="setTagging('m_footer_goto_facebook')" class="social__item"><a class="social__link social__link--facebook"
+                                                                                                   href="https://www.facebook.com/Hanwhaaerospace/" target="_blank"
+                                                                                                   data-cursor="click"><span class="a11y">페이스북 링크</span></a></li>
+                        <li onclick="setTagging('m_footer_goto_youtube')" class="social__item"><a class="social__link social__link--youtube"
+                                                                                                  href="https://www.youtube.com/@hanwhaaerospaceofficial" target="_blank"
+                                                                                                  data-cursor="click"><span class="a11y">유튜브 링크</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</footer>
+
+<div class="popupbox__popup btn2-kr" data-select-popup="1">
+    <div class="popupbox__header">
+        <h3 class="btn1-kr" data-trn-key="common-35">관련 기관∙계열사 전체보기</h3>
+        <button class="popup-btn-close"><span class="a11y">닫기</span></button>
+    </div>
+    <div class="popupbox__content">
+        
+            <span class="popupbox__category title2-kr">관련 기관</span>
+            <div class="popupbox__list">
+                <a onclick="setTagging('m_footer_goto_mnd')" href="https://www.mnd.go.kr/mbshome/mbs/mnd/index.jsp" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">대한민국 국방부</a>
+                <a onclick="setTagging('m_footer_goto_jcs')" href="https://www.jcs.mil.kr/mbshome/mbs/jcs2/index.jsp" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">합동참모본부</a>
+                <a onclick="setTagging('m_footer_goto_army')" href="https://www.army.mil.kr/sites/army/index.do" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">대한민국 육군</a>
+                <a onclick="setTagging('m_footer_goto_navy')" href="https://www.navy.mil.kr/mbshome/mbs/navy/index.do" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">대한민국 해군</a>
+                <a onclick="setTagging('m_footer_goto_rokaf')" href="https://rokaf.airforce.mil.kr/airforce/index.do" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">대한민국 공군</a>
+                <a onclick="setTagging('m_footer_goto_dapa')" href="https://www.dapa.go.kr/dapa/main.do" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">방위사업청</a>
+                <a onclick="setTagging('m_footer_goto_mma')" href="https://www.mma.go.kr/index.do" target="_blank" class="popupbox__option btn2-kr" data-cursor="click">병무청</a>
+                <a onclick="setTagging('m_footer_goto_add')" href="https://www.add.re.kr/kps" target="_blank" class="popupbox__option btn2-kr" data-cursor="click">국방과학연구소</a>
+                <a onclick="setTagging('m_footer_goto_dtaq')" href="https://www.dtaq.re.kr/ko/index.jsp" target="_blank" class="popupbox__option btn2-kr" data-cursor="click">국방기술품질원</a>
+                <a onclick="setTagging('m_footer_goto_kdia')" href="https://www.kdia.or.kr/main/main.do" target="_blank" class="popupbox__option btn2-kr" data-cursor="click">한국방위산업진흥회</a>
+                <a onclick="setTagging('m_footer_goto_kida')" href="https://www.kida.re.kr/index.do" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">한국국방연구원</a>
+            </div>
+        
+
+        <span class="popupbox__category title2-kr" data-trn-key="common-351">우주항공 · 방산 · 기계​</span>
+        <div class="popupbox__list">
+            <a onclick="setTagging('m_footer_goto_hanwhacorp')" href="https://www.hanwhacorp.co.kr/index.jsp" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-01">(주)한화</a>
+            <a onclick="setTagging('m_footer_goto_system')" href="https://www.hanwhasystems.com/kr/index.do" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-03">한화시스템</a>
+            <a onclick="setTagging('m_footer_goto_vision')" href="https://www.hanwhavision.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-04">한화비전</a>
+            <a onclick="setTagging('m_footer_goto_pm')" href="https://www.hanwhasemitech.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-05">한화세미텍</a>
+
+            <a onclick="setTagging('m_footer_goto_momentum')" href="https://www.hanwhamomentum.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-24">한화모멘텀</a>
+            <a onclick="setTagging('m_footer_goto_Robotics')" href="https://hanwharobotics.co.kr/?lang=ko" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-25">한화로보틱스</a>
+
+        </div>
+
+        <span class="popupbox__category title2-kr" data-trn-key="common-352">에너지·소재</span>
+        <div class="popupbox__list">
+            <a onclick="setTagging('m_footer_goto_solution')" href="https://www.hanwhasolutions.com/ko/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-07">한화솔루션</a>
+            <a onclick="setTagging('m_footer_goto_ocean')" href="https://www.hanwhaocean.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-02">한화오션</a>
+            <a onclick="setTagging('m_footer_goto_energy')" href="https://www.hanwha-energy.com/ko" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-11">한화에너지</a>
+            <a onclick="setTagging('m_footer_goto_impact')" href="https://www.hanwhaimpact.com/kr/index" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-08">한화임팩트</a>
+            <a onclick="setTagging('m_footer_goto_powersystem')" href="https://www.hanwhapower.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-06">한화파워</a>
+            <a onclick="setTagging('m_footer_goto_totalenergy')" href="https://www.htpchem.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-09">한화토탈에너지스</a>
+            <a onclick="setTagging('m_footer_goto_engine')" href="https://www.hanwha-engine.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-23">한화엔진</a>
+            <a onclick="setTagging('m_footer_goto_hwam')" href="https://www.hwam.co.kr/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-12">한화첨단소재</a>
+            <a onclick="setTagging('m_footer_goto_yncc')" href="https://www.yncc.co.kr/ko/index.do" target="_blank" class="popupbox__option" data-cursor="click"
+               data-trn-key="common-35-10">여천NCC</a>
+        </div>
+
+        <span class="popupbox__category title2-kr" data-trn-key="common-353">금융</span>
+        <div class="popupbox__list">
+            <a onclick="setTagging('m_footer_goto_life')" href="https://www.hanwhalife.com/index.jsp" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-13">한화생명</a>
+            <a onclick="setTagging('m_footer_goto_hwgeneralins')" href="https://www.hwgeneralins.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-14">한화손보</a>
+            <a onclick="setTagging('m_footer_goto_fund')" href="https://www.hanwhafund.co.kr" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-16">한화자산운용</a>
+            <a onclick="setTagging('m_footer_goto_wm')" href="https://www.hanwhawm.com/main/main/index.cmd" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-15">한화투자증권</a>
+            <a onclick="setTagging('m_footer_goto_bank')" href="https://www.hanwhasbank.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-17">한화저축은행</a>
+            <a onclick="setTagging('m_footer_goto_lifefs')" href="https://www.hanwhalifefs.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-20">한화생명금융서비스</a>
+            <!-- [251017] 캐롯손해보험 숨김 요청 -->
+            <!-- <a onclick="setTagging('m_footer_goto_carrotins')" href="https://www.carrotins.com/" target="_blank" class="popupbox__option" data-cursor="click" data-trn-key="common-35-21">캐롯손해보험</a> -->
+        </div>
+
+        <span class="popupbox__category title2-kr" data-trn-key="common-354">유통·서비스</span>
+        <div class="popupbox__list">
+            <a onclick="setTagging('m_footer_goto_hwrc')" href="https://www.hwrc.co.kr/hwrc/index.do" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-18">한화호텔&리조트</a>
+            <a onclick="setTagging('m_footer_goto_galleria')" href="https://www.hanwhagalleria.co.kr/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-22">한화갤러리아</a>
+            <a onclick="setTagging('m_footer_goto_connect')" href="https://www.hanwhaconnect.co.kr/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-19">한화커넥트</a>
+        </div>
+
+        <div class="footer-btn-box">
+            <a onclick="setTagging('m_footer_goto_hanwhagroup')" href="https://www.hanwha.co.kr" target="_blank" data-cursor="click" data-trn-key="common-35-00"
+               class="bttn bttn-txt--circle bttn-box" size="m" color="black">
+                <p class="btn-txt"><b class="f-hwh">한화그룹</b> 바로가기</p>
+                <span class="icon"></span>
+            </a>
+        </div>
+    </div>
+</div>
+		
+	</div>
+
+    <script>
+        let div = document.createElement("div");
+        div.innerHTML = "&lt;p&gt;한화에어로스페이스가 항공엔진 핵심 소재와 부품의 국산화를 위한 상생 생태계 조성에 적극 나선다.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;한화에어로스페이스는 24일 경남 창원특례시 한화에어로스페이스 창원1사업장에서 ‘항공엔진 소재∙부품 자립화 및 상생협력 협약식’을 개최했다. 이번 협약에는 한국카본, 케이피씨엠(KPCM), 한국로스트왁스(KLW), 테스코를 포함한 39개 한화에어로스페이스 협력사와 한국산업기술시험원, 한국화학융합시험연구원, 한국기술교육대 등이 함께 업무협약(MOU)에 공동서명했다. 한국재료연구원, 공군 항공자원관리단, 국방과학연구소(ADD), 경상국립대 관계자도 이날 행사에 참석했다.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;한화에어로스페이스는 이날 협약식을 통해 항공엔진 부품∙소재 자립화를 체계적으로 진행하기 위해 컨소시엄을 구성하고, 개발과 시험평가 인증 등을 위한 공동 연구개발(R&amp;D)을 수행하기로 했다. 협력사의 해외시장 진출을 위한 글로벌 공급망 전략도 수립해 이행할 계획이다. 한화에어로스페이스는 향후 설계와 가공 등 항공엔진 개발의 다른 분야도 상생 협력을 확대할 예정이다.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;한화에어로스페이스는 그동안 항공엔진 분야 협력사들과 함께 핵심 기술 개발에 힘써왔다. 국내 정밀주조 전문기업 한국로스트왁스, 성일터빈, 천지산업 등과 협력해 지난 20년 동안 2~3세대 단결정 소재를 적용한 터빈 블레이드와 고온 부품을 개발, 양산해왔으며 NADCAP·KOLAS 등 국제 인증을 획득했다. 또 합작사 써머텍코리아와 함께 완제품 제조사(OEM)에 코팅 소재를 공급하고 있다. 특수강 전문 제조기업 세아창원특수강은 한화에어로스페이스와 협력해 글로벌 엔진 제조사 P&amp;W의 GTF 엔진용 소재(Waspaloy)를 개발하고 품질 요구사항을 만족해 글로벌 공급망 진입을 앞두고 있다. 한화에어로스페이스는 또 지난 해 10월 국내 최고 소재 전문기관인 한국재료연구원 내에 항공엔진 핵심소재 개발을 위한 ‘한화재료공동연구센터’를 설립해 운영 중이다.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;조문수 한국카본 회장은 “수출 경쟁력 확보가 무엇보다 중요한 시기에 이번 새롭게 출범한 컨소시엄을 통해 실질적인 협력사들의 역량 확대와 수출 성과로 이어질 것으로 기대한다”고 말했다.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;손재일 한화에어로스페이스 대표는 “협력사와 동반성장 없이는 항공엔진의 국산화를 이룰 수 없다”며 “상생을 통해 기술 주권을 달성할 것”이라고 말했다.&lt;/p&gt;"
+        document.querySelector("p.notice-contents-text").innerHTML = div.innerText;
+    </script>
+	<script src="/assets/bundle/js/vendors.js"></script>
+	<script src="/assets/bundle/js/media.js"></script>
+    <script src="/assets/js/translate/media/newsroom/view.js"></script>
+
+	<!-- [TODO] 개발 모드에서만 로드 -->
+	
+</body>
+</html>

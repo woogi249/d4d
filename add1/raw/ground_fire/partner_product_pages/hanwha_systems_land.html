@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width">
+<title>지상 | Defense | 한화시스템</title>
+<link rel="shortcut icon" type="image/x-icon" href="/resources/img/pc/com/favicon.ico">
+<!-- 스타일시트 -->
+<link rel="stylesheet" href="/resources/css/pc/common.css">
+<link rel="stylesheet" href="/resources/css/pc/content.css">
+<link rel="stylesheet" href="/resources/css/pc/page.css">
+<link rel="stylesheet" href="/resources/css/pc/page_kr.css">
+<link rel="stylesheet" href="/resources/css/pc/defense.css">
+<link rel="stylesheet" href="/resources/css/pc/defense_kr.css">
+<link rel="stylesheet" href="/resources/css/pc/new_common.css">
+<link rel="stylesheet" href="/resources/css/pc/fix_common.css">
+<link rel="stylesheet" href="/resources/css/pc/fix_common_en.css">
+<link rel="stylesheet" href="/resources/css/pc/it_service.css">
+<link rel="stylesheet" href="/resources/css/pc/ict.css">
+<link rel="stylesheet" href="/resources/css/pc/prcenter.css">
+<link rel="stylesheet" href="/resources/css/pc/grid.css">
+<link rel="stylesheet" href="/resources/css/pc/ani.css">
+<link rel="stylesheet" href="/resources/css/pc/index.css">
+<link rel="stylesheet" href="/resources/css/pc/swiper-bundle.min.css">
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-147552462-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-147552462-1');
+</script>
+<!-- 스크립트 -->
+<script src="/resources/js/libs/jquery.plugin.js"></script>
+<script src="/resources/js/ui.common.pc.js?rnd=651"></script>
+<script src="/resources/js/hhsys.js?rnd=651"></script>
+<script src="/resources/js/swiper-bundle.min.js"></script>
+<script src="/resources/js/header.js"></script>
+<script src="/resources/js/footer.js"></script>
+<script src="/resources/js/openShareModal.js"></script>
+<script src="/resources/js/newTopEvent.js"></script>
+	<script src="/resources/js/subAnchor.js"></script>
+<script>
+var hsContext = "";
+var hsLangCd = "kr";
+
+$(document).ready(function() {
+	/*
+	if(navigator.userAgent.match(/Android|Mobile|iP(hone|od|ad)|BlackBerry|IEMobile|Kindle|NetFront|Silk-Accelerated|(hpw|web)OS|Fennec|Minimo|Opera M(obi|ini)|Blazer|Dolfin|Dolphin|Skyfire|Zune/)) {
+		if(window.location.href.indexOf("www.hanwhasystems.com/kr") > 0){
+			location.href = window.location.href.replace("www.hanwhasystems.com/kr", "www.hanwhasystems.com/m/kr");
+		}
+		if(window.location.href.indexOf("www.hanwhasystems.com/en") > 0){
+			location.href = window.location.href.replace("www.hanwhasystems.com/en", "www.hanwhasystems.com/m/en");
+		}
+	} else {
+		if(window.location.href.indexOf("www.hanwhasystems.com/m/kr") > 0){
+			location.href = window.location.href.replace("www.hanwhasystems.com/m/kr", "www.hanwhasystems.com/kr");
+		}
+		if(window.location.href.indexOf("www.hanwhasystems.com/m/en") > 0){
+			location.href = window.location.href.replace("www.hanwhasystems.com/m/en", "www.hanwhasystems.com/en");
+		}
+	}
+	*/
+	if(navigator.userAgent.match(/Android|Mobile|iP(hone|od|ad)|BlackBerry|IEMobile|Kindle|NetFront|Silk-Accelerated|(hpw|web)OS|Fennec|Minimo|Opera M(obi|ini)|Blazer|Dolfin|Dolphin|Skyfire|Zune/)) {
+		if(window.location.href.indexOf("www.hanwhasystems.com/m/kr") > 0){
+			location.href = window.location.href.replace("www.hanwhasystems.com/m/kr", "www.hanwhasystems.com/kr");
+		}
+		if(window.location.href.indexOf("www.hanwhasystems.com/m/en") > 0){
+			location.href = window.location.href.replace("www.hanwhasystems.com/m/en", "www.hanwhasystems.com/en");
+		}
+	} else {
+		if(window.location.href.indexOf("www.hanwhasystems.com/m/kr") > 0){
+			location.href = window.location.href.replace("www.hanwhasystems.com/m/kr", "www.hanwhasystems.com/kr");
+		}
+		if(window.location.href.indexOf("www.hanwhasystems.com/m/en") > 0){
+			location.href = window.location.href.replace("www.hanwhasystems.com/m/en", "www.hanwhasystems.com/en");
+		}
+	}
+	if(window.location.hash) {
+		try {
+			var hash = window.location.hash;
+			$(".tab-sub1 > ul > li").each(function() {
+				var $this = $(this);
+				if (window.location.indexOf('/customer') > -1) {
+					if ($this.data('tab') == hash) {
+						var tgt = $this.find('a');
+						tgt.trigger('click');
+						console.log('click');
+					}
+				} else {
+					if ($this.attr('class') == 'active') {
+						$this.find('ul').children().each(function() {
+							var $$this = $(this);
+							var tgt = $$this.find('a');
+							var tabnm = tgt.attr('href');
+							if (hash == tabnm) {
+								tgt.trigger('click');
+							}
+						});
+					}
+				}
+			});
+		} catch (error) {}
+	}
+});
+</script>
+</head>
+<body>
+<div id="wrapper">
+	<a id="skipNav" href="#contents">본문 바로가기</a>
+<header id="sp_header" class="black">
+  <div class="sp_header_container">
+    <h1>
+      <a href="/" id="logo">
+        <img class="view_pc" src="/resources/img/header_b_logo.svg" alt="한화시스템">
+        <img class="view_mo" src="/resources/img/header_b_logo_m.svg" alt="한화시스템">
+      </a>
+    </h1>
+    <nav class="sp_gnb black">
+      <ul>
+        <li tabindex="0">
+          <div class="menu_wrap">
+            <div class="lnb_back"></div>
+            <div class="lnb lnb_intro">
+              <a href="/kr/company/overview.do">한화시스템</a>
+              <a href="/kr/company/history.do">연혁</a>
+              <a href="/kr/company/sites.do">사업장소개</a>
+              <a href="/kr/customer/system.do">Contact Us</a>
+            </div>
+            <a tabindex="-1" class="gnb_button" href="/kr/company/overview.do">기업정보</a>
+          </div>
+        </li>
+        <li tabindex="0">
+          <div class="menu_wrap">
+            <div class="lnb_back"></div>
+            <div class="lnb lnb_intro">
+              <div class="depth_2">
+                <a href="/kr/business/defense/space.do">Defense</a>
+                <div class="depth_3">
+                  <a href="/kr/business/defense/space.do">우주・항공</a>
+                  <a href="/kr/business/defense/isr.do">감시・정찰</a>
+                  <a href="/kr/business/defense/c5i.do">지휘통제・통신・사이버</a>
+                  <a href="/kr/business/defense/naval.do">해양시스템</a>
+                  <a href="/kr/business/defense/land.do">지상</a>
+                  <a href="/kr/business/defense/support.do">통합체계지원</a>
+                </div>
+              </div>
+              <div class="depth_2">
+                <a href="/ict/kr/index.do" target="_blank" class="ico_outlink">ICT</a>
+                <div class="depth_3">
+                    <a href="/ict/kr/business/consulting/intelligent_factory.do" target="_blank">컨설팅</a>
+                    <a href="/ict/kr/business/solution/ai_data_platform.do" target="_blank">솔루션</a>
+                    <a href="/ict/kr/business/tech/app_gen_platform.do" target="_blank">Tech</a>
+                </div>
+              </div>
+
+            </div>
+            <a tabindex="-1" class="gnb_button" href="/kr/business/index.do">사업영역</a>
+          </div>
+        </li>
+        <li tabindex="0">
+          <div class="menu_wrap">
+            <div class="lnb_back"></div>
+            <div class="lnb lnb_intro">
+              <div class="depth_2">
+                <a href="/kr/company/esg.do">ESG</a>
+                <div class="depth_3">
+                  <a href="/kr/company/esg.do#ESG경영">ESG 경영</a>
+                  <a href="/kr/company/esg.do#ESG등급">ESG 등급</a>
+                  <a href="/kr/company/esg.do#ESG공시">ESG 공시</a>
+                  <a href="/kr/company/esg.do#지속가능경영보고서">지속가능경영보고서</a>
+                </div>
+              </div>
+              <div class="depth_2">
+                <a href="/kr/company/safety/1/view.do">Environmental</a>
+                <div class="depth_3">
+                  <a href="/kr/company/safety/1/view.do#환경안전보건경영">환경안전보건 경영</a>
+                  <a href="/kr/company/safety/1/view.do#환경영향관리">환경영향관리</a>
+                  <a href="/kr/company/safety/1/view.do#기후변화대응">기후변화 대응</a>
+                  <a href="/kr/company/safety/1/view.do#ECO-YHES">ECO-YHES</a>
+                </div>
+              </div>
+              <div class="depth_2">
+                <a href="/kr/company/welfare/1/view.do">Social</a>
+                <div class="depth_3">
+                  <a href="/kr/company/welfare/1/view.do#임직원">임직원</a>
+                  <a href="/kr/company/welfare/1/view.do#품질경영">품질경영</a>
+                  <a href="/kr/company/welfare/1/view.do#동반성장">동반성장</a>
+                  <a href="/kr/company/welfare/1/view.do#사회공헌">사회공헌</a>
+                </div>
+              </div>
+              <div class="depth_2">
+                <a href="/kr/company/ethics.do">Governance</a>
+                <div class="depth_3">
+                  <a href="/kr/company/ethics.do#기업지배구조">기업지배구조</a>
+                  <a href="/kr/company/ethics.do#컴플라이언스">윤리 및 컴플라이언스</a>
+                  <a href="/kr/company/ethics.do#리스크">리스크 관리</a>
+                  <a href="/kr/company/ethics.do#정보보호">정보보호</a>
+                  <a href="/kr/company/report.do">제보운영</a>
+                </div>
+              </div>
+            </div>
+            <a tabindex="-1" class="gnb_button" href="/kr/company/esg.do">지속가능경영</a>
+          </div>
+        </li>
+        <li tabindex="0">
+          <div class="menu_wrap">
+            <div class="lnb_back"></div>
+            <div class="lnb lnb_intro">
+              <div class="depth_2">
+                <a href="/kr/investment/stocks-info.do">주식정보</a>
+                <div class="depth_3">
+                  <a href="/kr/investment/stocks-info.do#주식정보">주가정보</a>
+                  <a href="/kr/investment/stocks-info.do#주식현황">주식현황</a>
+                  <a href="/kr/investment/stocks-info.do#주주환원현황">주주환원 현황</a>
+                </div>
+              </div>
+              <div class="depth_2">
+                <a href="/kr/investment/financial-info.do">재무정보</a>
+                <div class="depth_3">
+                  <a href="/kr/investment/financial-info.do#재무제표">재무제표</a>
+                  <a href="/kr/investment/financial-info.do#실적발표">실적발표</a>
+                  <a href="/kr/investment/financial-info.do#IR일정">IR일정</a>
+                  <a href="/kr/investment/financial-info.do#사업보고서">사업보고서</a>
+                  <a href="/kr/investment/financial-info.do#감사보고서">감사보고서</a>
+                </div>
+              </div>
+              <div class="depth_2">
+                <a href="/kr/investment/disclosure01.do">공시정보</a>
+                <div class="depth_3">
+                  <a href="/kr/investment/disclosure01.do#공시자료">공시자료</a>
+                  <a href="/kr/investment/disclosure01.do#공시관리규정">공시관리규정</a>
+                  <a href="/kr/investment/disclosure01.do#공고">공고</a>
+                </div>
+              </div>
+              <div class="depth_2">
+                <a href="/kr/investment/governance.do">기업지배구조</a>
+                <div class="depth_3">
+                  <a href="/kr/investment/governance.do#주주총회">주주총회</a>
+                  <a href="/kr/investment/governance.do#이사회및위원회">이사회 및 위원회</a>
+                  <a href="/kr/investment/governance.do#정관및규정">정관 및 규정</a>
+                  <a href="/kr/investment/governance.do#기업지배구조">기업지배구조</a>
+                </div>
+              </div>
+            </div>
+            <a tabindex="-1" class="gnb_button" href="/kr/investment/overview.do">투자정보</a>
+          </div>
+        </li>
+        <li tabindex="0">
+          <div class="menu_wrap">
+            <div class="lnb_back"></div>
+            <div class="lnb lnb_intro">
+              <a href="/kr/recruit/recruit1.do">인재상</a>
+              <a href="/kr/recruit/recruit2.do">인사제도</a>
+              <a href="/kr/recruit/recruit3.do">채용안내</a>
+              <a href="/kr/recruit/recruit4.do">직무소개</a>
+            </div>
+            <a tabindex="-1" class="gnb_button" href="/kr/recruit/recruit1.do">인재채용</a>
+          </div>
+        </li>
+        <li tabindex="0">
+          <div class="menu_wrap">
+            <div class="lnb_back"></div>
+            <div class="lnb lnb_intro">
+              <a href="/kr/prcenter/news.do">회사소식</a>
+              <a href="/kr/prcenter/pr.do">PR 자료</a>
+              <a href="/kr/customer/newsletter_view.do">뉴스레터</a>
+            </div>
+            <a tabindex="-1" class="gnb_button" href="/kr/prcenter/news.do">뉴스룸</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <div class="sp_header_right">
+      <div class="lang_open_wrap">
+        <button id="headerLangBtn" type="button">
+          <img class="black" src="/resources/img/ic/ic_b_language.svg">
+        </button>
+        <div id="headerLangButtonWrap" class="header_right_lang_menu" role="region" aria-labelledby="headerLangButton">
+          <a href="/kr/index.do" id="headerLangKORButton" class="active">KR</a>
+          <a href="/en/index.do" id="headerLangENGButton">EN</a>
+        </div>
+      </div>
+      <button id="searchBtn" type="button" class="search_open_wrap">
+        <img src="/resources/img/ic/ic_b_search.svg" alt="">
+      </button>
+      <button id="menuOpenBtn" type="button" class="menu_open_wrap">
+        <img src="/resources/img/ic/ic_b_menu.svg" alt="">
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="searchWrap" class="search_wrap">
+  <div class="search_head">
+    <div>
+      <img class="view_pc" src="/resources/img/header_b_logo.svg" alt="한화시스템">
+      <img class="view_mo" src="/resources/img/header_b_logo_m.svg" alt="한화시스템">
+    </div>
+    <button id="searchClose" type="button" aria-label="검색창 닫기">
+      <img src="/resources/img/ic/ic_b_close.svg" alt="검색창 닫기">
+    </button>
+  </div>
+  <div class="search_body">
+    <h2>지금 <span>무엇을</span> 찾고 계신가요?</h2>
+    <form id="searchForm" action="/comm/kr/search.do" method="post" onsubmit="return fnContentSearch('contentSearchq');">
+      <fieldset>
+        <legend>통합검색</legend>
+        <div class="input_area">
+          <div class="input_box">
+            <button class="search_btn" type="submit">
+              <img src="/resources/img/ic/ic_b_search.svg" alt="검색">
+            </button>
+            <input type="search" class="text" placeholder="검색어를 입력해주세요." title="검색어입력" name="srchq" id="contentSearchq" maxlength="20" oninput="checkInputVal(this)"/>
+            <button type="button" class="clear_btn" aria-label="검색 지우기" onclick="clearInput(this, 'contentSearchq')">
+              <img src="/resources/img/ic/ic_clear.svg" alt="검색 지우기" aria-hidden="true">
+            </button>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+    <div class="recommend_search">
+      <h3>추천검색어</h3>
+      <div class="badge_wrap">
+        <button class="badge" onclick="keywordSearch('주가정보', 'contentSearchq')"><span>주가정보</span></button>
+        <button class="badge" onclick="keywordSearch('재무제표', 'contentSearchq')"><span>재무제표</span></button>
+        <button class="badge" onclick="keywordSearch('지속가능경영보고서', 'contentSearchq')"><span>지속가능경영보고서</span></button>
+        <button class="badge" onclick="keywordSearch('채용안내', 'contentSearchq')"><span>채용안내</span></button>
+        <button class="badge" onclick="keywordSearch('뉴스레터', 'contentSearchq')"><span>뉴스레터</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="menuWrap" class="toggle_menu_wrap">
+  <div class="pc_menu">
+    <div class="menu_head">
+      <a href="/">
+        <img class="view_pc" src="/resources/img/header_b_logo.svg" alt="한화시스템">
+        <img class="view_mo" src="/resources/img/header_b_logo_m.svg" alt="한화시스템">
+      </a>
+      <button data-toggle="menuClose" type="button" aria-label="메뉴 닫기">
+        <img src="/resources/img/ic/ic_b_close.svg" alt="메뉴 닫기">
+      </button>
+    </div>
+    <div class="menu_body">
+      <div class="menu_body_wrap">
+        <h2>반가워요! <span>방문목적</span>을 선택해주세요.</h2>
+        <div id="visitBtn" class="visit_list_wrap">
+          <button data-tab="all" type="button" class="visit_list is_active">전체</button>
+          <button data-tab="student" type="button" class="visit_list">학생</button>
+          <button data-tab="investor" type="button" class="visit_list">투자자</button>
+          <button data-tab="client" type="button" class="visit_list">고객</button>
+          <button data-tab="user" type="button" class="visit_list">일반 사용자</button>
+        </div>
+      </div>
+    </div>
+    <div id="menuFoot" class="menu_foot">
+      <div class="row gap-30">
+        <div class="col col-2">
+          <div class="item">
+            <h3 data-tab-user data-tab-client><a href="/kr/company/overview.do">기업정보</a></h3>
+            <ul class="depth_2_list">
+              <li data-tab-user data-tab-client><a href="/kr/company/overview.do">한화시스템</a></li>
+              <li><a href="/kr/company/history.do">연혁</a></li>
+              <li><a href="/kr/company/sites.do">사업장소개</a></li>
+            </ul>
+            <a data-tab="client" class="depth_2" href="/kr/customer/system.do">Contact Us</a>
+          </div>
+        </div>
+        <div data-tab-user data-tab-client class="col col-2">
+          <div class="item">
+            <h3><a href="/kr/business/index.do">사업영역</a></h3>
+            <a class="depth_2" href="/kr/business/defense/space.do">Defense</a>
+            <ul class="depth_3_list">
+              <li><a href="/kr/business/defense/space.do">우주・항공</a></li>
+              <li><a href="/kr/business/defense/isr.do">감시・정찰</a></li>
+              <li><a href="/kr/business/defense/c5i.do">지휘통제・통신・사이버</a></li>
+              <li><a href="/kr/business/defense/naval.do">해양시스템</a></li>
+              <li><a href="/kr/business/defense/land.do">지상</a></li>
+              <li><a href="/kr/business/defense/support.do">통합체계지원</a></li>
+            </ul>
+            <a class="depth_2 ico_outlink" href="/ict/kr/index.do" target="_blank">ICT</a>
+            <ul class="depth_3_list">
+              <li><a href="/ict/kr/business/consulting/intelligent_factory.do" target="_blank">컨설팅</a></li>
+              <li><a href="/ict/kr/business/solution/ai_data_platform.do" target="_blank">솔루션</a></li>
+              <li><a href="/ict/kr/business/tech/app_gen_platform.do" target="_blank">Tech</a></li>
+            </ul>
+           
+          </div>
+        </div>
+        <div class="col col-2">
+          <div class="item">
+            <h3><a href="/kr/company/esg.do">지속가능경영</a></h3>
+            <a class="depth_2" href="/kr/company/esg.do">ESG</a>
+            <ul class="depth_3_list">
+              <li><a href="/kr/company/esg.do#ESG경영">ESG 경영</a></li>
+              <li><a href="/kr/company/esg.do#ESG등급">ESG 등급</a></li>
+              <li><a href="/kr/company/esg.do#ESG공시">ESG 공시</a></li>
+              <li><a href="/kr/company/esg.do#지속가능경영보고서">지속가능경영보고서</a></li>
+            </ul>
+            <a class="depth_2" href="/kr/company/safety/1/view.do">Environmental</a>
+            <ul class="depth_3_list">
+              <li><a href="/kr/company/safety/1/view.do#환경안전보건경영">환경안전보건 경영</a></li>
+              <li><a href="/kr/company/safety/1/view.do#환경영향관리">환경영향관리</a></li>
+              <li><a href="/kr/company/safety/1/view.do#기후변화대응">기후변화 대응</a></li>
+              <li><a href="/kr/company/safety/1/view.do#ECO-YHES">ECO-YHES</a></li>
+            </ul>
+            <a class="depth_2" href="/kr/company/welfare/1/view.do">Social</a>
+            <ul class="depth_3_list">
+              <li><a href="/kr/company/welfare/1/view.do#임직원">임직원</a></li>
+              <li><a href="/kr/company/welfare/1/view.do#품질경영">품질경영</a></li>
+              <li><a href="/kr/company/welfare/1/view.do#동반성장">동반성장</a></li>
+              <li><a href="/kr/company/welfare/1/view.do#사회공헌">사회공헌</a></li>
+            </ul>
+            <a class="depth_2" href="/kr/company/ethics.do">Governance</a>
+            <ul class="depth_3_list">
+              <li><a href="/kr/company/ethics.do#기업지배구조">기업지배구조</a></li>
+              <li><a href="/kr/company/ethics.do#컴플라이언스">윤리 및 컴플라이언스</a></li>
+              <li><a href="/kr/company/ethics.do#리스크">리스크 관리</a></li>
+              <li><a href="/kr/company/ethics.do#정보보호">정보보호</a></li>
+              <li><a href="/kr/company/report.do">제보운영</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col col-2">
+          <div class="item">
+            <h3 data-tab-investor><a href="/kr/investment/overview.do">투자정보</a></h3>
+            <a data-tab-investor class="depth_2" href="/kr/investment/stocks-info.do">주식정보</a>
+            <ul data-tab-investor class="depth_3_list">
+              <li><a href="/kr/investment/stocks-info.do#주식정보">주가정보</a></li>
+              <li><a href="/kr/investment/stocks-info.do#주식현황">주식현황</a></li>
+              <li><a href="/kr/investment/stocks-info.do#주주환원현황">주주환원 현황</a></li>
+            </ul>
+            <a data-tab-investor class="depth_2" href="/kr/investment/financial-info.do">재무정보</a>
+            <ul data-tab-investor class="depth_3_list">
+              <li><a href="/kr/investment/financial-info.do#재무제표">재무제표</a></li>
+              <li><a href="/kr/investment/financial-info.do#실적발표">실적발표</a></li>
+              <li><a href="/kr/investment/financial-info.do#IR일정">IR일정</a></li>
+              <li><a href="/kr/investment/financial-info.do#사업보고서">사업보고서</a></li>
+              <li><a href="/kr/investment/financial-info.do#감사보고서">감사보고서</a></li>
+            </ul>
+            <a data-tab-investor class="depth_2" href="/kr/investment/disclosure01.do">공시정보</a>
+            <ul data-tab-investor class="depth_3_list">
+              <li><a href="/kr/investment/disclosure01.do#공시자료">공시자료</a></li>
+              <li><a href="/kr/investment/disclosure01.do#공시관리규정">공시관리규정</a></li>
+              <li><a href="/kr/investment/disclosure01.do#공고">공고</a></li>
+            </ul>
+            <a class="depth_2" href="/kr/investment/governance.do">기업지배구조</a>
+            <ul class="depth_3_list">
+              <li><a href="/kr/investment/governance.do#주주총회">주주총회</a></li>
+              <li><a href="/kr/investment/governance.do#이사화및위원회">이사회 및 위원회</a></li>
+              <li><a href="/kr/investment/governance.do#정관및규정">정관 및 규정</a></li>
+              <li><a href="/kr/investment/governance.do#기업지배구조">기업지배구조</a></li>
+            </ul>
+          </div>
+        </div>
+        <div data-tab-student class="col col-2">
+          <div class="item">
+            <h3><a href="/kr/recruit/recruit1.do">인재채용</a></h3>
+            <ul class="depth_2_list">
+              <li><a href="/kr/recruit/recruit1.do">인재상</a></li>
+              <li><a href="/kr/recruit/recruit2.do">인사제도</a></li>
+              <li><a href="/kr/recruit/recruit3.do">채용안내</a></li>
+              <li><a href="/kr/recruit/recruit4.do">직무소개</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col col-2">
+          <div class="item">
+            <h3 data-tab-student data-tab-user><a href="/kr/prcenter/news.do">뉴스룸</a></h3>
+            <ul class="depth_2_list">
+              <li data-tab-student><a href="/kr/prcenter/news.do">회사소식</a></li>
+              <li data-tab-user><a href="/kr/prcenter/pr.do">PR 자료</a></li>
+              <li><a href="/kr/customer/newsletter_view.do">뉴스레터</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mo_menu view_mo">
+    <div class="mo_menu_head">
+      <button id="menuChangeBtn" type="button" class="menu_change">
+        Who Are You
+      </button>
+      <div id="mobileHeaderLangButtonWrap" class="mobile_lang_btn">
+        <img src="/resources/img/ic/ic_language_m.svg" alt="언어변경">
+        <a href="/kr/index.do" id="mobileHeaderLangKORButton" class="active">KR</a>
+        <a href="/en/index.do" id="mobileHeaderLangENGButton">EN</a>
+      </div>
+      <button data-toggle="menuClose" type="button" aria-label="메뉴 닫기">
+        <img src="/resources/img/ic/ic_b_close.svg" alt="메뉴 닫기">
+      </button>
+    </div>
+    <div class="mo_menu_body">
+      <div class="nav_depth_1">
+        <button data-toggle="menu-open" type="button">
+          <span>기업정보</span>
+        </button>
+        <div class="nav_depth_2">
+          <ul>
+            <li><a href="/kr/company/overview.do">한화시스템</a></li>
+            <li><a href="/kr/company/history.do">연혁</a></li>
+            <li><a href="/kr/company/sites.do">사업장소개</a></li>
+            <li><a href="/kr/customer/system.do">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav_depth_1">
+        <button data-toggle="menu-open" type="button">
+          <span>사업영역</span>
+        </button>
+        <div class="nav_depth_2">
+          <ul>
+            <li>
+              <a href="/kr/business/index.do">Index</a>
+            </li>
+            <li>
+              <a href="/kr/business/defense/space.do">Defense</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/business/defense/space.do">우주・항공</a></li>
+                <li><a href="/kr/business/defense/isr.do">감시・정찰</a></li>
+                <li><a href="/kr/business/defense/c5i.do">지휘통제・통신・사이버</a></li>
+                <li><a href="/kr/business/defense/naval.do">해양시스템</a></li>
+                <li><a href="/kr/business/defense/land.do">지상</a></li>
+                <li><a href="/kr/business/defense/support.do">통합체계지원</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/ict/kr/index.do" target="_blank" class="ico_outlink">ICT</a>
+              <ul class="nav_depth_3">
+                <li><a href="/ict/kr/business/consulting/intelligent_factory.do" target="_blank">컨설팅</a></li>
+                <li><a href="/ict/kr/business/solution/ai_data_platform.do" target="_blank">솔루션</a></li>
+                <li><a href="/ict/kr/business/tech/app_gen_platform.do" target="_blank">Tech</a></li>
+              </ul>
+            </li>
+           
+          </ul>
+        </div>
+      </div>
+      <div class="nav_depth_1">
+        <button data-toggle="menu-open" type="button">
+          <span>지속가능경영</span>
+        </button>
+        <div class="nav_depth_2">
+          <ul>
+            <li>
+              <a href="/kr/company/esg.do">ESG</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/company/esg.do#ESG경영">ESG 경영</a></li>
+                <li><a href="/kr/company/esg.do#ESG등급">ESG 등급</a></li>
+                <li><a href="/kr/company/esg.do#ESG공시">ESG 공시</a></li>
+                <li><a href="/kr/company/esg.do#지속가능경영보고서">지속가능경영보고서</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/kr/company/safety/1/view.do">Environmental</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/company/safety/1/view.do#환경안전보건경영">환경안전보건 경영</a></li>
+                <li><a href="/kr/company/safety/1/view.do#환경영향관리">환경영향관리</a></li>
+                <li><a href="/kr/company/safety/1/view.do#기후변화대응">기후변화 대응</a></li>
+                <li><a href="/kr/company/safety/1/view.do#ECO-YHES">ECO-YHES</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/kr/company/welfare/1/view.do">Social</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/company/welfare/1/view.do#임직원">임직원</a></li>
+                <li><a href="/kr/company/welfare/1/view.do#품질경영">품질경영</a></li>
+                <li><a href="/kr/company/welfare/1/view.do#동반성장">동반성장</a></li>
+                <li><a href="/kr/company/welfare/1/view.do#사회공헌">사회공헌</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/kr/company/ethics.do">Governance</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/company/ethics.do#기업지배구조">기업지배구조</a></li>
+                <li><a href="/kr/company/ethics.do#컴플라이언스">윤리 및 컴플라이언스</a></li>
+                <li><a href="/kr/company/ethics.do#리스크">리스크 관리</a></li>
+                <li><a href="/kr/company/ethics.do#정보보호">정보보호</a></li>
+                <li><a href="/kr/company/report.do">제보운영</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav_depth_1">
+        <button data-toggle="menu-open" type="button">
+          <span>투자정보</span>
+        </button>
+        <div class="nav_depth_2">
+          <ul>
+            <li>
+              <a href="/kr/investment/overview.do">Index</a>
+            </li>
+            <li>
+              <a href="/kr/investment/stocks-info.do">주식정보</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/investment/stocks-info.do#주식정보">주가정보</a></li>
+                <li><a href="/kr/investment/stocks-info.do#주식현황">주식현황</a></li>
+                <li><a href="/kr/investment/stocks-info.do#주주환원현황">주주환원 현황</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/kr/investment/financial-info.do">재무정보</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/investment/financial-info.do#재무제표">재무제표</a></li>
+                <li><a href="/kr/investment/financial-info.do#실적발표">실적발표</a></li>
+                <li><a href="/kr/investment/financial-info.do#IR일정">IR일정</a></li>
+                <li><a href="/kr/investment/financial-info.do#사업보고서">사업보고서</a></li>
+                <li><a href="/kr/investment/financial-info.do#감사보고서">감사보고서</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/kr/investment/disclosure01.do">공시정보</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/investment/disclosure01.do#공시자료">공시자료</a></li>
+                <li><a href="/kr/investment/disclosure01.do#공시관리규정">공시관리규정</a></li>
+                <li><a href="/kr/investment/disclosure01.do#공고">공고</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/kr/investment/governance.do">기업지배구조</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/investment/governance.do#주주총회">주주총회</a></li>
+                <li><a href="/kr/investment/governance.do#이사회및위원회">이사회 및 위원회</a></li>
+                <li><a href="/kr/investment/governance.do#정관및규정">정관 및 규정</a></li>
+                <li><a href="/kr/investment/governance.do#기업지배구조">기업지배구조</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav_depth_1">
+        <button data-toggle="menu-open" type="button">
+          <span>인재채용</span>
+        </button>
+        <div class="nav_depth_2">
+          <ul>
+            <li><a href="/kr/recruit/recruit1.do">인재상</a></li>
+            <li><a href="/kr/recruit/recruit2.do">인사제도</a></li>
+            <li><a href="/kr/recruit/recruit3.do">채용안내</a></li>
+            <li><a href="/kr/recruit/recruit4.do">직무소개</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav_depth_1">
+        <button data-toggle="menu-open" type="button">
+          <span>뉴스룸</span>
+        </button>
+        <div class="nav_depth_2">
+          <ul>
+            <li><a href="/kr/prcenter/news.do">회사소식</a></li>
+            <li><a href="/kr/prcenter/pr.do">PR 자료</a></li>
+            <li><a href="/kr/customer/newsletter_view.do">뉴스레터</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mo_menu_body menu_change">
+      <div class="nav_depth_1">
+        <button data-toggle="menu-open" type="button">
+          <span>학생</span>
+        </button>
+        <div class="nav_depth_2">
+          <ul>
+            <li><a href="/kr/recruit/recruit1.do">인재상</a></li>
+            <li><a href="/kr/recruit/recruit2.do">인사제도</a></li>
+            <li><a href="/kr/recruit/recruit3.do">채용안내</a></li>
+            <li><a href="/kr/recruit/recruit4.do">직무소개</a></li>
+            <li><a href="/kr/prcenter/news.do">회사소식</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav_depth_1">
+        <button data-toggle="menu-open" type="button">
+          <span>투자자</span>
+        </button>
+        <div class="nav_depth_2">
+          <ul>
+            <li>
+              <a href="/kr/investment/stocks-info.do">주식정보</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/investment/stocks-info.do#주식정보">주가정보</a></li>
+                <li><a href="/kr/investment/stocks-info.do#주식현황">주식현황</a></li>
+                <li><a href="/kr/investment/stocks-info.do#주주환원현황">주주환원 현황</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/kr/investment/financial-info.do">재무정보</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/investment/financial-info.do#재무제표">재무제표</a></li>
+                <li><a href="/kr/investment/financial-info.do#실적발표">실적발표</a></li>
+                <li><a href="/kr/investment/financial-info.do#IR일정">IR일정</a></li>
+                <li><a href="/kr/investment/financial-info.do#사업보고서">사업보고서</a></li>
+                <li><a href="/kr/investment/financial-info.do#감사보고서">감사보고서</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/kr/investment/disclosure01.do">공시정보</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/investment/disclosure01.do#공시자료">공시자료</a></li>
+                <li><a href="/kr/investment/disclosure01.do#공시관리규정">공시관리규정</a></li>
+                <li><a href="/kr/investment/disclosure01.do#공고">공고</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav_depth_1">
+        <button data-toggle="menu-open" type="button">
+          <span>고객</span>
+        </button>
+        <div class="nav_depth_2">
+          <ul>
+            <li><a href="/kr/company/overview.do">한화시스템</a></li>
+            <li>
+              <a href="/kr/business/defense/space.do">Defense</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/business/defense/space.do">우주・항공</a></li>
+                <li><a href="/kr/business/defense/isr.do">감시・정찰</a></li>
+                <li><a href="/kr/business/defense/c5i.do">지휘통제・통신・사이버</a></li>
+                <li><a href="/kr/business/defense/naval.do">해양시스템</a></li>
+                <li><a href="/kr/business/defense/land.do">지상</a></li>
+                <li><a href="/kr/business/defense/support.do">통합체계지원</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/ict/kr/index.do" target="_blank" class="ico_outlink">ICT</a>
+              <ul class="nav_depth_3">
+                <li><a href="/ict/kr/business/consulting/intelligent_factory.do" target="_blank">컨설팅</a></li>
+                <li><a href="/ict/kr/business/solution/ai_data_platform.do" target="_blank">솔루션</a></li>
+                <li><a href="/ict/kr/business/tech/app_gen_platform.do" target="_blank">Tech</a></li>
+              </ul>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+      <div class="nav_depth_1">
+        <button data-toggle="menu-open" type="button">
+          <span>일반 사용자</span>
+        </button>
+        <div class="nav_depth_2">
+          <ul>
+            <li><a href="/kr/company/overview.do">한화시스템</a></li>
+            <li>
+              <a href="/kr/business/defense/space.do">Defense</a>
+              <ul class="nav_depth_3">
+                <li><a href="/kr/business/defense/space.do">우주・항공</a></li>
+                <li><a href="/kr/business/defense/isr.do">감시・정찰</a></li>
+                <li><a href="/kr/business/defense/c5i.do">지휘통제・통신・사이버</a></li>
+                <li><a href="/kr/business/defense/naval.do">해양시스템</a></li>
+                <li><a href="/kr/business/defense/land.do">지상</a></li>
+                <li><a href="/kr/business/defense/support.do">통합체계지원</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="/ict/kr/index.do" target="_blank" class="ico_outlink">ICT</a>
+              <ul class="nav_depth_3">
+                <li><a href="/ict/kr/business/consulting/intelligent_factory.do" target="_blank">컨설팅</a></li>
+                <li><a href="/ict/kr/business/solution/ai_data_platform.do" target="_blank">솔루션</a></li>
+                <li><a href="/ict/kr/business/tech/app_gen_platform.do" target="_blank">Tech</a></li>
+              </ul>
+            </li>
+            
+            <!--li><a href="/kr/prcenter/pr.do">PR 자료</a></li-->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="container">
+		<main id="content" data-page="030105" data-link="030105">
+			<!-- ### 페이지 상단 비주얼 및 내비게이션 ### -->
+<div class="defense-top">
+	<!-- 슬라이드 -->
+	<ul class="defense-slider">
+		<li class="slide1">
+			<div class="visual">
+				<p class="title-depth1">Defense</p>
+				<p class="title-depth2">
+					ISR <span class="small">Intelligent Surveillance and Reconnaissance</span>
+					<span class="sub-text">감시·정찰</span>
+				</p>
+				<p>육·해·공·우주를 아우르는 첨단 레이다 및 전자광학 기술로<br>대한민국을 지키는 완벽한 감시정찰기술 개발을 선도합니다.</p>
+			</div>
+			<div class="control">
+				<a href="/kr/business/defense/space.do">이전 카테고리 : 우주·항공</a>
+				<a href="/kr/business/defense/c5i.do">다음 카테고리 : C5I</a>
+			</div>
+		</li>
+		<li class="slide2">
+			<div class="visual">
+				<p class="title-depth1">Defense</p>
+				<p class="title-depth2">C5I
+					<span class="small">Command, Control, Communications, Computers, Cyber and Intelligence</span>
+					<span class="sub-text">지휘통제·통신·사이버</span>
+				</p>
+				<p>네트워크중심전(NCW, Network Centric Warfare)의 핵심인<br>C5I 분야의 선두주자로 자리매김하고 있습니다.</p>
+			</div>
+			<div class="control">
+				<a href="/kr/business/defense/isr.do">이전 카테고리 : 감시·정찰</a>
+				<a href="/kr/business/defense/naval.do">다음 카테고리 : 해양시스템</a>
+			</div>
+		</li>
+		<li class="slide3">
+			<div class="visual">
+				<p class="title-depth1">Defense</p>
+				<p class="title-depth2">
+					NAVAL
+					<span class="sub-text">해양시스템</span>
+				</p>
+				<p><span class="txt-hanwha light">한화시스템</span>은 해양전투체계 독자 기술과 함정 센서·무장 통합 솔루션을 기반으로,<br>유·무인 복합전투체계(MUM-T) 중심의 '스마트 해군(Smart Navy)'을 구현하며<br>글로벌 해양 전장의 패러다임을 선도합니다.</p>
+			</div>
+			<div class="control">
+				<a href="/kr/business/defense/c5i.do">이전 카테고리 : C5I</a>
+				<a href="/kr/business/defense/land.do">다음 카테고리 : 지상</a>
+			</div>
+		</li>
+		<li class="slide4">
+			<div class="visual">
+				<p class="title-depth1">Defense</p>
+				<p class="title-depth2">SPACE&amp;AIR
+					<span class="sub-text">우주·항공</span></p>
+				<p>우주,항공 전자장비와 계통통합 독자 개발 능력을 보유한 항공전자·우주분야 전문업체입니다.</p>
+			</div>
+			<div class="control">
+				<a href="/kr/business/defense/support.do">이전 카테고리 : 통합체계지원</a>
+				<a href="/kr/business/defense/isr.do">다음 카테고리 : 감시·정찰</a>
+			</div>
+		</li>
+		<li class="slide5">
+			<div class="visual">
+				<p class="title-depth1">Defense</p>
+				<p class="title-depth2">LAND
+					<span class="sub-text">지상</span>
+				</p>
+				<p>임무 중심 기반의 최첨단 지상전투체계를 기반으로 미래 지상 전력을 선도합니다.</p>
+			</div>
+			<div class="control">
+				<a href="/kr/business/defense/naval.do">이전 카테고리 : 해양시스템</a>
+				<a href="/kr/business/defense/support.do">다음 카테고리 : 통합체계지원</a>
+			</div>
+		</li>
+		<li class="slide6">
+			<div class="visual">
+				<p class="title-depth1">Defense</p>
+				<p class="title-depth2">IPS
+					<span class="sub-text">통합체계지원</span>
+				</p>
+				<p><span class="txt-hanwha light">한화시스템</span>은 무기체계 소요제기, 개발, 양산, 운영유지, 폐기 등 총 수명주기동안<br> 최적의 통합체계지원 솔루션을 제공하여 고객만족 극대화를 실현하고 있습니다.</p>
+			</div>
+			<div class="control">
+				<a href="/kr/business/defense/land.do">이전 카테고리 : 지상</a>
+				<a href="/kr/business/defense/space.do">다음 카테고리 : 우주·항공</a>
+			</div>
+		</li>
+	</ul>
+	<ul class="pager">
+		<li><a href="/kr/business/defense/space.do">우주·항공</a></li>
+		<li><a href="/kr/business/defense/isr.do">감시·정찰</a></li>
+		<li><a href="/kr/business/defense/c5i.do">지휘통제·통신·사이버</a></li>
+		<li><a href="/kr/business/defense/naval.do">해양시스템</a></li>
+		<li><a href="/kr/business/defense/land.do">지상</a></li>
+		<li><a href="/kr/business/defense/support.do">통합체계지원</a></li>
+	</ul>
+	<div class="sp-top-menu view_defense">
+		<div class="top">
+			<div class="breadcrumb">
+				<div class="sp-container">
+					<div>
+						<h4>사업영역</h4>
+						<button id="toggleBreadcrumbBtn" type="button" class="toggle-breadcrumb view_mo">Defense</button>
+						<div id="breadcrumbMenus" class="breadcrumb-menus view_mo">
+							<div class="sp-container">
+								<a href="/kr/business/index.do">Index</a>
+								<a href="/kr/business/defense/isr.do" class="active">Defense</a>
+								<a href="/kr/business/itservice/1/1/view.do">ICT</a>
+								<a href="/kr/business/newbiz/uam.do">New Business</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="category-wrap">
+		<div class="category-bar">
+			<div class="inner">
+				<!-- Defense 카테고리 메뉴 -->
+				<nav class="defense-category" aria-label="Defense 카테고리 메뉴">
+					<ul>
+						<li><a href="/kr/business/defense/space.do">우주·항공</a></li>
+						<li><a href="/kr/business/defense/isr.do">감시·정찰</a></li>
+						<li><a href="/kr/business/defense/c5i.do">지휘통제·통신·사이버</a></li>
+						<li><a href="/kr/business/defense/naval.do">해양시스템</a></li>
+						<li><a href="/kr/business/defense/land.do">지상</a></li>
+						<li><a href="/kr/business/defense/support.do">통합체계지원</a></li>
+					</ul>
+				</nav>
+
+				<script src="/resources/js/ui.defense.pc.js"></script>
+<!-- 페이지경로 및 공유 -->
+<div id="aside">
+	<dl class="breadcrumb">
+		<dt>현재 페이지경로</dt>
+		<dd>
+			<ul class="depth">
+				<li>사업영역</li>
+				<li>
+					<a href="#none" aria-expanded="false">Defense</a>
+				</li>
+				<li>
+					<ul class="navi">
+					</ul>
+				</li>
+			</ul>
+		</dd>
+	</dl>
+	<div class="buttons">
+		<dl class="nav-share">
+			<dt>공유하기<button type="button" aria-expanded="false" id="openShareModal">공유하기 항목 펼치기</button></dt>
+			<dd></dd>
+		</dl>
+		<dl class="menu-defense">
+			<dt>디펜스 전체메뉴<button type="button" aria-expanded="false">디펜스 전체메뉴 보기</button></dt>
+			<dd class="defense-nav">
+				<nav aria-label="디펜스 전체 메뉴">
+					<ul class="depth1">
+						<li>
+							<a href="/kr/business/defense/space.do">우주ㆍ항공</a>
+							<ul>
+								<li><a href="/kr/business/defense/space/space_index.do">우주</a></li>
+								<li><a href="/kr/business/defense/space/avonics_index.do">항공</a></li>
+							</ul>
+						</li>
+						<li>
+							<a href="/kr/business/defense/isr.do">감시ㆍ정찰</a>
+							<ul>
+								<li><a href="/kr/business/defense/isr/radar_index.do">레이다</a></li>
+								<li><a href="/kr/business/defense/isr/electronic_index.do">전자광학</a></li>
+							</ul>
+						</li>
+						<li>
+							<a href="/kr/business/defense/c5i.do">지휘통제ㆍ통신ㆍ사이버</a>
+							<ul>
+								<li><a href="/kr/business/defense/c5i/communication_index.do">통신</a></li>
+								<li><a href="/kr/business/defense/c5i/control_index.do">지휘통제</a></li>
+								<li><a href="/kr/business/defense/c5i/cyber_index.do">사이버</a></li>
+							</ul>
+						</li>
+						<li>
+							<a href="/kr/business/defense/naval.do">해양시스템</a>
+							<ul>
+								<li><a href="/kr/business/defense/naval/combat_index.do">함정 전투체계</a></li>
+								<li><a href="/kr/business/defense/naval/marine_index.do">해양 무인체계</a></li>								
+								<li><a href="/kr/business/defense/naval/ecs_index.do">함정 통합기관제어체계</a></li>
+								<li><a href="/kr/business/defense/naval/battleship_index.do">Smart Battleship</a></li>
+							</ul>
+						</li>
+						<li>
+							<a href="/kr/business/defense/land.do">지상</a>
+							<ul>
+								<li><a href="/kr/business/defense/land/battlefield_index.do">통합전장시스템</a></li>
+								<li><a href="/kr/business/defense/land/warrior_index.do">워리어플랫폼</a></li>
+								<li><a href="/kr/business/defense/land/dronebot_index.do">드론봇 전투체계</a></li>
+								<li><a href="/kr/business/defense/land/laser_index.do">레이저 무기</a></li>
+								<li><a href="/kr/business/defense/land/watch_index.do">기동형 복합감시체계</a></li>
+							</ul>
+						</li>
+						<li>
+							<a href="/kr/business/defense/support.do">통합체계지원</a>
+						</li>
+					</ul>
+					<button type="button" class="ui-close" data-toggle="btn-close">디펜스 전체메뉴 닫기</button>
+				</nav>
+			</dd>
+		</dl>
+	</div>
+</div></div>
+		</div>
+	</div>
+</div>
+<!-- // -->
+<!-- ########## 본문 시작 ########## -->
+			<!-- ##### 컨텐츠 인트로 영역 ##### -->
+			<div class="defense-cont bg">
+				<div class="inner">
+					<div class="page-title">
+						<h1>지상</h1>
+						<p><strong><span class="txt-hanwha">한화시스템</span>은 지상 전장에서 전투력을 극대화하기 위해 운용되는 각종 기동·화력·방공 무기체계의 두뇌 역할을 담당하는 통합전장시스템을 공급합니다.</strong><br>
+						전투원의 개인장비에 첨단 기술을 접목하여 임무수행 능력을 강화하는 워리어플랫폼과 지상무인체계의 핵심을 담당하는 원격통제 솔루션을
+						연구개발하고 있습니다.<br/> <span class="txt-hanwha">한화시스템</span>은 육군의 전투력 극대화를 위하여 초연결·자동화·지능화·무인화된 지상시스템 솔루션을 제공하고자 합니다.
+						</p>
+					</div>
+					<ul class="flagship-item">
+						<li class="land-item01 lower">
+							<dl>
+								<dt>
+									<p class="medium">통합전장시스템</p>
+								</dt>
+								<dd>
+									장갑차의 핵심 두뇌역할을 하는 자동 사격통제시스템과 인공 지능(AI) 기반 상황인식용 카메라를 포함한 통합전장시스템
+									<a href="/kr/business/defense/land/battlefield_index.do" class="link-more">Read more</a>
+								</dd>
+							</dl>
+						</li>
+						<li class="reverse land-item02 lower">
+							<dl>
+								<dt>
+									<p class="medium">워리어플랫폼</p>
+								</dt>
+								<dd>
+									개인병사의 전투력 극대화와 생존성 확보를 위한 웨어러블 전투체계
+									<a href="/kr/business/defense/land/warrior_index.do" class="link-more">Read more</a>
+								</dd>
+							</dl>
+						</li>
+						<li class="land-item03 lower">
+							<dl>
+								<dt>
+									<p class="medium">드론봇 전투체계</p>
+								</dt>
+								<dd>
+									지상 로봇과 드론을  원격 운용·통제하여
+									수색·정찰·경계 및 타격 임무를 수행하는 전투체계
+									<a href="/kr/business/defense/land/dronebot_index.do" class="link-more">Read more</a>
+								</dd>
+							</dl>
+						</li>
+						<li class="reverse land-item04 lower">
+							<dl>
+								<dt>
+									<p class="medium">레이저 무기</p>
+								</dt>
+								<dd>
+									고에너지 레이저로 고속 소형 표적에 대한<br> 정밀 타격이 가능한 미래형 무기체계
+									<a href="/kr/business/defense/land/laser_index.do" class="link-more">Read more</a>
+								</dd>
+							</dl>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<!-- ##### 컨텐츠 상세 영역 ##### -->
+			<div class="defense-cont">
+				<div class="inner">
+					<!-- PRODUCT LINES -->
+					<h2 class="sub-title">PRODUCT LINES</h2>
+					<ul class="product-lines">
+						<li>
+							<a href="/kr/business/defense/land/battlefield_index.do">
+								<div class="image-wrap view_pc">
+									<img src="/resources/img/pc/business/defense/land/product01.jpg" alt="">
+								</div>
+								<div class="image-wrap view_mo">
+									<img src="/resources/img/mobile/business/defense/land/product01.jpg" alt="">
+								</div>
+								<dl class="desc">
+									<dt>통합전장시스템</dt>
+									<dd>
+										한화시스템은 30여년간 K2전차, K21장갑차, K9자주포, 30mm 차륜형대공포와 같은 가동·화력·방공무기체계에 사격통제시스템을 개발하여 공급하고 있으며 이를 바탕으로 소형무인기대응레이저체계 등의 신무기체계를 위한 사격통제시스템을 개발하고 있습니다.
+										<span class="link-more no-line">See products</span>
+									</dd>
+								</dl>
+							</a>
+						</li>
+						<li>
+							<a href="/kr/business/defense/land/warrior_index.do">
+								<div class="image-wrap view_pc">
+									<img src="/resources/img/pc/business/defense/land/product02.jpg" alt="">
+								</div>
+								<div class="image-wrap view_mo">
+									<img src="/resources/img/mobile/business/defense/land/product02.jpg" alt="">
+								</div>
+								<dl class="desc">
+									<dt>워리어플랫폼</dt>
+									<dd>
+										한화시스템은 10여년간 지속적인 연구개발을 통하여 개인전투원의 생존성, 기동성, 임무 지속성, 치명성 및 지휘통제·상황인식능력을 극대화시키고 있습니다.
+										<span class="link-more no-line">See products</span>
+									</dd>
+								</dl>
+							</a>
+						</li>
+						<li>
+							<a href="/kr/business/defense/land/dronebot_index.do">
+								<div class="image-wrap view_pc">
+									<img src="/resources/img/pc/business/defense/land/product03.jpg" alt="">
+								</div>
+								<div class="image-wrap view_mo">
+									<img src="/resources/img/mobile/business/defense/land/product03.jpg" alt="">
+								</div>
+								<dl class="desc">
+									<dt>드론봇 전투체계</dt>
+									<dd>
+										한화시스템은 2005년 국내 최초 지상무인체계 통제시스템인 국방로봇 원격통제스테이션 개발을 시작으로 지상무인로봇 분야와 드론봇 분야의<br>
+										통제 체계를 개발해왔습니다.
+										<span class="link-more no-line">See products</span>
+									</dd>
+								</dl>
+							</a>
+						</li>
+						<!-- <li>
+							<a href="/kr/business/defense/land/smart_index.do">
+								<div class="image-wrap view_pc">
+									<img src="/resources/img/pc/business/defense/land/product04.jpg" alt="">
+								</div>
+								<div class="image-wrap view_mo">
+									<img src="/resources/img/mobile/business/defense/land/product04.jpg" alt="">
+								</div>
+								<dl class="desc">
+									<dt>소형 공격형 드론체계</dt>
+									<dd>
+										소형 공격형 드론체계는 체계 종합·비행체·지상통제장치·발사장치 등으로 구성된 지상장비, 비행체와 지상통제장치간 데이터를 송수신하는
+										데이터링크, 그리고 주 임무를 수행하는 임무장비로 구성됩니다.
+										<span class="link-more no-line">See products</span>
+									</dd>
+								</dl>
+							</a>
+						</li> -->
+						<li>
+							<a href="/kr/business/defense/land/watch_index.do">
+								<div class="image-wrap view_pc">
+									<img src="/resources/img/pc/business/defense/land/product05.jpg" alt="">
+								</div>
+								<div class="image-wrap view_mo">
+									<img src="/resources/img/mobile/business/defense/land/product05.jpg" alt="">
+								</div>
+								<dl class="desc">
+									<dt>기동형 복합감시체계</dt>
+									<dd>
+										기동형 복합감시체계는 레이다 센서와 영상감시센터, 정찰 드론을 이용하여 가시선, 비가시선의 표적을 탐지하고 식별합니다. 식별한 표적에 대한 신속한 대응이 이루어지도록 상위체계로 감시결과를 실시간 보고하는 임무를 수행합니다.
+										<span class="link-more no-line">See products</span>
+									</dd>
+								</dl>
+							</a>
+						</li>
+						<li>
+							<a href="/kr/business/defense/land/laser_index.do">
+								<div class="image-wrap view_pc">
+									<img src="/resources/img/pc/business/defense/land/product06.jpg" alt="">
+								</div>
+								<div class="image-wrap view_mo">
+									<img src="/resources/img/mobile/business/defense/land/product06.jpg" alt="">
+								</div>
+								<dl class="desc">
+									<dt>레이저 무기</dt>
+									<dd>
+										한화시스템은 고에너지 레이저로 고속 소형 표적에 대한 정밀 타격이 가능한 미래형 무기체계인 레이저시스템을 개발하였으며, 방공 및 공병 등 다양한 분야에 활용하여 글로벌 방산시장에서 새로운 성장 동력을 확보해나갈 예정입니다.
+										<span class="link-more no-line">See products</span>
+									</dd>
+								</dl>
+							</a>
+						</li>
+					</ul>
+
+					<!-- NEWS -->
+					<!-- <h2 class="sub-title">NEWS</h2>
+					<ul class="product-info news half">
+						<li>
+							<a href="https://www.sedaily.com/NewsView/1ZBJXK0K2Z" target="_blank">
+								<div class="image-wrap">
+									<div style="background-image: url('/resources/img/pc/business/defense/land/news01.jpg');"></div>
+								</div>
+								<p class="title">1km 떨어진 전장 스마트폰으로…한화시스템, 개인감시체계 개발</p>
+								<span class="link-more">Read more</span>
+							</a>
+						</li>
+						<li>
+							<a href="https://news.wowtv.co.kr/NewsCenter/News/Read?articleId=A202007020090&t=NNv" target="_blank">
+								<div class="image-wrap">
+									<div style="background-image: url('/resources/img/pc/business/defense/land/news02.jpg');"></div>
+								</div>
+								<p class="title">&quot;동전 크기도 식별&quot;...&apos;킬러 드론&apos; 잡는 드론탐지레이다</p>
+								<span class="link-more">Read more</span>
+							</a>
+						</li>
+					</ul> -->
+				</div>
+			</div>
+
+			<!-- ##### SNS 영역 ##### -->
+			<!-- <div class="defense-cont bg sns">
+				<div class="inner">
+					<h2 class="sub-title">SNS</h2>
+					<ul class="product-info news">
+						<li>
+							<a href="https://www.facebook.com/hanwhasystems/photos/a.837913526311981/2504254603011190/?type=3&theater" target="_blank">
+								<div class="image-wrap">
+									<div style="background-image: url('/resources/img/pc/business/defense/land/sns01.jpg');"></div>
+								</div>
+								<p class="title">첨단기술과 장구류룰 접목하여 임무 수행 능력을 올리는 개인전투체계</p>
+								<span class="link-more">Read more</span>
+							</a>
+						</li>
+						<li>
+							<a href="https://www.facebook.com/hanwhasystems/posts/2862580527178594" target="_blank">
+								<div class="image-wrap">
+									<div style="background-image: url('/resources/img/pc/business/defense/land/sns02.jpg');"></div>
+								</div>
+								<p class="title">군대 역시 똑똑해져야 더욱 강해진다 &apos;지능형 스마트 부대&apos;를 알아보자!</p>
+								<span class="link-more">Read more</span>
+							</a>
+						</li>
+						<li>
+							<a href="https://post.naver.com/viewer/postView.nhn?volumeNo=29318841&memberNo=41223057&navigationType=push" target="_blank">
+								<div class="image-wrap">
+									<div style="background-image: url('/resources/img/pc/business/defense/land/sns03.jpg');"></div>
+								</div>
+								<p class="title">지능형 스마트부대란?</p>
+								<span class="link-more">Read more</span>
+							</a>
+						</li>
+					</ul>
+
+				</div>
+			</div> -->
+			<!--- ////////// 본문 끝 ////////// --->
+
+		</main>
+		<!-- ##################################### -->
+	</div>
+
+	<!-- ##################################### -->
+	<!-- # FOOTER -->
+	<!-- ##################################### -->
+	<footer id="spFooter" class="sp_footer">
+  <div class="sp_container">
+    <div class="sp_footer_top">
+      <div class="sp_footer_top_logo">
+          <a href="https://www.hanwhasystems.com/kr/index.do">
+            <img class="view_pc" src="/resources/img/footer_logo.svg" alt="한화시스템 로고">
+            <img class="view_mo" src="/resources/img/footer_logo_m.svg" alt="한화시스템 로고">
+          </a>
+      </div>
+      <div class="sp_footer_top_menus">
+        <div>
+          <h5><a href="/kr/company/overview.do">기업정보</a></h5>
+          <a href="/kr/company/overview.do">한화시스템</a>
+          <a href="/kr/company/history.do">연혁</a>
+          <a href="/kr/company/sites.do">사업장 소개</a>
+          <a href="/kr/customer/system.do">Contact Us</a>
+        </div>
+        <div>
+          <h5><a href="/kr/business/index.do">사업영역</a></h5>
+          <a href="/kr/business/defense/space.do">Defense</a>
+          <a href="/ict/kr/index.do" target="_blank" class="ico_outlink">ICT</a>
+        </div>
+        <div>
+          <h5><a href="/kr/company/esg.do">지속가능경영</a></h5>
+          <a href="/kr/company/esg.do">ESG</a>
+          <a href="/kr/company/safety/1/view.do">Environment</a>
+          <a href="/kr/company/welfare/1/view.do">Social</a>
+          <a href="/kr/company/ethics.do">Governance</a>
+        </div>
+        <div>
+          <h5><a href="/kr/investment/overview.do">투자정보</a></h5>
+          <a href="/kr/investment/stocks-info.do">주식정보</a>
+          <a href="/kr/investment/financial-info.do">재무정보</a>
+          <a href="/kr/investment/disclosure01.do">공시정보</a>
+          <a href="/kr/investment/governance.do">기업지배구조</a>
+        </div>
+        <div>
+          <h5><a href="/kr/recruit/recruit1.do">인재채용</a></h5>
+          <a href="/kr/recruit/recruit1.do">인재상</a>
+          <a href="/kr/recruit/recruit2.do">인사제도</a>
+          <a href="/kr/recruit/recruit3.do">채용안내</a>
+          <a href="/kr/recruit/recruit4.do">직무소개</a>
+        </div>
+        <div>
+          <h5><a href="/kr/prcenter/news.do">뉴스룸</a></h5>
+          <a href="/kr/prcenter/news.do">회사소식</a>
+          <a href="/kr/prcenter/pr.do">PR자료</a>
+          <a href="/kr/customer/newsletter_view.do">뉴스레터</a>
+        </div>
+      </div>
+      <div class="sp_footer_top_etc">
+        <a href="/kr/etc/21/policy.do"><strong>개인정보처리방침</strong></a>
+        <a href="/kr/etc/sitemap.do">사이트맵</a>
+        <a href="/kr/company/report.do">제보하기</a>
+      </div>
+    </div>
+    <div class="sp_footer_bottom">
+      <div>
+        <p class="sp_footer_bottom_copyright">Copyright © 2022 Hanwha Systems Co., Ltd. All rights reserved.</p>
+      </div>
+      <nav class="sp_sns" aria-label="SNS 바로가기">
+        <!-- <a href="https://www.facebook.com/hanwhasystems/?notif_id=1513500332743659&notif_t=page_fan" target="_blank" title="새창) 한화시스템 페이스북" class="sp_facebook">
+          <img src="/resources/img/facebook.png" alt="페이스북">
+        </a> -->
+        <!-- <a href="https://m.post.naver.com/my.nhn?memberNo=41223057" target="_blank" title="새창) 한화시스템 네이버 포스트" class="sp_naver_post">
+          <img src="/resources/img/naver_post.png" alt="네이버포스트">
+        </a> -->
+        <a href="https://blog.naver.com/prologue/PrologueList.naver?blogId=hanwhasystems_&skinType=&skinId=&from=menu" target="_blank" title="새창) 한화시스템 네이버 블로그" class="sp_naver_post">
+          <img src="/resources/img/naver_blog.png" alt="네이버블로그">
+        </a>
+        <a href="https://www.youtube.com/hanwhasystems" target="_blank" title="새창) 한화시스템 유튜브" class="sp_youtube">
+          <img src="/resources/img/youtube.png" alt="유튜브">
+        </a>
+        <a href="https://www.linkedin.com/company/hanwha-systems" target="_blank" title="새창) 한화시스템 링크드인" class="sp_linkedin">
+          <img src="/resources/img/linkedin.png" alt="링크드인">
+        </a>
+      </nav>
+      <div>
+        <button id="subsidiaryButton" type="button" class="sp_footer_bottom_family" aria-expanded="false" aria-controls="footerQnb">
+          FAMILY SITE
+          <img class="btn_img" src="/resources/img/footer_family_plus.svg" alt="">
+        </button>
+      </div>
+      <div id="footerQnb" class="qnb" role="region" aria-labelledby="subsidiaryButton">
+        <div class="qnb_wrap">
+          <div class="qnb_body">
+            <div class="qnb_area">
+              <div class="single_wrap">
+                <div>
+                  <h5>관련사이트</h5>
+                  <div class="qnb_single">
+                    <a href="https://hiper.hanwhasystems.com/" target="_blank">전자구매시스템(방산)</a>
+                    <a href="https://www.hcps.hsnc.co.kr/login.do" target="_blank">전자구매시스템(ICT)</a>
+                  </div>
+                </div>
+                <div>
+                  <h5><a class="txt-hanwha light" href="https://www.hanwha.co.kr/" target="_blank">한화그룹</a></h5>
+                </div>
+              </div>
+            </div>
+            <div class="qnb_area">
+              <h5>우주항공·방산·기계</h5>
+                <div class="qnb_single">
+                  <a class="txt-hanwha light" href="https://www.hanwhacorp.co.kr/index.jsp" target="_blank">(주)한화</a>
+                  <a class="txt-hanwha light" href="https://www.hanwhaaerospace.com" target="_blank">한화에어로스페이스</a>
+                  <a class="txt-hanwha light" href="https://www.hanwhavision.com/" target="_blank">한화비전</a>
+                  <a class="txt-hanwha light" href="https://www.hanwhasemitech.com/ko/" target="_blank">한화세미텍</a>
+                  <a class="txt-hanwha light" href="https://www.hanwhamomentum.com/" target="_blank">한화모멘텀</a>
+                  <a class="txt-hanwha light" href="https://hanwharobotics.co.kr/" target="_blank">한화로보틱스</a>
+                </div>
+            </div>
+            <div class="qnb_area">
+              <h5>에너지·오션</h5>
+                <div class="qnb_single">
+                  <a class="txt-hanwha light" href="https://www.hanwhasolutions.com/ko/" target="_blank">한화솔루션</a>
+                  <a class="txt-hanwha light" href="https://www.hanwhaocean.com/" target="_blank">한화오션</a>
+                  <a class="txt-hanwha light" href="https://www.hanwha-energy.com" target="_blank">한화에너지</a>
+                  <a class="txt-hanwha light" href="https://www.hanwhaimpact.com/kr/index" target="_blank">한화임팩트</a>
+                  <a class="txt-hanwha light" href="https://www.hanwhapowersystems.co.kr/" target="_blank">한화파워</a>
+                  <a class="txt-hanwha light" href="https://www.htpchem.com/" target="_blank">한화토탈에너지스</a>
+                  <a class="txt-hanwha light" href="https://www.hanwha-engine.com/" target="_blank">한화엔진</a>
+                  <a class="txt-hanwha light" href="https://www.hwam.co.kr/" target="_blank">한화첨단소재</a>
+                  <a href="https://www.yncc.co.kr/ko/index.do" target="_blank">여천NCC</a>
+                </div>
+            </div>
+            <div class="qnb_area">
+              <h5>금융</h5>
+              <div class="qnb_single">
+                <a class="txt-hanwha light" href="https://www.hanwhalife.com/index.jsp" target="_blank">한화생명</a>
+                <a class="txt-hanwha light" href="https://www.hwgeneralins.com/" target="_blank">한화손보</a>
+                <a class="txt-hanwha light" href="http://www.hanwhafund.co.kr/webapp/hw_kor/hw_sys/hw_main.jsp" target="_blank">한화자산운용</a>
+                <a class="txt-hanwha light" href="https://www.hanwhawm.com/main/main/index.cmd" target="_blank">한화투자증권</a>
+                <a class="txt-hanwha light" href="https://www.hanwhasbank.com/main.act" target="_blank">한화저축은행</a>
+                <a class="txt-hanwha light" href="https://www.hanwhalifefs.com/" target="_blank">한화생명금융서비스</a>
+              </div>
+            </div>
+            <div class="qnb_area">
+              <h5>유통·서비스</h5>
+              <div class="qnb_single">
+                <a class="txt-hanwha light" href="https://www.hwrc.co.kr/hwrc/index.do" target="_blank">한화호텔&amp;리조트</a>
+                <a class="txt-hanwha light" href="https://www.hanwhagalleria.co.kr/" target="_blank">한화갤러리아</a>
+                <a class="txt-hanwha light" href="https://www.hanwhaconnect.co.kr" target="_blank">한화커넥트</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- ##################################### -->
+</div>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+site_id,company_id,site_name,address,country,lat,lon,site_type,main_process,single_site_dependency,source_id,confidence,verification_status
+SITE-0001,CMP-0001,Changwon Plant 1,Changwon-si Gyeongsangnam-do,KR,,,plant,Aircraft engine materials and parts localization event site,unknown,SRC-0004,5,partial
+SITE-0002,CMP-0001,Hanwha Materials Joint Research Center,Korea Institute of Materials Science,KR,,,research_center,Aircraft engine core materials research,unknown,SRC-0004,5,partial

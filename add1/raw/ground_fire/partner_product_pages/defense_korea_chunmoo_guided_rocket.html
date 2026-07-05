@@ -1,0 +1,1871 @@
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1"/>
+<meta http-equiv="Expires" content="0"/>
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta property="og:image" content="https://www.defense-korea.com/source/assets/images/common/logo-web.png">
+<link rel="shortcut icon" href="https://www.defense-korea.com/source/assets/images/common/favicon.ico">
+<link type="text/css" rel="stylesheet" href="/source/assets/style/base.css"/>
+<link type="text/css" rel="stylesheet" href="/source/assets/style/layout.css"/>
+<link type="text/css" rel="stylesheet" href="/source/assets/style/main.css"/>
+		
+<link type="text/css" rel="stylesheet" href="/source/assets/style/contents.css"/>
+
+<link type="text/css" rel="stylesheet" href="/source/assets/style/animate.css"/>
+<link type="text/css" rel="stylesheet" href="/source/assets/style/layerPopup.css"/>
+<link type="text/css" rel="stylesheet" href="/source/assets/plugin/owl.theme.default.min.css"/>
+<link type="text/css" rel="stylesheet" href="/source/assets/plugin/owl.carousel.min.css"/>
+<link type="text/css" rel="stylesheet" href="/source/assets/plugin/slider-pro.css"/>
+<link type="text/css" rel="stylesheet" href="/source/assets/style/layerPopup.css"/>
+<link rel="stylesheet" media="all" href="//fonts.googleapis.com/css?family=Roboto:400,400italic,700,300,700italic&amp;subset=latin-ext,latin,greek" />
+<link rel="stylesheet" media="all" href="//fonts.googleapis.com/css?family=Source+Code+Pro&amp;subset=latin,latin-ext" />
+
+<script type="text/javascript" src="/source/assets/plugin/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/source/assets/plugin/owl.carousel.js"></script>
+<script type="text/javascript" src="/source/assets/plugin/jquery.sliderPro.js"></script>
+<script type="text/javascript" src="/source/assets/script/main.js?v=002758"></script>
+<script type="text/javascript" src="/source/assets/script/common.js?v=002758"></script>
+
+<script type="text/javascript" src="/source/assets/script/jquery.form.min.js" charset="utf-8"></script>
+<script type="text/javascript" src="/source/assets/script/multi-select.min.js" charset="utf-8"></script>
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<meta name="title" content="CHUNMOO GUIDED ROCKET &amp; MISSILES Iformation">
+<meta name="keywords" content="CHUNMOO GUIDED ROCKET &amp; MISSILES, Hanwha Aerospace      ">
+<meta name="description" content="Information of CHUNMOO GUIDED ROCKET &amp; MISSILES">
+<head>
+<script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit" async defer></script>
+<script type="text/javascript">
+                
+		var onloadCallback = function() {
+		//Render the recaptcha1 on the element with ID "recaptcha1"
+		  recaptcha1 = grecaptcha.render('recaptcha1', {
+		    'sitekey' : '6LfdF9oZAAAAAOHUVV3zukXePiIYkq5mdxLHakso', //Replace this with your Site key
+		    'theme' : 'light'
+		  });
+		  
+		  //Render the recaptcha2 on the element with ID "recaptcha2"
+		  recaptcha2 = grecaptcha.render('recaptcha2', {
+		    'sitekey' : '6LfdF9oZAAAAAOHUVV3zukXePiIYkq5mdxLHakso', //Replace this with your Site key
+		    'theme' : 'light'
+		  });
+		};
+  
+        $(document).ready(function () {
+
+        });
+
+		function fnMovieOpen() {
+			var prdctMV = '';
+			
+			if (prdctMV && !prdctMV.startsWith('http')) {
+				prdctMV = 'https://' + prdctMV;
+			}
+			
+			document.getElementById("player").src = prdctMV;
+		}
+
+        function fnContactOpen(){
+        	$("#emailText").text('');
+        	$("#emailTo").val('');
+        	$("#emailCmpSeq").val('130');
+        	$("#emailFrom").val("");
+        	$("#emailCont").val("");
+        	$("#nationCode").val("");
+        	$("#nationNm").val("");
+        	grecaptcha.reset(recaptcha2);
+        }
+        
+        function fnSendMailTemp(){
+        	$("#emailText").text('');
+        	$("#emailTo").val('');
+        	$("#emailCmpSeq").val('130');
+        	$("#emailFrom").val($("#emailFromTemp").val());
+        	$("#emailCont").val($("#emailContTemp").val());
+        	$("#nationCode").val($("#nationCodeTemp").val());
+        	
+        	var v = grecaptcha.getResponse(0);
+            if(v.length == 0)
+            {
+            	alert("Check chptcha.");
+            	return false;
+            }
+            
+        	var frm = $("form[name=mailForm]");
+        	
+        	if($("#emailFrom").val()==""){
+        		alert("Please enter your Email");
+        		return;
+        	}
+        	
+        	if(!isEmail($("#emailFrom").val())){
+        		alert("Please enter your Email");
+        		return;
+        	}
+        	
+        	if($("#emailCont").val()==""){
+        		alert("Please enter Message");
+        		return;
+        	}
+        	
+        	if($("#nationCode").val()==""){
+        		alert("Please Select Nation");
+        		return;
+        	}
+        	$("#nationNm").val($("#nationCode option:selected").text());
+        	
+        	var fnApplyCallback = function (objResponse, statusText, xhr, $from) {
+                if (statusText == "success") {
+                	if(objResponse["result"] == "S"){
+                    	alert("Mail Send Completed");
+                    	$("[id*=layer-popup]").hide();
+                	}else{
+                		alert("Mail Send Err.");
+                	}            
+                } else {
+                    alert("데이터 전송 중 오류가 발생하였습니다.");
+                }
+            }
+
+            var options = {
+                url: "/web/contact/proc",
+                type: "post",
+                dataType: 'json',
+                contentType: false,
+                processData: false,
+                success: fnApplyCallback,
+                error: function (data, result, resultMsg) {
+                    alert("데이터 전송 중 오류가 발생하였습니다.");
+                }
+            };
+
+            frm.ajaxSubmit(options);
+        }
+        
+      	//이메일 체크 정규식
+        function isEmail(asValue) {
+        	var regExp = /^[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*@[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*\.[a-zA-Z]{2,3}$/i;
+        	return regExp.test(asValue); // 형식에 맞는 경우 true 리턴	
+
+        }
+        
+        function fnSendMail(){
+        	var v = grecaptcha.getResponse(1);
+            if(v.length == 0)
+            {
+            	alert("Check chptcha.");
+            	return false;
+            }
+            
+        	var frm = $("form[name=mailForm]");
+        	
+        	if($("#emailFrom").val()==""){
+        		alert("Please enter your Email");
+        		return;
+        	}
+        	
+        	if(!isEmail($("#emailFrom").val())){
+        		alert("Please enter your Email");
+        		return;
+        	}
+        	
+        	if($("#emailCont").val()==""){
+        		alert("Please enter Message");
+        		return;
+        	}
+        	
+        	if($("#nationCode").val()==""){
+        		alert("Please Select Nation");
+        		return;
+        	}
+        	$("#nationNm").val($("#nationCode option:selected").text());
+        	
+        	var fnApplyCallback = function (objResponse, statusText, xhr, $from) {
+                if (statusText == "success") {
+                	if(objResponse["result"] == "S"){
+                    	alert("Mail Send Completed");
+                    	$("[id*=layer-popup]").hide();
+                	}else{
+                		alert("Mail Send Err.");
+                	}            
+                } else {
+                    alert("데이터 전송 중 오류가 발생하였습니다.");
+                }
+            }
+
+            var options = {
+                url: "/web/contact/proc",
+                type: "post",
+                dataType: 'json',
+                contentType: false,
+                processData: false,
+                success: fnApplyCallback,
+                error: function (data, result, resultMsg) {
+                    alert("데이터 전송 중 오류가 발생하였습니다.");
+                }
+            };
+
+            frm.ajaxSubmit(options);
+        }
+
+        
+        function fnViewId(_url, _seq, id) {
+            var frm = document.searchForm;
+        	$("input[name='"+id+"']").val( _seq );
+        	frm.action = _url;
+        	frm.method = "get";
+        	frm.submit();
+        }
+        
+        function fnGoList(){
+        	var frm = document.searchForm;        	
+        	if($("#searchGubun").val() =="S"){
+        		frm.action = "/web/search/list";
+        	}else{
+        		frm.action = "./list";	
+        	}
+        	
+         	frm.method = "get";
+         	frm.submit();
+        }
+
+        
+        // ]]>
+    </script>
+    
+
+</head>
+<body>
+	<div id="skipnavi">
+		<a href="#content">본문</a>
+		<a href="#gnb">주메뉴 바로가기</a>
+	</div>
+	<!-- wapper-element -->
+	<div class="wapper-element">
+		<!--// header -->
+		<header class="header-element">
+	   		
+
+
+
+
+
+
+
+
+
+  
+
+
+
+	
+			<div class="body-area">
+				<nav id="gnb">
+					<ul class="gnb-element">
+						<li class="main-logo">
+							<a href="http://www.dapa.go.kr/dapa_en/main.do" target="_blank"><img src="/source/assets/images/common/logo_dapa.png"></a>
+							<a href="https://kdia.or.kr:449/resource/KDIA/html/index.html" target="_blank"><img src="/source/assets/images/common/logo_kdia.png"></a>
+						</li>
+						<li>
+							<a href="/web/main">Home</a>
+						</li>
+						<li>
+							<a href="/web/cmpny/list">Companies</a>
+						</li>					
+						<li>
+							<a href="/web/prdct/list">Products</a>
+						</li>
+						<li>
+							<a href="/web/indCoo/intro">Offset</a>
+						</li>							
+						<li>
+							<a href="/web/etc/dapa">About Us</a>
+						</li>
+						<li>
+							<a href="/web/etc/contact">Contact Us</a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+			
+			<div class="search-keywords mobile-none">
+				<div class="search-area">
+					<input type="text" id="topSearchKeywordTemp" name="topSearchKeywordTemp" placeholder="keywords" value=""  onKeyDown="onKeyDown();">
+					<button class="key-btn" onclick="fnTopSearch()";>SEARCH</button>
+				</div>
+			</div>		
+				
+			<div class="media-body-area">
+				<nav>
+					<div class="mob_gnb" id="mob_gnb">
+						<ul class="media-gnb-element">
+							<li class=""></li>
+							<li class="main-logo">
+								<a href="http://www.dapa.go.kr/dapa_en/main.do" target="_blank"><img src="/source/assets/images/common/logo_dapa.png"></a>
+								<a href="https://www.kdia.or.kr/eng/main/index.do" target="_blank"><img src="/source/assets/images/common/logo_kdia.png"></a>
+							</li>
+						</ul>
+						<button type="button" class="btn_menu"><span>메뉴열기</span><i></i><i></i><i></i></button>
+						<ul class="media-gnb-menu">
+							<li class="btn-x">
+							</li>
+							<li>
+								<a href="/web/main">Home</a>
+							</li>
+							<li>
+								<a href="/web/cmpny/list">Companies</a>
+							</li>
+							<li>
+								<a href="/web/prdct/list">Products</a>
+							</li>
+							<li>
+								<a href="/web/indCoo/intro">Offset Promising List</a>
+							</li>							
+							<li>
+								<a href="/web/etc/dapa">About Us</a>
+							</li>
+							<li>
+								<a href="/web/etc/contact">Contact Us</a>
+							</li>
+						</ul>
+					</div>
+					
+				</nav>	
+							
+				<div class="search-keywords">
+					<div class="search-area">
+						<input type="text" id="topMSearchKeywordTemp" name="topMSearchKeywordTemp" placeholder="keywords" value="" onKeyDown="onMKeyDown();">
+						<button class="key-btn" onclick="fnMTopSearch()";>SEARCH</button>
+					</div>
+				</div>
+								
+			</div>
+
+
+<form name="topSearchForm" id="topSearchForm"  action="/web/search/list" method="get">
+	<input type="hidden" name="pageIndex" id="pageIndex" value="1"/>
+	<input type="hidden" name="pageUnit" id="pageUnit" value="10"/>
+	<input type="hidden" name="topSearchKeyword" id="topSearchKeyword" value=""/>	
+	<input type="hidden" name="searchCondition" id="searchCondition" value="ALL"/>						
+</form>			
+			
+<script>
+function fnTopSearch(){
+	if($('#topSearchKeywordTemp').val() == ""){
+		alert("Enter Search Keyword.");
+		return;
+	}
+	
+	var frm = document.topSearchForm;
+	$("input[name='pageIndex']").val(1);
+	$('#topSearchKeyword').val($('#topSearchKeywordTemp').val());
+	frm.submit();
+}
+
+
+function fnMTopSearch(){
+	if($('#topMSearchKeywordTemp').val() == ""){
+		alert("Enter Search Keyword.");
+		return;
+	}
+	
+	var frm = document.topSearchForm;
+	$("input[name='pageIndex']").val(1);
+	$('#topSearchKeyword').val($('#topMSearchKeywordTemp').val());
+	frm.submit();
+}
+
+
+
+function onKeyDown()
+{
+     if(event.keyCode == 13)
+     {
+    	 fnTopSearch();
+     }
+}
+
+
+function onMKeyDown()
+{
+     if(event.keyCode == 13)
+     {
+    	 fnMTopSearch();
+     }
+}
+
+
+</script>			
+	
+		</header>
+		<!--// main -->
+		<!--// main -->
+		<main class="container" id="content">
+			<!-- sub-top-element -->
+			<section class="sub-top-element">
+				<div class="sub-back">
+					<h1 onclick="fnGoList()"><< back</h1>
+				</div>
+				<div class="sub-title pt30">
+					<h1>CHUNMOO GUIDED ROCKET &amp; MISSILES</h1>
+					<span class="sub-border"></span>
+				</div>
+			</section><!-- sub-top-element -->
+			
+			<section class="product-view-element">
+				<div class="product-view">
+					<div class="left-area">
+						
+						<div id="my-slider" class="slider-pro">
+							<div class="sp-slides">
+								
+									<div class="sp-slide">
+										<img class="sp-image" src="/upload/productMgmt/prdct/20240807/20240807115809601045.jpg" 
+											data-src="/upload/productMgmt/prdct/20240807/20240807115809601045.jpg"/>
+									</div>
+								
+									<div class="sp-slide">
+										<img class="sp-image" src="/upload/productMgmt/prdct/20240807/20240807115809601046.jpg" 
+											data-src="/upload/productMgmt/prdct/20240807/20240807115809601046.jpg"/>
+									</div>
+								
+									<div class="sp-slide">
+										<img class="sp-image" src="/upload/productMgmt/prdct/20240807/20240807115809617047.jpg" 
+											data-src="/upload/productMgmt/prdct/20240807/20240807115809617047.jpg"/>
+									</div>
+								
+									<div class="sp-slide">
+										<img class="sp-image" src="/upload/productMgmt/prdct/20240807/20240807115809632048.jpg" 
+											data-src="/upload/productMgmt/prdct/20240807/20240807115809632048.jpg"/>
+									</div>
+								
+									<div class="sp-slide">
+										<img class="sp-image" src="/upload/productMgmt/prdct/20240807/20240807115809632049.jpg" 
+											data-src="/upload/productMgmt/prdct/20240807/20240807115809632049.jpg"/>
+									</div>
+								
+							</div>
+
+							<div class="sp-thumbnails">
+								
+								
+									<img class="sp-thumbnail" src="/upload/productMgmt/prdct/20240807/20240807115809601045.jpg"/>
+								
+									<img class="sp-thumbnail" src="/upload/productMgmt/prdct/20240807/20240807115809601046.jpg"/>
+								
+									<img class="sp-thumbnail" src="/upload/productMgmt/prdct/20240807/20240807115809617047.jpg"/>
+								
+									<img class="sp-thumbnail" src="/upload/productMgmt/prdct/20240807/20240807115809632048.jpg"/>
+								
+									<img class="sp-thumbnail" src="/upload/productMgmt/prdct/20240807/20240807115809632049.jpg"/>
+								
+								
+							</div>
+						</div>
+						
+					</div>
+					<div class="right-area">
+						<dl>
+							<dd class="product-logo"><img src="/upload/storeMgmt/cmpny/20201027/20201027152413776218.jpg"></dd>
+							<dd>Hanwha Aerospace      </dd>
+							<dt>WEBSITE</dt>
+							
+							<dd>
+								
+									
+									
+										<a href="http://www.hanwhaaerospace.com" target="_blank">http://www.hanwhaaerospace.com</a>
+									
+								
+							</dd>
+							
+							<dt>TEL</dt>
+							<dd>+82-2-729-5500</dd>
+							<dt>FAX</dt>
+							<dd></dd>
+							<dt>E-MAIL</dt>
+							<dd></dd>
+							<dt class="h50">ADD</dt>
+							<dd>Hanwha Bldg 86, Cheonggyecheon-ro, Jung-gu, Seoul, 04541, Korea</dd>
+						</dl>
+						<ul>
+							<li><a href="javascript:;" class="on" onclick="javascript:fnViewId('/web/cmpny/view', 130,'CMPNY_SEQ'); return false;"></a></li>
+							<li><a href="javascript:;" class="on" onclick="fnContactOpen();" id="layer-btn"></a></li>
+							
+							
+							
+							<li><a class="off" href="javascript:;" ></a></li>
+							<li>
+								
+
+								
+									
+										<a class="off" href="javascript:;"></a>
+									
+									
+								
+
+							</li>
+							<li>
+								<a href="#movie-layer"  class="off"  ></a>
+							</li>
+							
+						</ul>
+					</div>
+				</div>
+			</section>
+			
+			
+			
+			<section class="product-detail-element">
+				<div class="product-detail">
+					<div class="detail-area view-style">
+						
+						<div class="view-style-3">
+							<dl>
+								<dt><span></span>Application </dt>
+								<dd >Hanwha Aerospace provides precision strike solutions tailored to variety of range-specific needs (short, medium, and long range, including training rockets), all deployable from a unified launcher.  <br/>Chunmoo Multiple Rocket Launcher System, Korea's most advanced MRL System, is Korea's first industry-led system development project by Hanwha Aerospace’s world-class technology.  <br/>Through cutting-edge technology, price competitiveness, and flexibility to provide customized solutions, Chunmoo proudly serves not only the ROK Army but also armed forces worldwide.<br/><br/>- Ground Warfare<br/>- Surace to Surface GPS/INS Guided System<br/></dd>
+							</dl>
+						</div>
+						
+						
+						<div class="view-style-3">
+							<dl>
+								<dt><span></span>Characteristics </dt>
+								<dd >- Short firing ready sequence<br/>- Interoperable with various C4I systems<br/>- Compatible with a variety of rockets<br/>- Possible to integrate other types of rockets/missiles<br/>- Training rocket available</dd>
+							</dl>
+						</div>
+						
+						
+						<div class="view-style">
+							<dl class="dd-pl">
+								<dt><span></span>Specifications</dt> 
+								<dd><table border="0" cellpadding="0" cellspacing="0" style="border:1px solid #000000; border-left:0; border-bottom:0;" class="__se_tbl"><tbody>
+<tr><td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 146px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt;">CGR-080</span><span id="husky_bookmark_end_1722998764861"></span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt;">CTM-MR</span></p><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt;">CTM-290</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt;">Anti-ship Ballistic Missile</span></p><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt;">Traning Rocket</span></p><p></p></td>
+</tr>
+<tr><td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 146px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">Guidance</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">GPS/INS</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">GPS/INS</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">GPS/INS</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt; color: rgb(86, 87, 89);">GPS/INS</span><span style="font-size: 18pt; color: rgb(86, 87, 89);">/IIR</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">Unguided
+Rocket</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+</tr>
+<tr><td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 146px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">Warhead</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">HE</span></p><p><span style="color: rgb(86, 87, 89); font-size: 7.5pt;"></span><span style="font-size: 18pt; color: rgb(86, 87, 89);">&nbsp;Penetration</span><span style="font-size: 18pt; color: rgb(86, 87, 89); letter-spacing: 0.16pt;"> </span><span style="font-size: 18pt; color: rgb(86, 87, 89);">Fragmentation</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">HE</span></p><p><span style="color: rgb(86, 87, 89); font-size: 7.5pt;"></span><span style="font-size: 18pt; color: rgb(86, 87, 89);">&nbsp;Blast</span><span style="font-size: 18pt; color: rgb(86, 87, 89); letter-spacing: 0.11pt;"> </span><span style="font-size: 18pt; color: rgb(86, 87, 89);">Fragmentation</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">HE</span></p><p><span style="color: rgb(86, 87, 89); font-size: 7.5pt;"></span></p><p><span style="font-size: 18pt; color: rgb(86, 87, 89);">&nbsp;Blast</span><span style="font-size: 18pt; color: rgb(86, 87, 89); letter-spacing: 0.11pt;">&nbsp;</span><span style="font-size: 18pt; color: rgb(86, 87, 89);">Fragmentation</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">Anti-ship</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">Inert
+Warhead</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+</tr>
+<tr><td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 146px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">Propulsion</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">Composite
+propellant</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">Composite
+propellant</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">Composite
+propellant</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">Composite
+propellant</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">2.75”
+K223 Rocket (Double Base)</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+</tr>
+<tr><td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 146px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">Range</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">30~80km</span></p>
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt; color: rgb(86, 87, 89);">50~160km</span><span style="font-size: 18pt; color: rgb(86, 87, 89);">(TBD)</span></p>
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">80~290km</span></p>
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">50~160km(TBD)</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt; color: rgb(86, 87, 89);">5~8</span><span style="font-size: 18pt; color: rgb(86, 87, 89);">km</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+</tr>
+<tr><td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 146px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">CEP</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">15m</span><span style="font-size: 18pt;">​</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">9m</span><span style="font-size: 18pt;">​</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">9m</span><span style="font-size: 18pt;">​</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">80%</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p><span id="husky_bookmark_end_1722999144743"></span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span></p></td>
+</tr>
+<tr><td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 146px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">Round/POD</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt; color: rgb(86, 87, 89);">6</span><span style="font-size: 18pt; color: rgb(86, 87, 89); letter-spacing: 0.15pt;"> </span><span style="font-size: 18pt; color: rgb(86, 87, 89);">rounds</span></p>
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt; color: rgb(86, 87, 89);">4</span><span style="font-size: 18pt; color: rgb(86, 87, 89); letter-spacing: 0.15pt;"> </span><span style="font-size: 18pt; color: rgb(86, 87, 89);">rounds</span></p>
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt; color: rgb(86, 87, 89);">1</span><span style="font-size: 18pt; color: rgb(86, 87, 89); letter-spacing: 0.15pt;"> </span><span style="font-size: 18pt; color: rgb(86, 87, 89);">round</span></p>
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt; color: rgb(86, 87, 89); letter-spacing: 0.15pt;">&nbsp;4</span><span style="font-size: 18pt; color: rgb(86, 87, 89); letter-spacing: 0.15pt;"> </span><span style="font-size: 18pt; color: rgb(86, 87, 89);">rounds</span></p>
+
+<!--EndFragment--><p><span id="husky_bookmark_end_1722999151425"></span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt; color: rgb(86, 87, 89);">6</span><span style="font-size: 18pt; color: rgb(86, 87, 89); letter-spacing: 0.15pt;"> </span><span style="font-size: 18pt; color: rgb(86, 87, 89);">rounds</span></p>
+
+<!--EndFragment--><p></p></td>
+</tr>
+<tr><td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 146px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">U.N number</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">0181</span><span style="font-size: 18pt;">​</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">0181</span><span style="font-size: 18pt;">​</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">0181</span><span style="font-size: 18pt;">​</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">0181</span><span style="font-size: 18pt;">​</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span></p></td>
+</tr>
+<tr><td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 146px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">IMDG code</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">1.1E</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">1.1E</span></p>
+
+
+
+
+
+<!--StartFragment-->
+
+
+
+<!--EndFragment--><p></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">1.1E</span><span style="font-size: 18pt;">​</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="color: rgb(86, 87, 89); font-size: 18pt;">1.1E</span><span style="font-size: 18pt;">​​</span></p></td>
+<td style="border-width: 0px 0px 1px 1px; border-bottom-style: solid; border-left-style: solid; border-bottom-color: rgb(0, 0, 0); border-left-color: rgb(0, 0, 0); border-image: initial; border-top-style: initial; border-top-color: initial; border-right-style: initial; border-right-color: initial; width: 145px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="font-size: 18pt;">&nbsp;</span><span style="font-size: 18pt;">​</span></p></td>
+</tr>
+</tbody>
+</table></dd>
+							</dl>
+						</div>
+						
+					</div>
+				</div>
+			</section>
+			
+			<section class="contact-element">
+				<div class="view-style">
+					<dl>
+						<dt><span></span>Contact Supplier</dt>
+					</dl>
+				</div>
+				<div class="contact-area">
+					<div class="contact-table">
+						<dl>
+							<dt><span></span>To</dt>
+							<dd></Dd>
+						</dl>
+						<dl>
+							<dt><span></span>FROM</dt>
+							<dd><input type="text" id="emailFromTemp" name="emailFromTemp"></dd>
+							<dd class="dd-select">
+								<span><span></span>Nation</span>
+								<select name="nationCodeTemp" id="nationCodeTemp" >
+									<option value="">Select</option>
+										
+										<option value="A01001">Afghanistan</option>
+										
+										<option value="A01002">Albania</option>
+										
+										<option value="A01003">Algeria</option>
+										
+										<option value="A01004">Andorra</option>
+										
+										<option value="A01005">Angola</option>
+										
+										<option value="A01006">Antigua and Barbuda</option>
+										
+										<option value="A01007">Argentina</option>
+										
+										<option value="A01008">Armenia</option>
+										
+										<option value="A01009">Australia</option>
+										
+										<option value="A01010">Austria</option>
+										
+										<option value="A01011">Azerbaijan</option>
+										
+										<option value="A01012">The Bahamas</option>
+										
+										<option value="A01013">Bahrain</option>
+										
+										<option value="A01014">Bangladesh</option>
+										
+										<option value="A01015">Barbados</option>
+										
+										<option value="A01016">Belarus</option>
+										
+										<option value="A01017">Belgium</option>
+										
+										<option value="A01018">Belize</option>
+										
+										<option value="A01019">Benin</option>
+										
+										<option value="A01020">Bhutan</option>
+										
+										<option value="A01021">Bolivia</option>
+										
+										<option value="A01022">Bosnia and Herzegovina</option>
+										
+										<option value="A01023">Botswana</option>
+										
+										<option value="A01024">Brazil</option>
+										
+										<option value="A01025">Brunei</option>
+										
+										<option value="A01026">Bulgaria</option>
+										
+										<option value="A01027">Burkina Faso</option>
+										
+										<option value="A01028">Burundi</option>
+										
+										<option value="A01029">Cabo Verde</option>
+										
+										<option value="A01030">Cambodia</option>
+										
+										<option value="A01031">Cameroon</option>
+										
+										<option value="A01032">Canada</option>
+										
+										<option value="A01033">Central African Republic</option>
+										
+										<option value="A01034">Chad</option>
+										
+										<option value="A01035">Chile</option>
+										
+										<option value="A01036">China</option>
+										
+										<option value="A01037">Colombia</option>
+										
+										<option value="A01038">Comoros</option>
+										
+										<option value="A01039">Congo, Democratic Republic of the</option>
+										
+										<option value="A01040">Congo, Republic of the</option>
+										
+										<option value="A01041">Costa Rica</option>
+										
+										<option value="A01042">Côte d’Ivoire</option>
+										
+										<option value="A01043">Croatia</option>
+										
+										<option value="A01044">Cuba</option>
+										
+										<option value="A01045">Cyprus</option>
+										
+										<option value="A01046">Czech Republic</option>
+										
+										<option value="A01047">Denmark</option>
+										
+										<option value="A01048">Djibouti</option>
+										
+										<option value="A01049">Dominica</option>
+										
+										<option value="A01050">Dominican Republic</option>
+										
+										<option value="A01051">East Timor (Timor-Leste)</option>
+										
+										<option value="A01052">Ecuador</option>
+										
+										<option value="A01053">Egypt</option>
+										
+										<option value="A01054">El Salvador</option>
+										
+										<option value="A01055">Equatorial Guinea</option>
+										
+										<option value="A01056">Eritrea</option>
+										
+										<option value="A01057">Estonia</option>
+										
+										<option value="A01058">Eswatini</option>
+										
+										<option value="A01059">Ethiopia</option>
+										
+										<option value="A01060">Fiji</option>
+										
+										<option value="A01061">Finland</option>
+										
+										<option value="A01062">France</option>
+										
+										<option value="A01063">Gabon</option>
+										
+										<option value="A01064">The Gambia</option>
+										
+										<option value="A01065">Georgia</option>
+										
+										<option value="A01066">Germany</option>
+										
+										<option value="A01067">Ghana</option>
+										
+										<option value="A01068">Greece</option>
+										
+										<option value="A01069">Grenada</option>
+										
+										<option value="A01070">Guatemala</option>
+										
+										<option value="A01071">Guinea</option>
+										
+										<option value="A01072">Guinea-Bissau</option>
+										
+										<option value="A01073">Guyana</option>
+										
+										<option value="A01074">Haiti</option>
+										
+										<option value="A01075">Honduras</option>
+										
+										<option value="A01076">Hungary</option>
+										
+										<option value="A01077">Iceland</option>
+										
+										<option value="A01078">India</option>
+										
+										<option value="A01079">Indonesia</option>
+										
+										<option value="A01080">Iran</option>
+										
+										<option value="A01081">Iraq</option>
+										
+										<option value="A01082">Ireland</option>
+										
+										<option value="A01083">Israel</option>
+										
+										<option value="A01084">Italy</option>
+										
+										<option value="A01085">Jamaica</option>
+										
+										<option value="A01086">Japan</option>
+										
+										<option value="A01087">Jordan</option>
+										
+										<option value="A01088">Kazakhstan</option>
+										
+										<option value="A01089">Kenya</option>
+										
+										<option value="A01090">Kiribati</option>
+										
+										<option value="A01091">Korea, North</option>
+										
+										<option value="A01092">Korea, South</option>
+										
+										<option value="A01093">Kosovo</option>
+										
+										<option value="A01094">Kuwait</option>
+										
+										<option value="A01095">Kyrgyzstan</option>
+										
+										<option value="A01096">Laos</option>
+										
+										<option value="A01097">Latvia</option>
+										
+										<option value="A01098">Lebanon</option>
+										
+										<option value="A01099">Lesotho</option>
+										
+										<option value="A01100">Liberia</option>
+										
+										<option value="A01101">Libya</option>
+										
+										<option value="A01102">Liechtenstein</option>
+										
+										<option value="A01103">Lithuania</option>
+										
+										<option value="A01104">Luxembourg</option>
+										
+										<option value="A01105">Madagascar</option>
+										
+										<option value="A01106">Malawi</option>
+										
+										<option value="A01107">Malaysia</option>
+										
+										<option value="A01108">Maldives</option>
+										
+										<option value="A01109">Mali</option>
+										
+										<option value="A01110">Malta</option>
+										
+										<option value="A01111">Marshall Islands</option>
+										
+										<option value="A01112">Mauritania</option>
+										
+										<option value="A01113">Mauritius</option>
+										
+										<option value="A01114">Mexico</option>
+										
+										<option value="A01115">Micronesia, Federated States of</option>
+										
+										<option value="A01116">Moldova</option>
+										
+										<option value="A01117">Monaco</option>
+										
+										<option value="A01118">Mongolia</option>
+										
+										<option value="A01119">Montenegro</option>
+										
+										<option value="A01120">Morocco</option>
+										
+										<option value="A01121">Mozambique</option>
+										
+										<option value="A01122">Myanmar (Burma)</option>
+										
+										<option value="A01123">Namibia</option>
+										
+										<option value="A01124">Nauru</option>
+										
+										<option value="A01125">Nepal</option>
+										
+										<option value="A01126">Netherlands</option>
+										
+										<option value="A01127">New Zealand</option>
+										
+										<option value="A01128">Nicaragua</option>
+										
+										<option value="A01129">Niger</option>
+										
+										<option value="A01130">Nigeria</option>
+										
+										<option value="A01131">North Macedonia</option>
+										
+										<option value="A01132">Norway</option>
+										
+										<option value="A01133">Oman</option>
+										
+										<option value="A01134">Pakistan</option>
+										
+										<option value="A01135">Palau</option>
+										
+										<option value="A01136">Panama</option>
+										
+										<option value="A01137">Papua New Guinea</option>
+										
+										<option value="A01138">Paraguay</option>
+										
+										<option value="A01139">Peru</option>
+										
+										<option value="A01140">Philippines</option>
+										
+										<option value="A01141">Poland</option>
+										
+										<option value="A01142">Portugal</option>
+										
+										<option value="A01143">Qatar</option>
+										
+										<option value="A01144">Romania</option>
+										
+										<option value="A01145">Russia</option>
+										
+										<option value="A01146">Rwanda</option>
+										
+										<option value="A01147">Saint Kitts and Nevis</option>
+										
+										<option value="A01148">Saint Lucia</option>
+										
+										<option value="A01149">Saint Vincent and the Grenadines</option>
+										
+										<option value="A01150">Samoa</option>
+										
+										<option value="A01151">San Marino</option>
+										
+										<option value="A01152">Sao Tome and Principe</option>
+										
+										<option value="A01153">Saudi Arabia</option>
+										
+										<option value="A01154">Senegal</option>
+										
+										<option value="A01155">Serbia</option>
+										
+										<option value="A01156">Seychelles</option>
+										
+										<option value="A01157">Sierra Leone</option>
+										
+										<option value="A01158">Singapore</option>
+										
+										<option value="A01159">Slovakia</option>
+										
+										<option value="A01160">Slovenia</option>
+										
+										<option value="A01161">Solomon Islands</option>
+										
+										<option value="A01162">Somalia</option>
+										
+										<option value="A01163">South Africa</option>
+										
+										<option value="A01164">Spain</option>
+										
+										<option value="A01165">Sri Lanka</option>
+										
+										<option value="A01166">Sudan</option>
+										
+										<option value="A01167">Sudan, South</option>
+										
+										<option value="A01168">Suriname</option>
+										
+										<option value="A01169">Sweden</option>
+										
+										<option value="A01170">Switzerland</option>
+										
+										<option value="A01171">Syria</option>
+										
+										<option value="A01172">Taiwan</option>
+										
+										<option value="A01173">Tajikistan</option>
+										
+										<option value="A01174">Tanzania</option>
+										
+										<option value="A01175">Thailand</option>
+										
+										<option value="A01176">Togo</option>
+										
+										<option value="A01177">Tonga</option>
+										
+										<option value="A01178">Trinidad and Tobago</option>
+										
+										<option value="A01179">Tunisia</option>
+										
+										<option value="A01180">Turkey</option>
+										
+										<option value="A01181">Turkmenistan</option>
+										
+										<option value="A01182">Tuvalu</option>
+										
+										<option value="A01183">Uganda</option>
+										
+										<option value="A01184">Ukraine</option>
+										
+										<option value="A01185">United Arab Emirates</option>
+										
+										<option value="A01186">United Kingdom</option>
+										
+										<option value="A01187">United States</option>
+										
+										<option value="A01188">Uruguay</option>
+										
+										<option value="A01189">Uzbekistan</option>
+										
+										<option value="A01190">Vanuatu</option>
+										
+										<option value="A01191">Vatican City</option>
+										
+										<option value="A01192">Venezuela</option>
+										
+										<option value="A01193">Vietnam</option>
+										
+										<option value="A01194">Yemen</option>
+										
+										<option value="A01195">Zambia</option>
+										
+										<option value="A01196">Zimbabwe</option>
+									
+								</select>
+							</dd>
+							<dd class="dd-txt">* If you want to send this inquiry to your team member, enter an email address above.</dd>
+							<dd class="dd-txt">** You can CC (email) your inquiry to one email only</dd>
+						</dl>
+						<dl>
+							<dt><span></span>Message</dt>
+							<dd><textarea  id="emailContTemp" name="emailContTemp"></textarea></dd>
+							<dd class="dd-txt dd-o">Introduce yourself and your company</dd>
+							<dd class="dd-txt dd-o">Provide detalied requirements (for example : order quantity)</dd>
+							<dd class="dd-txt dd-o">Mention what you want to know from seller (for example : MOQ delivery lead time, unit price)</dd>
+						</dl>
+					</div>
+					<div id="recaptcha1" class="g-recaptcha3" data-sitekey="6LfdF9oZAAAAAOHUVV3zukXePiIYkq5mdxLHakso"></div>
+					<div class="send-btn">
+						<a href="javascript:;" onclick="fnSendMailTemp();"><span>Send</span></a>
+					</div>
+				</div>
+			</section>
+		</main><!--// main -->
+		
+		<!-- footer -->
+		<footer id="footer">
+			
+
+
+
+
+
+
+
+
+
+  
+
+
+
+	
+	<div class="footer-wrap">
+		<div class="footer-wrap-inner">
+			<div class="footer-menu-element">
+				<ul class="left-area">
+					<li><a href="/web/policy">Privacy Policy</a></li>
+					<li><a href="/web/terms">Terms Of Use</a></li>
+					<li><a href="/web/apply/write">Update</a></li>
+				</ul>
+				<ul class="right-area">
+					<li><a href="https://www.youtube.com/channel/UCjNEgedqHUJ7jR4t-eTG1pg/videos?view_as=subscriber" title="새창열림" target="_blank"><img src="/source/assets/images/icon/btn_sns_youtube.png" alt="유튜브"></a></li>
+					<li><a href="https://www.facebook.com/kdiaofficial" title="새창열림" target="_blank"><img src="/source/assets/images/icon/btn_sns_facebook.png" alt="페이스북"></a></li>
+					<li><a href="https://post.naver.com/kdiaofficial" title="새창열림" target="_blank"><img src="/source/assets/images/icon/btn_sns_blog.png" alt="블로그"></a></li>
+				</ul>
+			</div>
+		 	<div class="copyright">
+		 		<div class="footer-logo">
+			 		<img src="/source/assets/images/common/logo_dapa_gray.png">
+			 		<img src="/source/assets/images/common/logo_kdia_gray.png">
+		 		</div>
+		 		<address>Address: 13th Fl, Sungwoo Bldg, Mapodaero 49 Mapo-Gu, Seoul, 04158. Republic of Korea.</address>
+		 		<p>Phone: 82-2-3270-6099 Fax: 82-2-716-1132 Website: www.kdia.or.kr/eng</p>
+		 		<p>Copyright 2020 Korea Defense Industry Association. All Rights Reserved.</p>				 		
+		 	</div>
+		</div>
+	</div>
+	
+	
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WH3CCYBE4T"></script>
+<script>
+ window.dataLayer = window.dataLayer || [];
+ function gtag(){dataLayer.push(arguments);}
+ gtag('js', new Date());
+​ gtag('config', 'G-WH3CCYBE4T');
+</script>
+	
+		</footer>
+		<!-- //footer -->
+		
+		<form name="mailForm" id="mailForm" action="/web/contact/proc" method="post" enctype="multipart/form-data">
+		<input type="hidden" name="bbsCateCd" id="bbsCateCd" value="product">
+		<input type="hidden" name="emailTo" id="emailTo" value="">
+		<input type="hidden" name="emailCmpSeq" id="emailCmpSeq" value="">
+		<div id="layer-popup" class="layer">
+			<div class="list-area">
+				<div class="list-popup">
+					<h1>Contact</h1>
+					<span class="layer-close">&times;</span>
+					<div class="list-body">
+						<div class="contact-element-2">
+							<div class="contact-area">
+								<div class="contact-table">
+									<dl>
+										<dt>
+											<span></span>TO
+										</dt>
+										<dd id="emailText"></Dd>
+									</dl>
+									<dl>
+										<dt>
+											<span></span>FROM
+										</dt>
+										<dd>
+											<input type="text" id="emailFrom" name="emailFrom">
+										</dd>
+										<dd class="dd-select">
+											<span><span></span>Nation</span>
+											<input type="hidden" name="nationNm" id="nationNm" value="">
+											<select name="nationCode" id="nationCode" >
+												<option value="">Select</option>
+													
+													<option value="A01001">Afghanistan</option>
+													
+													<option value="A01002">Albania</option>
+													
+													<option value="A01003">Algeria</option>
+													
+													<option value="A01004">Andorra</option>
+													
+													<option value="A01005">Angola</option>
+													
+													<option value="A01006">Antigua and Barbuda</option>
+													
+													<option value="A01007">Argentina</option>
+													
+													<option value="A01008">Armenia</option>
+													
+													<option value="A01009">Australia</option>
+													
+													<option value="A01010">Austria</option>
+													
+													<option value="A01011">Azerbaijan</option>
+													
+													<option value="A01012">The Bahamas</option>
+													
+													<option value="A01013">Bahrain</option>
+													
+													<option value="A01014">Bangladesh</option>
+													
+													<option value="A01015">Barbados</option>
+													
+													<option value="A01016">Belarus</option>
+													
+													<option value="A01017">Belgium</option>
+													
+													<option value="A01018">Belize</option>
+													
+													<option value="A01019">Benin</option>
+													
+													<option value="A01020">Bhutan</option>
+													
+													<option value="A01021">Bolivia</option>
+													
+													<option value="A01022">Bosnia and Herzegovina</option>
+													
+													<option value="A01023">Botswana</option>
+													
+													<option value="A01024">Brazil</option>
+													
+													<option value="A01025">Brunei</option>
+													
+													<option value="A01026">Bulgaria</option>
+													
+													<option value="A01027">Burkina Faso</option>
+													
+													<option value="A01028">Burundi</option>
+													
+													<option value="A01029">Cabo Verde</option>
+													
+													<option value="A01030">Cambodia</option>
+													
+													<option value="A01031">Cameroon</option>
+													
+													<option value="A01032">Canada</option>
+													
+													<option value="A01033">Central African Republic</option>
+													
+													<option value="A01034">Chad</option>
+													
+													<option value="A01035">Chile</option>
+													
+													<option value="A01036">China</option>
+													
+													<option value="A01037">Colombia</option>
+													
+													<option value="A01038">Comoros</option>
+													
+													<option value="A01039">Congo, Democratic Republic of the</option>
+													
+													<option value="A01040">Congo, Republic of the</option>
+													
+													<option value="A01041">Costa Rica</option>
+													
+													<option value="A01042">Côte d’Ivoire</option>
+													
+													<option value="A01043">Croatia</option>
+													
+													<option value="A01044">Cuba</option>
+													
+													<option value="A01045">Cyprus</option>
+													
+													<option value="A01046">Czech Republic</option>
+													
+													<option value="A01047">Denmark</option>
+													
+													<option value="A01048">Djibouti</option>
+													
+													<option value="A01049">Dominica</option>
+													
+													<option value="A01050">Dominican Republic</option>
+													
+													<option value="A01051">East Timor (Timor-Leste)</option>
+													
+													<option value="A01052">Ecuador</option>
+													
+													<option value="A01053">Egypt</option>
+													
+													<option value="A01054">El Salvador</option>
+													
+													<option value="A01055">Equatorial Guinea</option>
+													
+													<option value="A01056">Eritrea</option>
+													
+													<option value="A01057">Estonia</option>
+													
+													<option value="A01058">Eswatini</option>
+													
+													<option value="A01059">Ethiopia</option>
+													
+													<option value="A01060">Fiji</option>
+													
+													<option value="A01061">Finland</option>
+													
+													<option value="A01062">France</option>
+													
+													<option value="A01063">Gabon</option>
+													
+													<option value="A01064">The Gambia</option>
+													
+													<option value="A01065">Georgia</option>
+													
+													<option value="A01066">Germany</option>
+													
+													<option value="A01067">Ghana</option>
+													
+													<option value="A01068">Greece</option>
+													
+													<option value="A01069">Grenada</option>
+													
+													<option value="A01070">Guatemala</option>
+													
+													<option value="A01071">Guinea</option>
+													
+													<option value="A01072">Guinea-Bissau</option>
+													
+													<option value="A01073">Guyana</option>
+													
+													<option value="A01074">Haiti</option>
+													
+													<option value="A01075">Honduras</option>
+													
+													<option value="A01076">Hungary</option>
+													
+													<option value="A01077">Iceland</option>
+													
+													<option value="A01078">India</option>
+													
+													<option value="A01079">Indonesia</option>
+													
+													<option value="A01080">Iran</option>
+													
+													<option value="A01081">Iraq</option>
+													
+													<option value="A01082">Ireland</option>
+													
+													<option value="A01083">Israel</option>
+													
+													<option value="A01084">Italy</option>
+													
+													<option value="A01085">Jamaica</option>
+													
+													<option value="A01086">Japan</option>
+													
+													<option value="A01087">Jordan</option>
+													
+													<option value="A01088">Kazakhstan</option>
+													
+													<option value="A01089">Kenya</option>
+													
+													<option value="A01090">Kiribati</option>
+													
+													<option value="A01091">Korea, North</option>
+													
+													<option value="A01092">Korea, South</option>
+													
+													<option value="A01093">Kosovo</option>
+													
+													<option value="A01094">Kuwait</option>
+													
+													<option value="A01095">Kyrgyzstan</option>
+													
+													<option value="A01096">Laos</option>
+													
+													<option value="A01097">Latvia</option>
+													
+													<option value="A01098">Lebanon</option>
+													
+													<option value="A01099">Lesotho</option>
+													
+													<option value="A01100">Liberia</option>
+													
+													<option value="A01101">Libya</option>
+													
+													<option value="A01102">Liechtenstein</option>
+													
+													<option value="A01103">Lithuania</option>
+													
+													<option value="A01104">Luxembourg</option>
+													
+													<option value="A01105">Madagascar</option>
+													
+													<option value="A01106">Malawi</option>
+													
+													<option value="A01107">Malaysia</option>
+													
+													<option value="A01108">Maldives</option>
+													
+													<option value="A01109">Mali</option>
+													
+													<option value="A01110">Malta</option>
+													
+													<option value="A01111">Marshall Islands</option>
+													
+													<option value="A01112">Mauritania</option>
+													
+													<option value="A01113">Mauritius</option>
+													
+													<option value="A01114">Mexico</option>
+													
+													<option value="A01115">Micronesia, Federated States of</option>
+													
+													<option value="A01116">Moldova</option>
+													
+													<option value="A01117">Monaco</option>
+													
+													<option value="A01118">Mongolia</option>
+													
+													<option value="A01119">Montenegro</option>
+													
+													<option value="A01120">Morocco</option>
+													
+													<option value="A01121">Mozambique</option>
+													
+													<option value="A01122">Myanmar (Burma)</option>
+													
+													<option value="A01123">Namibia</option>
+													
+													<option value="A01124">Nauru</option>
+													
+													<option value="A01125">Nepal</option>
+													
+													<option value="A01126">Netherlands</option>
+													
+													<option value="A01127">New Zealand</option>
+													
+													<option value="A01128">Nicaragua</option>
+													
+													<option value="A01129">Niger</option>
+													
+													<option value="A01130">Nigeria</option>
+													
+													<option value="A01131">North Macedonia</option>
+													
+													<option value="A01132">Norway</option>
+													
+													<option value="A01133">Oman</option>
+													
+													<option value="A01134">Pakistan</option>
+													
+													<option value="A01135">Palau</option>
+													
+													<option value="A01136">Panama</option>
+													
+													<option value="A01137">Papua New Guinea</option>
+													
+													<option value="A01138">Paraguay</option>
+													
+													<option value="A01139">Peru</option>
+													
+													<option value="A01140">Philippines</option>
+													
+													<option value="A01141">Poland</option>
+													
+													<option value="A01142">Portugal</option>
+													
+													<option value="A01143">Qatar</option>
+													
+													<option value="A01144">Romania</option>
+													
+													<option value="A01145">Russia</option>
+													
+													<option value="A01146">Rwanda</option>
+													
+													<option value="A01147">Saint Kitts and Nevis</option>
+													
+													<option value="A01148">Saint Lucia</option>
+													
+													<option value="A01149">Saint Vincent and the Grenadines</option>
+													
+													<option value="A01150">Samoa</option>
+													
+													<option value="A01151">San Marino</option>
+													
+													<option value="A01152">Sao Tome and Principe</option>
+													
+													<option value="A01153">Saudi Arabia</option>
+													
+													<option value="A01154">Senegal</option>
+													
+													<option value="A01155">Serbia</option>
+													
+													<option value="A01156">Seychelles</option>
+													
+													<option value="A01157">Sierra Leone</option>
+													
+													<option value="A01158">Singapore</option>
+													
+													<option value="A01159">Slovakia</option>
+													
+													<option value="A01160">Slovenia</option>
+													
+													<option value="A01161">Solomon Islands</option>
+													
+													<option value="A01162">Somalia</option>
+													
+													<option value="A01163">South Africa</option>
+													
+													<option value="A01164">Spain</option>
+													
+													<option value="A01165">Sri Lanka</option>
+													
+													<option value="A01166">Sudan</option>
+													
+													<option value="A01167">Sudan, South</option>
+													
+													<option value="A01168">Suriname</option>
+													
+													<option value="A01169">Sweden</option>
+													
+													<option value="A01170">Switzerland</option>
+													
+													<option value="A01171">Syria</option>
+													
+													<option value="A01172">Taiwan</option>
+													
+													<option value="A01173">Tajikistan</option>
+													
+													<option value="A01174">Tanzania</option>
+													
+													<option value="A01175">Thailand</option>
+													
+													<option value="A01176">Togo</option>
+													
+													<option value="A01177">Tonga</option>
+													
+													<option value="A01178">Trinidad and Tobago</option>
+													
+													<option value="A01179">Tunisia</option>
+													
+													<option value="A01180">Turkey</option>
+													
+													<option value="A01181">Turkmenistan</option>
+													
+													<option value="A01182">Tuvalu</option>
+													
+													<option value="A01183">Uganda</option>
+													
+													<option value="A01184">Ukraine</option>
+													
+													<option value="A01185">United Arab Emirates</option>
+													
+													<option value="A01186">United Kingdom</option>
+													
+													<option value="A01187">United States</option>
+													
+													<option value="A01188">Uruguay</option>
+													
+													<option value="A01189">Uzbekistan</option>
+													
+													<option value="A01190">Vanuatu</option>
+													
+													<option value="A01191">Vatican City</option>
+													
+													<option value="A01192">Venezuela</option>
+													
+													<option value="A01193">Vietnam</option>
+													
+													<option value="A01194">Yemen</option>
+													
+													<option value="A01195">Zambia</option>
+													
+													<option value="A01196">Zimbabwe</option>
+												
+											</select>
+										</dd>
+										<dd class="dd-txt">* If you want to send this inquiry to your team member, enter an email address above.</dd>
+										<dd class="dd-txt">** You can CC (email) your inquiry to one email only</dd>
+									</dl>
+									<dl>
+										<dt>
+											<span></span>Message
+										</dt>
+										<dd>
+											<textarea id="emailCont" name="emailCont"></textarea>
+										</dd>
+										<dd class="dd-txt dd-o">Introduce yourself and your company</dd>
+										<dd class="dd-txt dd-o">Provide detalied requirements (for example : order quantity)</dd>
+										<dd class="dd-txt dd-o">Mention what you want to know from seller (for example : MOQ delivery lead time, unit price)</dd>
+									</dl>
+								</div>
+								<div id="recaptcha2" class="g-recaptcha2" data-sitekey="6LfdF9oZAAAAAOHUVV3zukXePiIYkq5mdxLHakso"></div>
+								<div class="send-btn">
+									<a href="javascript:;" onclick="fnSendMail();"><span>Send</span></a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		</form>
+		
+       <div id="movie-layer">
+		  <div class="inner">
+		    <div class="cont">
+			  <iframe id="player" src="" frameborder="0" allowfullscreen></iframe>
+		    </div>
+		    <a href="#none" class="close"><span class="layer-close">&times;</span></a>
+		  </div>
+		</div>
+		<div class="dim"></div>
+		
+		<form name="searchForm" id="searchForm" method="get">
+		    <input type="hidden" name="CMPNY_SEQ" id="CMPNY_SEQ" value=""/>
+		    <input type="hidden" name="PRDCT_SEQ" id="PRDCT_SEQ" value="1080"/>
+		    <input type="hidden" name="pageIndex" id="pageIndex" value="1"/>
+		    <input type="hidden" name="pageUnit" id="pageUnit" value="10"/>
+		    <input type="hidden" name="searchKeyword" id="searchKeyword" value=""/>
+		    <input type="hidden" name="searchSelect" id="searchSelect" value=""/>
+		    <input type="hidden" name="topSearchKeyword" id="topSearchKeyword" value=""/>
+			<input type="hidden" name="searchType" id="searchType" value=""/>
+			<input type="hidden" name="searchCondition" id="searchCondition" value="ALL"/>
+			<input type="hidden" name="searchCondition2" id="searchCondition2" value=""/>
+			<input type="hidden" name="searchKeyword2" id="searchKeyword2" value="rocket"/>
+			<input type="hidden" name="searchGubun" id="searchGubun" value=""/>			
+			<input type="hidden" name="searchCate1" id="searchCate1" value="53"/>
+			<input type="hidden" name="searchCate2" id="searchCate2" value="54"/>	
+		    <input type="hidden" name="searchOrder" id="searchOrder" value="ASC"/>	
+		</form>
+
+		
+	</div><!-- wapper-element -->	
+</body>
+</html>

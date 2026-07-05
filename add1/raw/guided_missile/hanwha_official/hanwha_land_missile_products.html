@@ -1,0 +1,1150 @@
+
+	
+		
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  
+<script src="/assets/js/util/mobile-detect.min.js"></script>
+<script>
+	const md = new MobileDetect(window.navigator.userAgent)
+	const isMobile = md.mobile()
+	const isDesktop	= !isMobile;
+</script>
+<script>
+	let	host	= location.host,
+		sub		= host.replace(/\..+/gi, "");
+
+	let	isPSite	= false,
+		isMSite = false;
+
+	switch(sub) {
+		case "hdm"  :	isPSite = false;	isMSite = !isPSite;		host = host.replace(/^hdm\./i   , "hdw\.");	    break;
+		case "m"    :	isPSite = false;	isMSite = !isPSite;		host = host.replace(/^m\./i     , "www\.");     break;
+		case "hdw"  :	isPSite = true;		isMSite = !isPSite;		host = host.replace(/^hdw\./i   , "hdm\.");	    break;
+		case "www"  :	isPSite = true;		isMSite = !isPSite;		host = host.replace(/^www\./i   , "m\.");	    break;
+	}
+	let	goToWeb	= isMSite && !isMobile,		    
+		goToMob = isPSite && isMobile,			
+		http	= location.protocol,
+		path	= location.pathname,
+		param	= location.search;
+	if( goToWeb || goToMob ) top.location.href = http + "//" + host + path + param;
+</script>
+  
+
+
+
+
+
+	
+	
+	
+
+
+
+
+
+
+
+<title>Land  | 한화에어로스페이스</title>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+
+
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+
+<meta name="keywords" content="한화에어로스페이스, hanwha aerospace, 한화디펜스, hanwha defense, 한화, 누리호, 나로호, 우주발사체, 위성서비스, 방산기업, 무기체계, 국방로봇, k9, 레드백, redback, 한화에어로스페이스 방산사업">
+<meta name="description" content="한화에어로스페이스의 방산사업 제품을 소개합니다.">
+
+
+<!-- facebook -->
+<meta property="og:title" content="Land  | 한화에어로스페이스">
+<meta property="og:description" content="한화에어로스페이스의 방산사업 제품을 소개합니다.">
+<!-- 2023.09.08 뉴스룸 각 게시글 별 다른 공유 이미지 보여주기 -->
+
+
+
+	
+	
+		<meta property="og:image" content="https://www.hanwhaaerospace.com/assets/content/share.jpg">
+	
+
+<meta property="og:type" content="website">
+
+<!-- naver -->
+<meta name="naver-site-verification" content="12f412ec27846b462535d4eb69fd33e973dd7514"/>
+  
+  <link rel="shortcut icon" href="/assets/content/favicon.ico" />
+
+  <!-- [TODO ] webfont : 추후 라이브에서 사용가능한지 체크 필요 -->
+  <link rel="stylesheet" href="https://use.typekit.net/blh6uew.css">
+
+  
+    
+      <link href="/assets/bundle/css/whatwedo.css?v=250401" rel="stylesheet"/>
+    
+    
+  
+
+  <script>
+    document.documentElement.style.setProperty('--cover-height', window.innerHeight+'px');
+  </script>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2S4E1VZ3DW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-2S4E1VZ3DW');
+  </script>
+  <!-- // Global site tag (gtag.js) - Google Analytics -->
+
+  <script>
+    let lang = "kor"
+    function setTagging(eventName, param ) {
+      const eName = lang === 'eng' ? eventName + '_eng' : eventName
+      gtag('event', eName)
+    }
+  </script>
+  <script src="/assets/js/translate/common.js?v=250401"></script>
+</head>
+<body>
+
+  <header class="header light down" id="header">
+    <div class="header-inner">
+      <div class="header--logo" id="headerSwitchBtn">
+        <a onclick="setTagging('m_gnb_home')" href="/kor/index.do" class="home" data-cursor="click">
+          <span class="a11y">한화 로고</span>
+        </a>
+      </div>
+
+      <div class="menu menu--lang btn3-en">
+        <a onclick="setTagging('m_gnb_language')" href="#" class="menu__region is-active" data-cursor="click">KOR</a>
+        <span class="bar"></span>
+        <a onclick="setTagging('m_gnb_language')" href="#" class="menu__region" data-cursor="click">ENG</a>
+      </div>
+
+      <div class="menu btn1-en">
+        <a href="#" onclick="setTagging('m_gnb_allmenu')" class="menu__hamburger init" data-cursor="click">
+          <span class="a11y">메뉴</span>
+          <div class="icon">
+            <svg id="menu-top" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+              <g transform="translate(-989 -89)">
+                <g transform="translate(989 89)">
+                  <rect data-name="rect" width="22" height="22" opacity="0"/>
+                  <g data-name="menu" transform="translate(-379.5 -33.25)">
+                    <path data-name="menu-top" d="M20,.75H0V-.75H20Z" fill="#fff" transform="translate(380.5 44.25)"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <svg id="menu-mid" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+              <g transform="translate(-989 -89)">
+                <g transform="translate(989 89)">
+                  <rect data-name="rect" width="22" height="22" opacity="0"/>
+                  <g data-name="menu" transform="translate(-379.5 -33.25)">
+                    <path data-name="menu-mid" d="M20,.75H0V-.75H20Z" fill="#fff" transform="translate(380.5 44.25)"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <svg id="menu-bot" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+              <g transform="translate(-989 -89)">
+                <g transform="translate(989 89)">
+                  <rect data-name="rect" width="22" height="22" opacity="0"/>
+                  <g data-name="menu" transform="translate(-379.5 -33.25)">
+                    <path data-name="menu-bot" d="M20,.75H0V-.75H20Z" fill="#fff" transform="translate(380.5 44.25)"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+    <div class="nav-map pb-b2">
+
+      <div class="nav-map__wrap">
+        <div class="nav-map__inner">
+          <ul class="nm">
+            <!-- Who We Are -->
+            <li class="nm__menu">
+              <a onclick="setTagging('m_gnb_whoweare')" class="nm__d1-link" href="#" data-cursor="click"><span>Who We Are</span><i></i></a>
+              <div class="nm__wrap">
+                <ul class="nm__list">
+                  <li class="nm__item btn1-kr">
+                    <a onclick="setTagging('m_gnb_about')" class="nm__link btn1-kr" href="/kor/whoweare/about.do" data-cursor="click" target-page="about" data-trn-key="common-02">기업 소개</a>
+                  </li>
+                  <li class="nm__item btn1-kr">
+                    <a onclick="setTagging('m_gnb_history')" class="nm__link btn1-kr" href="/kor/whoweare/history.do" data-cursor="click" target-page="history" data-trn-key="common-03">연혁</a>
+                  </li>
+                  <li class="nm__item btn1-kr has-sub">
+                    <a onclick="setTagging('m_gnb_location')" class="nm__link btn1-kr" href="/kor/whoweare/location/domestic.do" data-cursor="click" target-page="location" data-trn-key="common-04">사업장 소개</a>
+                    <ul class="nm__sub btn3-kr">
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_location_domestic')" class="nm__sub-link" href="/kor/whoweare/location/domestic.do" data-cursor="click" target-page="domestic" data-sub="0" data-trn-key="common-05">국내사업장</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_location_overseas')" class="nm__sub-link" href="/kor/whoweare/location/overseas.do" data-cursor="click" target-page="overseas" data-sub="1" data-trn-key="common-06">해외사업장</a>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <!-- Why We Exist -->
+            <li class="nm__menu _link">
+              <a onclick="setTagging('m_gnb_whyweexist')" class="nm__d1-link" href="/kor/whyweexist.do" data-cursor="click"><span>Why We Exist</span><i></i></a>
+            </li>
+            <!-- What We Do -->
+            <li class="nm__menu">
+              <a onclick="setTagging('m_gnb_whatwedo')" class="nm__d1-link" href="#" data-cursor="click"><span>What We Do</span><i></i></a>
+              <div class="nm__wrap">
+                <ul class="nm__list">
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_showroom')" class="nm__link btn1-en" target-page="showroom" href="/kor/showroom.do">Virtual Showroom</a>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_sustainablet')" class="nm__link btn1-en" target-page="sustainable-tech" href="/kor/whatwedo/sustainable-tech.do">Sustainable
+                        Technologies</a>
+                  </li>
+                  <li class="nm__item has-sub">
+                    <a onclick="setTagging('m_gnb_product')" class="nm__link btn1-en" href="/kor/whatwedo/product/space.do">Products &amp;
+                        Services</a>
+                    <ul class="nm__sub btn3-en">
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_product_space')" class="nm__sub-link " target-page="space" href="/kor/whatwedo/product/space.do">Space</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_product_air')" class="nm__sub-link" target-page="air" href="/kor/whatwedo/product/air.do">Air</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_product_land')" class="nm__sub-link" target-page="land" href="/kor/whatwedo/product/land.do">Land</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_product_sea')" class="nm__sub-link" target-page="sea" href="/kor/whatwedo/product/sea.do">Sea</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_discover')" class="nm__link btn1-en" target-page="discover" href="/kor/whatwedo/discover.do">Discover</a>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_protect')" class="nm__link btn1-en" target-page="protect" href="/kor/whatwedo/protect.do">Protect</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <!-- IR -->
+            <li class="nm__menu">
+              <a onclick="setTagging('m_gnb_ir')" class="nm__d1-link" href="#" data-cursor="click"><span>IR</span><i></i></a>
+              <div class="nm__wrap">
+                <ul class="nm__list">
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_earning-release')" class="nm__link btn1-kr" target-page="earning-release" href="/kor/ir/earning-release.do" data-trn-key="common-37">실적발표</a>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_ir-event')" class="nm__link btn1-kr" target-page="ir-event" href="/kor/ir/ir-event.do" data-trn-key="common-38">IR 일정</a>
+                  </li>
+                  <li class="nm__item has-sub">
+                    <a onclick="setTagging('m_gnb_financial-info')" class="nm__link btn1-kr" href="/kor/ir/financial-info/finance01.do" data-trn-key="common-39">재무정보</a>
+                    <ul class="nm__sub btn3-kr">
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_finance01')" class="nm__sub-link" target-page="financial-info" href="/kor/ir/financial-info/finance01.do" data-trn-key="common-391">연결 재무제표</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_finance02')" class="nm__sub-link" target-page="financial-info" href="/kor/ir/financial-info/finance02.do" data-trn-key="common-392">별도 재무제표</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_stock-info')" class="nm__link btn1-kr" target-page="stock-info" href="/kor/ir/stock-info.do" data-trn-key="common-40">주식정보</a>
+                  </li>
+                  
+                    <li class="nm__item">
+                      <a onclick="setTagging('m_gnb_invest-info')" class="nm__link btn1-kr" target-page="invest-info" href="/kor/ir/invest-info.do">공시정보</a>
+                    </li>
+                  
+                  <li class="nm__item has-sub">
+                    
+                      <a onclick="setTagging('m_gnb_finance')" class="nm__link btn1-kr" href="/kor/ir/finance/notice.do">전자공고</a>
+                    
+                    
+                    <ul class="nm__sub  btn3-kr">
+                      
+                        <li class="nm__sub-item">
+                          <a onclick="setTagging('m_gnb_finance_notice')" class="nm__sub-link" target-page="finance" href="/kor/ir/finance/notice.do">공고</a>
+                        </li>
+                      
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_finance_business-report')" class="nm__sub-link" target-page="finance" href="/kor/ir/finance/business-report.do" data-trn-key="common-421">사업보고서</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_finance_audit-report')" class="nm__sub-link" target-page="finance" href="/kor/ir/finance/audit-report.do" data-trn-key="common-422">감사보고서</a>
+                      </li>
+                    </ul>
+                  </li>
+                  
+                </ul>
+              </div>
+            </li>
+            <!-- News & Media -->
+            <li class="nm__menu">
+              <a onclick="setTagging('m_gnb_media')" class="nm__d1-link" href="#" data-cursor="click"><span>News &amp; Media</span><i></i></a>
+              <div class="nm__wrap">
+                <ul class="nm__list">
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_newsroom')" class="nm__link btn1-kr" href="/kor/media/newsroom/list.do" target-page="newsroom"  data-trn-key="common-16">뉴스룸</a>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_library')" class="nm__link btn1-kr" href="/kor/media/library/list.do" target-page="library"  data-trn-key="common-17">라이브러리</a>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_notice')" class="nm__link btn1-kr" href="/kor/media/notice/list.do" target-page="notice"  data-trn-key="common-18">공지사항</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <!-- ESG -->
+            <li class="nm__menu">
+              <a onclick="setTagging('m_gnb_esg')" class="nm__d1-link" href="#" data-cursor="click"><span>ESG</span><i></i></a>
+              <div class="nm__wrap">
+                <ul class="nm__list">
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_sustain-business')" class="nm__link btn1-kr " target-page="sustain-business" href="/kor/esg/sustain-business.do"  data-trn-key="common-19">지속가능경영</a>
+                  </li>
+                  <li class="nm__item has-sub">
+                    <a onclick="setTagging('m_gnb_compliance')" class="nm__link btn1-kr" href="/kor/esg/compliance/introduce.do"  data-trn-key="common-20">윤리준법경영</a>
+                    <ul class="nm__sub btn3-kr">
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_compliance_introduce')" class="nm__sub-link" target-page="compliance" href="/kor/esg/compliance/introduce.do"  data-trn-key="common-21">윤리준법경영 소개</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_compliance_program')" class="nm__sub-link" target-page="compliance" href="/kor/esg/compliance/program.do"  data-trn-key="common-22">주요 프로그램</a>
+                      </li>
+                      
+                        <li class="nm__sub-item">
+                          <a onclick="setTagging('m_gnb_compliance_report')" class="nm__sub-link" target-page="compliance" href="/kor/esg/compliance/report.do">윤리∙준법 경영 위반 신고</a>
+                        </li>
+                      
+                    </ul>
+                  </li>
+                  <li class="nm__item has-sub">
+                    <a onclick="setTagging('m_gnb_ehs')" class="nm__link btn1-kr" href="/kor/esg/ehs/introduce.do" data-trn-key="common-23">환경안전보건경영</a>
+                    <ul class="nm__sub btn3-kr">
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_ehs_introduce')" class="nm__sub-link " target-page="ehs" href="/kor/esg/ehs/introduce.do" data-sub="0" data-trn-key="common-24">환경안전보건경영 소개</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_ehs_program')" class="nm__sub-link" target-page="ehs" href="/kor/esg/ehs/program.do" data-sub="1" data-trn-key="common-25">주요 프로그램</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_winwin')" class="nm__link btn1-kr" target-page="winwin" href="/kor/esg/winwin.do" data-trn-key="common-26">상생경영</a>
+                  </li>
+                  <li class="nm__item">
+                    <a onclick="setTagging('m_gnb_social-contribution')" class="nm__link btn1-kr"  target-page="social-contribution"  href="/kor/esg/social-contribution.do" data-trn-key="common-27">사회공헌</a>
+                  </li>
+
+                   <!-- [24.01.30] IR -> ESG로 위치 변경  -->
+                  <li class="nm__item has-sub">
+                    <a onclick="setTagging('m_gnb_association')" class="nm__link btn1-kr" href="/kor/esg/association/governance.do" data-trn-key="common-41">기업지배구조</a>
+                    <ul class="nm__sub btn3-kr">
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_association_governance')" class="nm__sub-link" target-page="association" href="/kor/esg/association/governance.do" data-trn-key="common-41">기업지배구조</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_association_directors')" class="nm__sub-link" target-page="association" href="/kor/esg/association/directors.do" data-trn-key="common-411">이사회</a>
+                      </li>
+                      <li class="nm__sub-item">
+                        <a onclick="setTagging('m_gnb_association_regulations')" class="nm__sub-link" target-page="association" href="/kor/esg/association/regulations.do" data-trn-key="common-412">정관 및 기타규정</a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <!-- [24.01.30] 주요실적 페이지 주석처리 -->
+
+
+
+
+
+                </ul>
+              </div>
+            </li>
+            <!-- Careers -->
+            <li class="nm__menu">
+              <a onclick="setTagging('m_gnb_goto_careers')" class="nm__d1-link" target-page="social-contribution" href="/kor/careers/talent.do" data-cursor="click"><span>Careers</span><i></i></a>
+              <div class="nm__wrap">
+                <ul class="nm__list">
+                  <li class="nm__item btn1-kr">
+                    <a class="nm__link btn1-kr" href="/kor/careers/talent.do" data-cursor="click" target-page="talent" onclick="setTagging('m_gnb_talent')" data-trn-key="common-28">인재상</a>
+                  </li>
+                  <!-- <li class="nm__item btn1-kr">
+                    <a class="nm__link btn1-kr" href="/kor/careers/hr.do" data-cursor="click" target-page="hr" data-trn-key="common-29">인사제도</a>
+                  </li> -->
+                  <li class="nm__item btn1-kr">
+                    <a class="nm__link btn1-kr" href="/kor/careers/recruit.do" data-cursor="click" target-page="recruit" onclick="setTagging('m_gnb_recruit')" data-trn-key="common-30">채용안내</a>
+                  </li>
+                  <li class="nm__item btn1-kr"></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+
+          <div class="outlink-wrap">
+            <ul class="outlink-list">
+              <!-- <li class="outlink-item">
+                
+                  <a href="https://aero-mob.doesbook.kr/kor/contact.do" target="_blank" class="bttn bttn-txt--circle" size="m" color="white"><span class="txt" data-trn-key="common-31" data-txt="고객문의">고객문의</span><span class="icon"></span></a>
+                
+                
+              </li> -->
+              <li class="outlink-item">
+                <a  onclick="setTagging('m_allmenu_goto_visit')" href="https://vist.hanwhaaerospace.co.kr/index.html" target="_blank" class="bttn bttn-txt--circle" size="m" color="white"><span class="txt" data-trn-key="common-36" data-txt="방문신청">방문신청</span><span class="icon"></span></a>
+              </li>
+              
+                <li class="outlink-item">
+                  <a  onclick="setTagging('m_allmenu_goto_srm')" href="https://srm.hanwhaaerospace.co.kr/index.html" target="_blank" class="bttn bttn-txt--circle" size="m" color="white"><span class="txt" data-txt="고객문의">전자조달시스템</span><span class="icon"></span></a>
+                </li>
+              
+            </ul>
+
+          </div>
+
+          
+
+        </div>
+      </div>
+    </div>
+
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+		<div id="scroll-wrapper" data-scroll-container page-name="land">
+			<main class="main">
+				<div class="whatwedo product section--land">
+					<section class="section section--subkv section--main">
+						<div class="section--main-wrapper">
+							<figure>
+								<picture>
+									<source media="(min-width: 540px)" srcset="/assets/content/whatwedo/product/land/product-kv_tab.png">
+									<source media="(max-width: 539px)" srcset="/assets/content/whatwedo/product/land/product-kv_m.png">
+									<img class="kv-image" src="/assets/content/whatwedo/product/land/product-kv_m.png" alt="discover kv">
+								</picture>
+							</figure>
+							<div class="main-cont">
+								<div class="container">
+									<div class="row">
+										<div class="title col-7">
+											<h1 class="headline-6">Products <br class="m-only" /> & services</h1>
+											<p class="sub_title body2" data-trn-key="product-1-1">우리는 바다와 땅, 하늘 그리고 우주에 이르기까지<br /> 다양한 영역에서
+												우리의 핵심기술을 적용하고 있습니다.</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+					<section class="section-product-wrap section--vision" id="land">
+						<div class="product-tab-action">
+							<ul>
+								<li><a href="./space.do#space">SPACE</a></li>
+								<li><a href="./air.do#air">AIR</a></li>
+								<li><a href="./land.do#land" class="is-active">LAND</a></li>
+								<li><a href="./sea.do#sea">SEA</a></li>
+							</ul>
+						</div>
+						<div class="section-product-contents">
+							<div class="section-product-title">
+								<div class="container">
+									<div class="stack-m"></div>
+									<div class="row">
+										<div class="col-7">
+											<p class="headline-2-en">LAND</p>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 체계가 생성되었을때만 체계선택과 검색창 활성 -->
+							<div class="section-product-action">
+								<div class="container">
+									<div class="row">
+										<div class="col-7 section-product-action-wrap">
+											<div class="tab-wrap">
+												<ul class="tab-list" size="l" color="black" type="button">
+													<li class="tab-item is-active"><a href="javascript:void(0)" data-filter="*" class="tab-btn">전체</a></li>
+													
+														<li class="tab-item" id="product-item5"><a href="javascript:void(0)" data-index="5" data-filter="화력체계" class="tab-btn">화력체계</a></li>
+													
+														<li class="tab-item" id="product-item6"><a href="javascript:void(0)" data-index="6" data-filter="기동체계" class="tab-btn">기동체계</a></li>
+													
+														<li class="tab-item" id="product-item7"><a href="javascript:void(0)" data-index="7" data-filter="대공체계" class="tab-btn">대공체계</a></li>
+													
+														<li class="tab-item" id="product-item9"><a href="javascript:void(0)" data-index="9" data-filter="미사일&amp;탄약" class="tab-btn">미사일&amp;탄약</a></li>
+													
+														<li class="tab-item" id="product-item8"><a href="javascript:void(0)" data-index="8" data-filter="유무인 복합체계" class="tab-btn">유무인 복합체계</a></li>
+													
+														<li class="tab-item" id="product-item10"><a href="javascript:void(0)" data-index="10" data-filter="항법" class="tab-btn">항법</a></li>
+													
+												</ul>
+											</div>
+											<div class="search-form-wrap">
+												<form action="/kor/whatwedo/product/land.do">
+													
+														<div class="search-wrap">
+															<input autocomplete="off" type="text" id="searchText" name="param1" value="" placeholder="검색어 입력">
+															<div class="under-line"></div>
+															<label for="searchText">검색어</label>
+															<button type="submit" class="search-button"><span class="a11y">검색</span></button>
+														</div>
+													
+													
+												</form>
+											</div>
+										</div> 
+									</div>
+
+									
+								</div>
+							</div>
+							
+
+							<div class="section-product-list">
+								<div class="container">
+									<div class="row">
+										<div class="col-7 product-list">
+											
+												
+													<div data-seq="18" class="product-item" data-type="화력체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=18b62581-d863-4d14-aca3-ac19bcd7cbd3" alt="K9 자주포" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">K9 자주포</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="30" class="product-item" data-type="화력체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=093bf15f-0771-4bf2-b532-7fff742396cf" alt="K10 탄약운반장갑차" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">K10 탄약운반장갑차</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="10" class="product-item" data-type="화력체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=7b964725-bd7b-4efb-b864-160b1b090580" alt="천무 발사대" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">천무 발사대</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="31" class="product-item" data-type="화력체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=1b5e5ad3-eb4e-4c0e-b76a-bf46127c649b" alt="K77 사격지휘장갑차" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">K77 사격지휘장갑차</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="32" class="product-item" data-type="화력체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=ac3e4670-af34-409b-a4aa-08c9c08a7d7d" alt="K105A1 자주포" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">K105A1 자주포</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="33" class="product-item" data-type="화력체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=dc1147ec-3178-4efa-a915-80803db12758" alt="K55A1 자주포 &amp; 
+K56 탄약운반장갑차" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">K55A1 자주포 &amp; 
+K56 탄약운반장갑차</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="34" class="product-item" data-type="화력체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=db119255-5a19-4d9e-b4cb-9a3e57ae0be7" alt="120mm 자주박격포" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">120mm 자주박격포</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="35" class="product-item" data-type="화력체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=b2fec552-c550-4a11-ae5b-c7c472f9d34d" alt="천궁 발사대 &amp; 
+한국형 수직발사체계" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">천궁 발사대 &amp; 
+한국형 수직발사체계</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="36" class="product-item" data-type="기동체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=ccb6c97e-8f16-462a-8f94-9ac59f1e73a8" alt="REDBACK 
+보병전투장갑차" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">REDBACK 
+보병전투장갑차</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="37" class="product-item" data-type="기동체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=8e476e66-95a7-41c9-8d2d-d9c32020b851" alt="TIGON
+차륜형장갑차" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">TIGON
+차륜형장갑차</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="38" class="product-item" data-type="기동체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=32a93442-afc7-4fbc-be59-93292bd6418c" alt="K21 보병전투장갑차" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">K21 보병전투장갑차</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="39" class="product-item" data-type="기동체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=df238b79-9939-46d9-8cb0-d0ee84623102" alt="화생방정찰차-Ⅱ" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">화생방정찰차-Ⅱ</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="40" class="product-item" data-type="기동체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=93a27de8-5842-4331-9693-4a596a63a353" alt="한국형 자주도하장비" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">한국형 자주도하장비</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="41" class="product-item" data-type="기동체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=74125cda-7f3e-4d7e-b2f8-6eb1fb2c7582" alt="한국형 상륙돌격장갑차" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">한국형 상륙돌격장갑차</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="42" class="product-item" data-type="기동체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=97a3a220-5ef6-4cfc-a803-55021988b119" alt="BARACUDA 
+4x4 차륜형장갑차" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">BARACUDA 
+4x4 차륜형장갑차</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="43" class="product-item" data-type="대공체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=0e0f7c7d-6d0f-4db9-b91c-e2755a92314a" alt="비호복합" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">비호복합</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="44" class="product-item" data-type="대공체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=9ed89ce7-82b0-4f3c-beac-07d104feb927" alt="30mm 차륜형대공포" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">30mm 차륜형대공포</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="45" class="product-item" data-type="대공체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=74e3e4c7-0507-46c1-b6a7-7f8180ab8806" alt="천마" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">천마</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="46" class="product-item" data-type="유무인 복합체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=58d20fcc-0a42-485f-bdf3-4f8087786558" alt="다목적 무인차량 &amp; 무인수색차량 " srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">다목적 무인차량 &amp; 무인수색차량 </p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="47" class="product-item" data-type="유무인 복합체계">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=b968aff0-97e8-49a1-ab11-542ddbcc3daf" alt="폭발물 탐지/제거로봇 &amp; 소형정찰로봇" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">폭발물 탐지/제거로봇 &amp; 소형정찰로봇</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="48" class="product-item" data-type="미사일&amp;탄약">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=32681fd2-779b-4bdc-916a-7498a8cb96c7" alt="천무 유도탄" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">천무 유도탄</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="49" class="product-item" data-type="미사일&amp;탄약">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=7377ae93-4baa-43ee-99ca-ec1e9d633faa" alt="전술지대지" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">전술지대지</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="61" class="product-item" data-type="미사일&amp;탄약">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=8ebcfd26-64c8-4343-9f78-a6a4f9d03bc1" alt="천검 공대지 유도탄" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">천검 공대지 유도탄</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="60" class="product-item" data-type="미사일&amp;탄약">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=2d7620f1-cd0f-46a6-b7c0-c0a6e0de39fe" alt="L-SAM ABM" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-en">L-SAM ABM</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="59" class="product-item" data-type="미사일&amp;탄약">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=c974120b-25f8-4dd7-9b51-83f605b38710" alt="추진모터" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">추진모터</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="51" class="product-item" data-type="미사일&amp;탄약">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=6e17ff99-845f-45b5-a158-d872dedecea4" alt="포탄약" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">포탄약</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="50" class="product-item" data-type="미사일&amp;탄약">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=535881be-2804-42b1-ab56-6b273a4a7b91" alt="단거리 대전차 로켓" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">단거리 대전차 로켓</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="52" class="product-item" data-type="미사일&amp;탄약">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=3354b30b-2059-4f37-a763-12191c711ecb" alt="박격포탄" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">박격포탄</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="53" class="product-item" data-type="미사일&amp;탄약">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=5ae2f409-c2f4-46c7-a721-bb9e5f0f3f6b" alt="40mm 유탄" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">40mm 유탄</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="54" class="product-item" data-type="미사일&amp;탄약">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=a0c66030-d4df-4c2d-8ec8-805fe1d0b223" alt="지뢰지대 통로개척장비" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">지뢰지대 통로개척장비</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="55" class="product-item" data-type="미사일&amp;탄약">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=abd64d29-2479-4f11-9b2e-32ddd4d6ba8f" alt="장애물지대 구축장비" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">장애물지대 구축장비</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="56" class="product-item" data-type="미사일&amp;탄약">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=e15c4cd5-7bb3-410f-9104-1df4dfe519ea" alt="고에너지물질" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">고에너지물질</p>
+															</div>
+														</a>
+													</div>
+												
+													<div data-seq="62" class="product-item" data-type="항법">
+														<a href="javascript:void(0)">
+															<div class="inner">
+																<img src="/files/imageView.do?id=906b7b41-eb0e-45eb-962a-51349dd645fc" alt="항법" srcset="">
+															</div>
+															<div class="product-title">
+																<p class="title1-kr">항법</p>
+															</div>
+														</a>
+													</div>
+												
+											
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+				</div>
+			</main>
+
+
+			
+
+
+
+
+    
+    
+    
+        <footer class="footer">
+    
+
+
+<div class="footer-container">
+    <div class="func">
+        
+            
+            
+                <a href="#" data-cursor="click" data-label="맨 위로 이동" class="btn-scroll-top bttn bttn-scroll" color="black" dir="top"><span class="icon"></span></a>
+            
+        
+    </div>
+
+    <div class="footer-inner">
+        <div class="footer-wrap">
+
+            <ul class="fd-list fd-list--util btn2-kr">
+                <li class="fd-item">
+                    <a href="/kor/privacy-policy.do" class="fd-link" data-cursor="click" data-trn-key="common-33" style="color:#f37321; font-weight: 600;">개인정보 처리방침</a>
+                </li>
+                <li class="fd-item">
+                    <a href="/kor/terms-of-service.do" class="fd-link" data-cursor="click" data-trn-key="common-32">이용약관</a>
+                </li>
+                <li class="fd-item">
+                    <a href="/kor/sitemap.do" class="fd-link" data-cursor="click" data-trn-key="common-34">사이트맵</a>
+                </li>
+                <li class="fd-item">
+                    <a onclick="setTagging('m_footer_goto_visit')" href="https://visit.hanwhaaerospace.co.kr" target="_blank" class="fd-link" data-cursor="click"
+                       data-trn-key="common-36">방문신청</a>
+                </li>
+                
+                    <li class="fd-item">
+                        <a onclick="setTagging('m_footer_goto_srm')" href="https://srm.hanwhaaerospace.co.kr/index.html" target="_blank" class="fd-link"
+                           data-cursor="click">전자조달시스템</a>
+                    </li>
+                
+                
+                    <li class="fd-item">
+                        <a onclick="setTagging('m_footer_goto_compliance_report')" href="/kor/esg/compliance/report.do" class="fd-link" data-cursor="click"
+                           style="color : black; font-weight: 600;">윤리∙준법 경영 위반 신고</a>
+                    </li>
+                
+                
+                    <li class="fd-item">
+                        <a onclick="setTagging('m_footer_goto_certificate')" href="/kor/certificate.do" class="fd-link" data-cursor="click"
+                           style="color : black; font-weight: 600;">퇴직자 경력증명서 발급</a>
+                    </li>
+                
+            </ul>
+
+            <!-- <div class="select-wrap">
+          
+            
+            
+              <div class="popupbox">
+            
+          
+            <button type="button" class="popupbox__selection btn1-kr" data-cursor="click" data-select-popup="1" data-trn-key="common-35">관련 기관 전체보기</button>
+          </div>
+        </div> -->
+
+            <div class="selectbox" type="footer">
+                <button type="button" class="selectbox__selection __footer__" data-select-popup="1" data-trn-key="common-35">관련 기관 전체보기</button>
+                <div class="selectbox__dropdown"></div>
+            </div>
+            <!-- .select-wrap -->
+
+
+            <div class="footer__bot btn2-kr">
+                <div class="util">
+                    <p class="copyright">86, Cheonggyecheon-ro, Jung-gu, Seoul Copyright © 2023 <span class="cp-name">Hanwha Aerospace</span> All Rights Reserved.</p>
+                    <ul class="social">
+                        <!-- <li onclick="setTagging('m_footer_goto_blog')" class="social__item"><a class="social__link social__link--blog" href="https://blog.naver.com/haspr" target="_blank" data-cursor="click"><span class="a11y">블로그 링크</span></a></li> -->
+                        <li onclick="setTagging('m_footer_goto_facebook')" class="social__item"><a class="social__link social__link--facebook"
+                                                                                                   href="https://www.facebook.com/Hanwhaaerospace/" target="_blank"
+                                                                                                   data-cursor="click"><span class="a11y">페이스북 링크</span></a></li>
+                        <li onclick="setTagging('m_footer_goto_youtube')" class="social__item"><a class="social__link social__link--youtube"
+                                                                                                  href="https://www.youtube.com/@hanwhaaerospaceofficial" target="_blank"
+                                                                                                  data-cursor="click"><span class="a11y">유튜브 링크</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</footer>
+
+<div class="popupbox__popup btn2-kr" data-select-popup="1">
+    <div class="popupbox__header">
+        <h3 class="btn1-kr" data-trn-key="common-35">관련 기관∙계열사 전체보기</h3>
+        <button class="popup-btn-close"><span class="a11y">닫기</span></button>
+    </div>
+    <div class="popupbox__content">
+        
+            <span class="popupbox__category title2-kr">관련 기관</span>
+            <div class="popupbox__list">
+                <a onclick="setTagging('m_footer_goto_mnd')" href="https://www.mnd.go.kr/mbshome/mbs/mnd/index.jsp" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">대한민국 국방부</a>
+                <a onclick="setTagging('m_footer_goto_jcs')" href="https://www.jcs.mil.kr/mbshome/mbs/jcs2/index.jsp" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">합동참모본부</a>
+                <a onclick="setTagging('m_footer_goto_army')" href="https://www.army.mil.kr/sites/army/index.do" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">대한민국 육군</a>
+                <a onclick="setTagging('m_footer_goto_navy')" href="https://www.navy.mil.kr/mbshome/mbs/navy/index.do" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">대한민국 해군</a>
+                <a onclick="setTagging('m_footer_goto_rokaf')" href="https://rokaf.airforce.mil.kr/airforce/index.do" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">대한민국 공군</a>
+                <a onclick="setTagging('m_footer_goto_dapa')" href="https://www.dapa.go.kr/dapa/main.do" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">방위사업청</a>
+                <a onclick="setTagging('m_footer_goto_mma')" href="https://www.mma.go.kr/index.do" target="_blank" class="popupbox__option btn2-kr" data-cursor="click">병무청</a>
+                <a onclick="setTagging('m_footer_goto_add')" href="https://www.add.re.kr/kps" target="_blank" class="popupbox__option btn2-kr" data-cursor="click">국방과학연구소</a>
+                <a onclick="setTagging('m_footer_goto_dtaq')" href="https://www.dtaq.re.kr/ko/index.jsp" target="_blank" class="popupbox__option btn2-kr" data-cursor="click">국방기술품질원</a>
+                <a onclick="setTagging('m_footer_goto_kdia')" href="https://www.kdia.or.kr/main/main.do" target="_blank" class="popupbox__option btn2-kr" data-cursor="click">한국방위산업진흥회</a>
+                <a onclick="setTagging('m_footer_goto_kida')" href="https://www.kida.re.kr/index.do" target="_blank" class="popupbox__option btn2-kr"
+                   data-cursor="click">한국국방연구원</a>
+            </div>
+        
+
+        <span class="popupbox__category title2-kr" data-trn-key="common-351">우주항공 · 방산 · 기계​</span>
+        <div class="popupbox__list">
+            <a onclick="setTagging('m_footer_goto_hanwhacorp')" href="https://www.hanwhacorp.co.kr/index.jsp" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-01">(주)한화</a>
+            <a onclick="setTagging('m_footer_goto_system')" href="https://www.hanwhasystems.com/kr/index.do" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-03">한화시스템</a>
+            <a onclick="setTagging('m_footer_goto_vision')" href="https://www.hanwhavision.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-04">한화비전</a>
+            <a onclick="setTagging('m_footer_goto_pm')" href="https://www.hanwhasemitech.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-05">한화세미텍</a>
+
+            <a onclick="setTagging('m_footer_goto_momentum')" href="https://www.hanwhamomentum.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-24">한화모멘텀</a>
+            <a onclick="setTagging('m_footer_goto_Robotics')" href="https://hanwharobotics.co.kr/?lang=ko" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-25">한화로보틱스</a>
+
+        </div>
+
+        <span class="popupbox__category title2-kr" data-trn-key="common-352">에너지·소재</span>
+        <div class="popupbox__list">
+            <a onclick="setTagging('m_footer_goto_solution')" href="https://www.hanwhasolutions.com/ko/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-07">한화솔루션</a>
+            <a onclick="setTagging('m_footer_goto_ocean')" href="https://www.hanwhaocean.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-02">한화오션</a>
+            <a onclick="setTagging('m_footer_goto_energy')" href="https://www.hanwha-energy.com/ko" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-11">한화에너지</a>
+            <a onclick="setTagging('m_footer_goto_impact')" href="https://www.hanwhaimpact.com/kr/index" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-08">한화임팩트</a>
+            <a onclick="setTagging('m_footer_goto_powersystem')" href="https://www.hanwhapower.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-06">한화파워</a>
+            <a onclick="setTagging('m_footer_goto_totalenergy')" href="https://www.htpchem.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-09">한화토탈에너지스</a>
+            <a onclick="setTagging('m_footer_goto_engine')" href="https://www.hanwha-engine.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-23">한화엔진</a>
+            <a onclick="setTagging('m_footer_goto_hwam')" href="https://www.hwam.co.kr/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-12">한화첨단소재</a>
+            <a onclick="setTagging('m_footer_goto_yncc')" href="https://www.yncc.co.kr/ko/index.do" target="_blank" class="popupbox__option" data-cursor="click"
+               data-trn-key="common-35-10">여천NCC</a>
+        </div>
+
+        <span class="popupbox__category title2-kr" data-trn-key="common-353">금융</span>
+        <div class="popupbox__list">
+            <a onclick="setTagging('m_footer_goto_life')" href="https://www.hanwhalife.com/index.jsp" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-13">한화생명</a>
+            <a onclick="setTagging('m_footer_goto_hwgeneralins')" href="https://www.hwgeneralins.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-14">한화손보</a>
+            <a onclick="setTagging('m_footer_goto_fund')" href="https://www.hanwhafund.co.kr" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-16">한화자산운용</a>
+            <a onclick="setTagging('m_footer_goto_wm')" href="https://www.hanwhawm.com/main/main/index.cmd" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-15">한화투자증권</a>
+            <a onclick="setTagging('m_footer_goto_bank')" href="https://www.hanwhasbank.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-17">한화저축은행</a>
+            <a onclick="setTagging('m_footer_goto_lifefs')" href="https://www.hanwhalifefs.com/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-20">한화생명금융서비스</a>
+            <!-- [251017] 캐롯손해보험 숨김 요청 -->
+            <!-- <a onclick="setTagging('m_footer_goto_carrotins')" href="https://www.carrotins.com/" target="_blank" class="popupbox__option" data-cursor="click" data-trn-key="common-35-21">캐롯손해보험</a> -->
+        </div>
+
+        <span class="popupbox__category title2-kr" data-trn-key="common-354">유통·서비스</span>
+        <div class="popupbox__list">
+            <a onclick="setTagging('m_footer_goto_hwrc')" href="https://www.hwrc.co.kr/hwrc/index.do" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-18">한화호텔&리조트</a>
+            <a onclick="setTagging('m_footer_goto_galleria')" href="https://www.hanwhagalleria.co.kr/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-22">한화갤러리아</a>
+            <a onclick="setTagging('m_footer_goto_connect')" href="https://www.hanwhaconnect.co.kr/" target="_blank" class="popupbox__option f-hwh" data-cursor="click"
+               data-trn-key="common-35-19">한화커넥트</a>
+        </div>
+
+        <div class="footer-btn-box">
+            <a onclick="setTagging('m_footer_goto_hanwhagroup')" href="https://www.hanwha.co.kr" target="_blank" data-cursor="click" data-trn-key="common-35-00"
+               class="bttn bttn-txt--circle bttn-box" size="m" color="black">
+                <p class="btn-txt"><b class="f-hwh">한화그룹</b> 바로가기</p>
+                <span class="icon"></span>
+            </a>
+        </div>
+    </div>
+</div>
+		</div>
+
+		<div class="product-popup">
+			<div class="container">
+				<button type="button" class="bttn bttn-txt--circle btn-back" size="m" color="white">
+					<span class="icon"></span>
+					<span class="txt" data-txt="BACK TO LIST">BACK TO LIST</span>
+				</button>
+				<div class="product-popup-wrap">
+					<div id="load-container"></div>
+				</div>
+			</div>
+
+		</div>
+		<script src="/assets/bundle/js/vendors.js"></script>
+		<script src="/assets/bundle/js/whatwedo.js"></script>
+		<script src="/assets/js/translate/whatwedo/product.js"></script>
+		<script>
+			document.getElementById("header").classList.remove("light");
+
+			const searchParams = new URLSearchParams(window.location.search);
+			const category = searchParams.get('category');
+			const targetLink = document.querySelector('a[data-index="' + category +'"]');
+			setTimeout(()=>{
+				targetLink.click();
+			},500)
+		</script>
+
+
+		<!-- [TODO] 개발 모드에서만 로드-->
+		
+		</body>
+
+		</html>

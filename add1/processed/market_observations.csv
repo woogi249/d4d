@@ -1,0 +1,3 @@
+observation_id,metric,series_id,observed_date,value,unit,related_material_id,source_id,notes
+MKT-0001,USD_KRW,DEXKOUS,2026-06-26,1533.44,KRW per USD,,SRC-0015,Latest non-empty FRED observation at collection time.
+MKT-0002,Nickel price,PNICKUSDM,2026-05-01,18879.234615384619,USD per metric ton,MAT-0002,SRC-0016,Latest non-empty FRED observation at collection time.

@@ -1,0 +1,16 @@
+material_id,material_name,material_group,price_risk,export_control_risk,source_id
+MAT-0001,Waspaloy,nickel_superalloy,high,medium,SRC-0004
+MAT-0002,Nickel-based superalloy,nickel_superalloy,high,medium,SRC-0004
+MAT-0003,Titanium,titanium,high,medium,SRC-0001
+MAT-0004,Special steel,special_steel,medium,low,SRC-0004
+MAT-0005,Composite material,composite,medium,medium,SRC-0004
+MAT-0006,Coating material,coating,medium,medium,SRC-0004
+MAT-0007,Second-generation single-crystal material,nickel_superalloy,high,medium,SRC-0004
+MAT-0008,Third-generation single-crystal material,nickel_superalloy,high,medium,SRC-0004
+MAT-0009,Aircraft engine raw materials,engine_materials,high,medium,SRC-0001
+MAT-0101,Armor steel plate,armor_steel,medium,medium,SRC-GF-0010
+MAT-0102,Ballistic ceramic and polymer composite armor,composite_armor,medium,medium,SRC-GF-0011
+MAT-0103,Ammunition metal inputs,munition_metals,medium,medium,SRC-GF-0012
+MAT-0201,Solid propellant and energetic materials,energetic_material,medium,high,SRC-GM-0018
+MAT-0202,Warhead explosive and munition metals,warhead_material,medium,high,SRC-GM-0019
+MAT-0203,Guidance electronics and GPS components,electronics,medium,high,SRC-GM-0011

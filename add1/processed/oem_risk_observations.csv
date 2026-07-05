@@ -1,0 +1,5 @@
+observation_id,company_id,program_id,event_type,value,source_id,evidence_text,confidence,verification_status
+OEM-0001,CMP-0002,PRG-0001,gtf_mro_recovery,PW1100G GTF MRO output increased 26%,SRC-0006,RTX annual report states Pratt & Whitney boosted PW1100G GTF MRO output by 26% to support the growing GTF fleet.,5,confirmed
+OEM-0002,CMP-0003,PRG-0002,leap_output,LEAP output increased 28% in 2025,SRC-0007,GE Aerospace annual report states supply-chain work supported a 28% increase in LEAP output in 2025.,5,confirmed
+OEM-0003,CMP-0004,PRG-0010,civil_aerospace_outlook,2026 large EFH expected at 115%-120% of 2019 levels,SRC-0008,Rolls-Royce annual/full-year reporting gives civil aerospace utilization and delivery context for engine-part demand.,5,partial
+OEM-0004,CMP-0003,PRG-0005,engine_kit_agreement,88 T700 engine kits and 40 F404 engine kits,SRC-0009,"GE Aerospace press release states Hanwha will receive 88 T700 and 40 F404 engine kits, with GE manufacturing hardware and Hanwha assembling/testing engines.",5,confirmed

@@ -1,0 +1,13 @@
+alias_id,company_id,alias,alias_type,source_id,notes
+ALS-0001,CMP-0001,Hanwha Aerospace,english_name,SRC-0001,
+ALS-0002,CMP-0001,한화테크윈,former_name,SRC-0001,"Former corporate name appearing in older PW GTF RSP contract references."
+ALS-0003,CMP-0002,P&W,abbreviation,SRC-0001,
+ALS-0004,CMP-0002,Pratt and Whitney,variant,SRC-0001,
+ALS-0005,CMP-0003,GE,abbreviation,SRC-0001,
+ALS-0006,CMP-0003,General Electric,former_or_legacy_name,SRC-0001,"Contract disclosure uses General Electric(GE)."
+ALS-0007,CMP-0004,RR,abbreviation,SRC-0001,
+ALS-0008,CMP-0004,Rolls-Royce,english_name,SRC-0001,
+ALS-0009,CMP-0005,KAI,abbreviation,SRC-0001,
+ALS-0010,CMP-0012,KPCM,english_name,SRC-0004,
+ALS-0011,CMP-0013,KLW,abbreviation,SRC-0004,
+ALS-0012,CMP-0018,SeAH CSS,abbreviation,SRC-0004,

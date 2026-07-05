@@ -1,0 +1,216 @@
+node_id,node_type,label,source_id,confidence,verification_status
+CMP-0001,company,Hanwha Aerospace,SRC-0001,5,confirmed
+CMP-0002,company,Pratt & Whitney,SRC-0001,5,confirmed
+CMP-0003,company,GE Aerospace,SRC-0001,5,confirmed
+CMP-0004,company,Rolls-Royce,SRC-0001,5,confirmed
+CMP-0005,company,Korea Aerospace Industries,SRC-0001,5,confirmed
+CMP-0006,company,Defense Acquisition Program Administration,SRC-0001,5,confirmed
+CMP-0007,company,Boeing Distribution Services,SRC-0001,5,confirmed
+CMP-0008,company,Precision Castparts Corp.,SRC-0001,5,confirmed
+CMP-0009,company,Carlton Forge Works,SRC-0001,5,confirmed
+CMP-0010,company,Schlosser,SRC-0001,5,partial
+CMP-0011,company,Hankuk Carbon,SRC-0004,5,confirmed
+CMP-0012,company,KPCM,SRC-0004,5,partial
+CMP-0013,company,Korea Lost-Wax,SRC-0004,5,confirmed
+CMP-0014,company,Tesco,SRC-0004,5,partial
+CMP-0015,company,Sungil Turbine,SRC-0004,5,partial
+CMP-0016,company,Cheonji Industry,SRC-0004,5,partial
+CMP-0017,company,Thermatech Korea,SRC-0004,5,partial
+CMP-0018,company,SeAH Changwon Integrated Special Steel,SRC-0004,5,confirmed
+CMP-0019,company,Korea Testing Laboratory,SRC-0004,5,confirmed
+CMP-0020,company,Korea Testing & Research Institute,SRC-0004,5,confirmed
+CMP-0021,company,Korea University of Technology and Education,SRC-0004,5,confirmed
+CMP-0022,company,Korea Institute of Materials Science,SRC-0004,5,confirmed
+CMP-0023,company,ROK Air Force Aviation Resource Management Group,SRC-0004,5,confirmed
+CMP-0024,company,Agency for Defense Development,SRC-0004,5,confirmed
+CMP-0025,company,Gyeongsang National University,SRC-0004,5,confirmed
+PRG-0001,program,P&W GTF RSP,SRC-0001,5,active
+PRG-0002,program,GE LEAP,SRC-0001,5,active
+PRG-0003,program,GE9X,SRC-0001,5,active
+PRG-0004,program,LM2500,SRC-0001,5,active
+PRG-0005,program,T-50/FA-50 GE F404,SRC-0001,5,active
+PRG-0006,program,KF-21 engine parts,SRC-0001,5,development
+PRG-0007,program,KUH,SRC-0001,5,unknown
+PRG-0008,program,KT-1,SRC-0001,5,unknown
+PRG-0009,program,GE GEnx RSP,SRC-0001,5,active
+PRG-0010,program,Rolls-Royce engine parts,SRC-0001,5,active
+CTR-0001,contract,P&W GTF RSP,SRC-0001,5,confirmed
+CTR-0002,contract,Leap and LM2500 HPT Disk supply contract,SRC-0001,5,confirmed
+CTR-0003,contract,Rolls-Royce engine-parts supply contract,SRC-0001,5,confirmed
+CTR-0004,contract,GE9X and LEAP engine-parts production contract,SRC-0001,5,confirmed
+CTR-0005,contract,T-50 family GE F404 engine supply contract,SRC-0001,5,confirmed
+CTR-0006,contract,Aircraft engine materials and parts localization MOU,SRC-0004,5,confirmed
+CTR-0007,contract,KPCM localization MOU,SRC-0004,5,partial
+CTR-0008,contract,Hankuk Carbon localization MOU,SRC-0004,5,confirmed
+CTR-0009,contract,Tesco localization MOU,SRC-0004,5,partial
+CTR-0010,contract,SeAH Waspaloy material development cooperation,SRC-0004,5,confirmed
+CTR-0011,contract,Single-crystal turbine blade and high-temperature parts cooperation,SRC-0004,5,partial
+CTR-0012,contract,Thermatech Korea coating material cooperation,SRC-0004,5,partial
+CTR-0013,contract,KF-X 체계개발 엔진,SRC-0001,5,confirmed
+CTR-0014,contract,Rolls-Royce Trent 엔진 Turbine 부품 공급 계약,SRC-0001,4,confirmed
+CTR-0015,contract,T-50 계열 부품공급계약,SRC-0001,5,confirmed
+CTR-0016,contract,T-50 수출 사업용 엔진 구매계약,SRC-0001,5,confirmed
+CTR-0017,contract,KF-21 최초양산 엔진,SRC-0001,5,confirmed
+CTR-0018,contract,KF-21 최초양산 부품 17종 공급 계약,SRC-0001,5,confirmed
+CTR-0019,contract,KF-21 최초양산 엔진(잔여),SRC-0001,5,confirmed
+CTR-0020,contract,T-50 수출 사업용 엔진,SRC-0001,5,confirmed
+PRT-0001,part,Blade,SRC-0001,5,confirmed
+PRT-0002,part,Vane,SRC-0001,5,confirmed
+PRT-0003,part,Case,SRC-0001,5,confirmed
+PRT-0004,part,Disk,SRC-0001,5,confirmed
+PRT-0005,part,LPT module,SRC-0001,5,confirmed
+PRT-0006,part,HPT Disk,SRC-0001,5,confirmed
+PRT-0007,part,Fuel system parts,SRC-0001,5,confirmed
+PRT-0008,part,Hydraulic system parts,SRC-0001,5,confirmed
+PRT-0009,part,Actuation parts,SRC-0001,5,confirmed
+PRT-0010,part,Engine parts,SRC-0001,5,confirmed
+PRT-0011,part,Aircraft and launch vehicle parts,SRC-0001,5,confirmed
+PRT-0012,part,High-temperature parts,SRC-0004,5,confirmed
+PRT-0013,part,Single-crystal turbine blade,SRC-0004,5,confirmed
+PRT-0014,part,GE F404 engine,SRC-0001,5,confirmed
+PRT-0015,part,GE9X engine parts,SRC-0001,5,confirmed
+PRT-0016,part,LEAP engine parts,SRC-0001,5,confirmed
+PRT-0017,part,KF-X/KF-21 engine and APU system,SRC-0001,5,confirmed
+PRT-0018,part,Rolls-Royce Trent turbine seal segment,SRC-0001,5,confirmed
+PRT-0019,part,T-50 family engine parts,SRC-0001,5,confirmed
+PRT-0020,part,KF-21 engine,SRC-0001,5,confirmed
+PRT-0021,part,KF-21 engine-related parts 17 types,SRC-0001,5,confirmed
+MAT-0001,material,Waspaloy,SRC-0004,5,confirmed
+MAT-0002,material,Nickel-based superalloy,SRC-0004,5,confirmed
+MAT-0003,material,Titanium,SRC-0001,5,confirmed
+MAT-0004,material,Special steel,SRC-0004,5,confirmed
+MAT-0005,material,Composite material,SRC-0004,5,confirmed
+MAT-0006,material,Coating material,SRC-0004,5,confirmed
+MAT-0007,material,Second-generation single-crystal material,SRC-0004,5,confirmed
+MAT-0008,material,Third-generation single-crystal material,SRC-0004,5,confirmed
+MAT-0009,material,Aircraft engine raw materials,SRC-0001,5,confirmed
+PCS-0001,process,Precision casting,SRC-0004,5,confirmed
+PCS-0002,process,Forging,SRC-0001,5,confirmed
+PCS-0003,process,Heat treatment,SRC-0004,5,confirmed
+PCS-0004,process,Coating,SRC-0004,5,confirmed
+PCS-0005,process,Precision machining,SRC-0001,5,confirmed
+PCS-0006,process,Nondestructive testing,SRC-0004,5,confirmed
+PCS-0007,process,Testing and evaluation,SRC-0004,5,confirmed
+PCS-0008,process,Materials research,SRC-0004,5,confirmed
+PCS-0009,process,OEM qualification,SRC-0004,5,confirmed
+EVT-0001,risk_event,"Aircraft segment disclosed major customers include DAPA, P&W, and GE.",SRC-0001,5,confirmed
+EVT-0002,risk_event,"Aircraft segment named major purchase sources include GE, P&W, Rolls-Royce, Boeing Distribution Services, PCC, Carlton Forge Works, and Schlosser.",SRC-0001,5,confirmed
+EVT-0003,risk_event,P&W GTF RSP engine-build initial investment cost is disclosed as KRW 93.7 billion in 2025.,SRC-0001,5,confirmed
+EVT-0004,risk_event,P&W GTF RSP engine-build initial investment cost is disclosed as KRW 16.1 billion in 2026 Q1.,SRC-0002,5,confirmed
+EVT-0005,risk_event,Hanwha launched a 39-party aircraft engine materials and parts localization consortium.,SRC-0004,5,confirmed
+EVT-0006,risk_event,SeAH Changwon Special Steel developed Waspaloy for P&W GTF; current mass-supply status remains unverified.,SRC-0004,5,partial
+EVT-0007,risk_event,"Turbine blade and high-temperature part partners are associated with NADCAP/KOLAS certification, but company-specific scope needs verification.",SRC-0004,5,partial
+EVT-0008,risk_event,GE9X and LEAP engine-parts production contract runs through 2032-12-31.,SRC-0001,5,confirmed
+EVT-0009,risk_event,Rolls-Royce engine-parts supply contract runs through 2031-12-31.,SRC-0001,5,confirmed
+EVT-0010,risk_event,T-50 family GE F404 engine supply contract runs through 2027-08-15.,SRC-0001,5,confirmed
+EVT-0011,risk_event,P&W GTF RSP backlog remains a large long-duration exposure through 2060.,SRC-0002,5,confirmed
+EVT-0012,risk_event,Rolls-Royce Trent turbine parts contract runs through 2045-12-31.,SRC-0001,4,partial
+EVT-0013,risk_event,KF-21 engine contracts create defense-program exposure to DAPA schedule and budget execution.,SRC-0001,5,confirmed
+CMP-0101,company,Hanwha Systems,SRC-GF-0004,4,partial
+CMP-0102,company,Hyundai WIA,SRC-GF-0005,4,partial
+CMP-0103,company,STX Engine,SRC-GF-0006,4,confirmed
+CMP-0104,company,SNT Dynamics,SRC-GF-0007,4,partial
+CMP-0105,company,MNC Solution,SRC-GF-0009,4,partial
+CMP-0106,company,POSCO,SRC-GF-0010,4,partial
+CMP-0107,company,Samyang Comtech,SRC-GF-0011,4,partial
+CMP-0108,company,Poongsan,SRC-GF-0012,4,partial
+CMP-0109,company,HD Hyundai Infracore / HD Hyundai Engine,SRC-GF-0013,4,needs_review
+CMP-0110,company,Allison Transmission,SRC-GF-0014,4,partial
+CMP-0111,company,Korea Defense Industry,SRC-GF-0015,4,partial
+CMP-0112,company,WB Group / WB Electronics,SRC-GF-0017,5,confirmed
+CMP-0113,company,Hanwha WB Advanced Systems,SRC-GF-0017,5,confirmed
+CMP-0114,company,Huta Stalowa Wola,SRC-GF-0019,5,confirmed
+CMP-0115,company,Jelcz,SRC-GF-0018,5,confirmed
+CMP-0116,company,Estonian Centre for Defence Investments,SRC-GF-0002,5,confirmed
+CMP-0117,company,Polish Ministry of National Defence,SRC-GF-0017,5,confirmed
+CMP-0118,company,Norwegian Defence Materiel Agency,SRC-GF-0020,5,confirmed
+PRG-0101,program,K9 Self-Propelled Howitzer,SRC-GF-0001,5,active
+PRG-0102,program,K10 Ammunition Resupply Vehicle,SRC-GF-0001,5,active
+PRG-0103,program,K239 Chunmoo Multiple Rocket Launcher,SRC-GF-0001,5,active
+PRG-0104,program,Homar-K Polish Chunmoo Localization,SRC-GF-0017,5,active
+PRG-0105,program,K55A1/K56 Self-Propelled Artillery Family,SRC-GF-0001,5,active
+PRG-0106,program,K105A1 Wheeled Self-Propelled Howitzer,SRC-GF-0001,5,active
+PRG-0107,program,120mm Self-Propelled Mortar,SRC-GF-0001,5,active
+PRT-0101,part,K9 155mm howitzer armament,SRC-GF-0005,4,partial
+PRT-0102,part,K9/K10 MT881 engine,SRC-GF-0006,4,partial
+PRT-0103,part,K9 automatic transmission,SRC-GF-0007,4,partial
+PRT-0104,part,K9 gun and turret drive system,SRC-GF-0009,4,partial
+PRT-0105,part,K9 hydropneumatic suspension,SRC-GF-0009,4,partial
+PRT-0106,part,K9 armor steel plate,SRC-GF-0010,4,partial
+PRT-0107,part,Chunmoo add-on armor,SRC-GF-0011,4,partial
+PRT-0108,part,Chunmoo 230mm rocket,SRC-GF-0015,4,partial
+PRT-0109,part,Chunmoo CGR-080 guided rocket,SRC-GF-0002,4,partial
+PRT-0110,part,Chunmoo CTM-290 tactical missile,SRC-GF-0002,4,partial
+PRT-0111,part,Homar-K Jelcz chassis and launcher carrier,SRC-GF-0018,4,partial
+PRT-0112,part,Land fire-control and battlefield electronics,SRC-GF-0004,4,partial
+PRT-0113,part,DV11 diesel engine,SRC-GF-0013,4,partial
+PRT-0114,part,Allison K9 family transmission,SRC-GF-0014,4,partial
+PRT-0115,part,120mm self-propelled mortar weapon component,SRC-GF-0007,4,partial
+PRT-0116,part,155mm howitzer projectile,SRC-GF-0012,4,partial
+MAT-0101,material,Armor steel plate,SRC-GF-0010,4,partial
+MAT-0102,material,Ballistic ceramic and polymer composite armor,SRC-GF-0011,4,partial
+MAT-0103,material,Ammunition metal inputs,SRC-GF-0012,4,partial
+PCS-0101,process,Armor steel production and plate processing,SRC-GF-0010,4,partial
+PCS-0102,process,Launcher and vehicle final integration,SRC-GF-0001,4,partial
+PCS-0103,process,Ammunition manufacturing,SRC-GF-0012,4,partial
+PCS-0104,process,Fire-control and battlefield system integration,SRC-GF-0004,4,partial
+PCS-0105,process,Hydraulic drive and suspension manufacturing,SRC-GF-0009,4,partial
+CTR-0101,contract,Estonia additional Chunmoo launchers,SRC-GF-0002,5,confirmed
+CTR-0102,contract,Poland Homar-K CGR-080 production contract,SRC-GF-0017,5,confirmed
+CTR-0103,contract,HSW-Hanwha Homar-K and K9/Krab cooperation,SRC-GF-0019,5,confirmed
+CTR-0104,contract,Norway Chunmoo MRLS contract,SRC-GF-0020,5,confirmed
+EVT-0101,risk_event,Ground-fire scope includes K9/K10/K55/K56/K105A1/120mm mortar and Chunmoo systems.,SRC-GF-0001,5,confirmed
+EVT-0102,risk_event,K9/K10 MT881 engine dependency should be watched as a critical mobility component.,SRC-GF-0006,4,confirmed
+EVT-0103,risk_event,Homar-K CGR-080 production is localized through Hanwha WB Advanced Systems in Poland.,SRC-GF-0017,5,confirmed
+EVT-0104,risk_event,Estonia adds three Chunmoo launchers through a G2G contract channel.,SRC-GF-0002,5,confirmed
+EVT-0105,risk_event,K9 armor steel is a visible material dependency candidate.,SRC-GF-0010,4,partial
+EVT-0106,risk_event,"HD Hyundai engine capability is captured, but direct Hanwha/K239 supply evidence still needs a primary source.",SRC-GF-0013,4,needs_review
+EVT-0107,risk_event,Norway ordered 16 Chunmoo launchers and guided missiles in 2026.,SRC-GF-0020,5,confirmed
+CMP-0121,company,LIG Defense&Aerospace,SRC-GM-0007,4,partial
+CMP-0122,company,BAE Systems,SRC-GM-0011,5,confirmed
+CMP-0123,company,Military Institute of Armament Technology (WITU),SRC-GM-0018,3,partial
+CMP-0124,company,Kia,SRC-GM-0008,3,needs_review
+PRG-0201,program,Chunmoo / Deep Strike Capability guided missile family,SRC-GM-0010,4,active
+PRG-0202,program,Homar-K CGR-080 guided missile local production,SRC-GM-0002,5,active
+PRG-0203,program,M-SAM / Cheongung-II,SRC-GM-0020,4,active
+PRG-0204,program,L-SAM / L-SAM ABM,SRC-GM-0009,5,active
+PRG-0205,program,TAipers / Cheongeom LAH air-to-ground guided missile,SRC-GM-0013,4,active
+PRT-0201,part,Chunmoo CGR-080 guided rocket,SRC-GM-0002,4,partial
+PRT-0202,part,Deep Strike Capability guided missile family,SRC-GM-0010,4,partial
+PRT-0203,part,Anti-jamming GPS guidance system,SRC-GM-0011,4,partial
+PRT-0204,part,M-SAM / Cheongung-II multi-function radar,SRC-GM-0006,4,partial
+PRT-0205,part,L-SAM multi-function radar,SRC-GM-0006,4,partial
+PRT-0206,part,"Cheongung-II launcher, durable components, and launch tube",SRC-GM-0020,4,partial
+PRT-0207,part,L-SAM ABM interceptor,SRC-GM-0009,4,partial
+PRT-0208,part,L-SAM launcher,SRC-GM-0009,4,partial
+PRT-0209,part,"Cheongeom missile system, fuze, and propulsion",SRC-GM-0014,4,partial
+PRT-0210,part,"Cheongeom guidance, seeker, actuator, and INS",SRC-GM-0014,4,partial
+PRT-0211,part,Cheongeom warhead,SRC-GM-0014,4,partial
+PRT-0212,part,LAH air-to-ground missile platform integration,SRC-GM-0016,4,partial
+PRT-0213,part,LAH TADS and avionics interface,SRC-GM-0017,4,partial
+PRT-0214,part,Cheongung-II vehicle platform candidate,SRC-GM-0008,4,partial
+MAT-0201,material,Solid propellant and energetic materials,SRC-GM-0018,4,partial
+MAT-0202,material,Warhead explosive and munition metals,SRC-GM-0019,4,partial
+MAT-0203,material,Guidance electronics and GPS components,SRC-GM-0011,4,partial
+PCS-0201,process,Guided missile final integration and acceptance,SRC-GM-0001,4,partial
+PCS-0202,process,Air-defense radar production and integration,SRC-GM-0006,4,partial
+PCS-0203,process,"Guidance, seeker, and avionics integration",SRC-GM-0014,4,partial
+PCS-0204,process,Warhead manufacturing and qualification,SRC-GM-0014,4,partial
+PCS-0205,process,Polish guided missile local production and technology transfer,SRC-GM-0003,4,partial
+PCS-0206,process,Anti-jam GPS integration and NATO interoperability,SRC-GM-0011,4,partial
+PCS-0207,process,Guided missile quality certification and firing validation,SRC-GM-0013,4,partial
+CTR-0201,contract,Poland Homar-K CGR-080 guided missile production contract,SRC-GM-0002,5,confirmed
+CTR-0202,contract,Hanwha-WB guided missile joint venture agreement,SRC-GM-0003,5,confirmed
+CTR-0203,contract,BAE anti-jamming GPS integration contract,SRC-GM-0011,5,confirmed
+CTR-0204,contract,Cheongeom second mass-production contract,SRC-GM-0013,5,confirmed
+CTR-0205,contract,Cheongung-II Iraq export component supply contract,SRC-GM-0020,4,partial
+CTR-0206,contract,L-SAM production contract,SRC-GM-0009,5,confirmed
+EVT-0201,risk_event,"Guided missile scope includes Chunmoo/CGR-080, Deep Strike Capability, Cheongung-II, L-SAM, and Cheongeom.",SRC-GM-0001,5,confirmed
+EVT-0202,risk_event,BAE anti-jamming GPS is a high-value guidance dependency for Hanwha guided weapons.,SRC-GM-0011,5,confirmed
+EVT-0203,risk_event,CGR-080 production is localized in Poland through Hanwha WB Advanced System with technology transfer and workforce training.,SRC-GM-0002,5,confirmed
+EVT-0204,risk_event,M-SAM and L-SAM MFR are critical sensor dependencies for air-defense guided missile systems.,SRC-GM-0006,4,confirmed
+EVT-0205,risk_event,"Cheongeom guidance, seeker, actuator, and INS dependency is identified from historical preferred-bidder evidence; current production split needs confirmation.",SRC-GM-0014,3,needs_review
+EVT-0206,risk_event,Cheongeom warhead dependency is identified from historical preferred-bidder evidence; current production split needs confirmation.,SRC-GM-0014,3,needs_review
+EVT-0207,risk_event,"Kia is mentioned in Cheongung-II participation context, but exact vehicle/component role needs a primary source.",SRC-GM-0008,3,needs_review
+EVT-0208,risk_event,WITU cooperation indicates local ammunition/propellant qualification and testing dependency for European munitions expansion.,SRC-GM-0018,3,partial
+EVT-0209,risk_event,"L-SAM KRW 705.4 billion production contract creates DAPA schedule, acceptance, and production continuity exposure through 2030.",SRC-GM-0009,5,confirmed

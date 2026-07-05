@@ -1,0 +1,22 @@
+process_id,process_name,certification_required,bottleneck_risk,source_id
+PCS-0001,Precision casting,NADCAP_or_OEM_approval,high,SRC-0004
+PCS-0002,Forging,NADCAP_or_OEM_approval,high,SRC-0001
+PCS-0003,Heat treatment,NADCAP,high,SRC-0004
+PCS-0004,Coating,NADCAP_or_OEM_approval,high,SRC-0004
+PCS-0005,Precision machining,AS9100_or_OEM_approval,medium,SRC-0001
+PCS-0006,Nondestructive testing,NADCAP_or_KOLAS,high,SRC-0004
+PCS-0007,Testing and evaluation,KOLAS_or_institutional_scope,medium,SRC-0004
+PCS-0008,Materials research,R&D_capability,medium,SRC-0004
+PCS-0009,OEM qualification,OEM_approval,high,SRC-0004
+PCS-0101,Armor steel production and plate processing,defense_quality_approval,medium,SRC-GF-0010
+PCS-0102,Launcher and vehicle final integration,defense_acceptance,high,SRC-GF-0001
+PCS-0103,Ammunition manufacturing,defense_quality_approval,high,SRC-GF-0012
+PCS-0104,Fire-control and battlefield system integration,defense_software_and_system_acceptance,high,SRC-GF-0004
+PCS-0105,Hydraulic drive and suspension manufacturing,defense_quality_approval,high,SRC-GF-0009
+PCS-0201,Guided missile final integration and acceptance,defense_acceptance,high,SRC-GM-0001
+PCS-0202,Air-defense radar production and integration,defense_software_and_system_acceptance,high,SRC-GM-0006
+PCS-0203,"Guidance, seeker, and avionics integration",defense_quality_approval,high,SRC-GM-0014
+PCS-0204,Warhead manufacturing and qualification,defense_quality_approval,high,SRC-GM-0014
+PCS-0205,Polish guided missile local production and technology transfer,government_export_control_and_quality_system,high,SRC-GM-0003
+PCS-0206,Anti-jam GPS integration and NATO interoperability,defense_software_and_system_acceptance,high,SRC-GM-0011
+PCS-0207,Guided missile quality certification and firing validation,defense_acceptance,high,SRC-GM-0013

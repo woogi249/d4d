@@ -1,0 +1,60 @@
+<!-- <!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<title>System Error</title>
+</head>
+<body>
+	<div style="padding: 20px 0 0 100px;">
+		<h1 style="font-weight: bold; font-size: 3.0em;">System Error!</h1>
+	</div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>홈페이지 점검중</title>
+    <style>
+        body{
+            height: 100%; background-color: #fafafa;
+        }
+        #box{
+            padding: 200px 0; text-align: center;
+        }
+        #text_1{
+            font-size: 30px; letter-spacing: -0.05em;
+        }
+        #text_1 strong{
+            color: #036cc5;
+        }
+        #text_2{
+            font-size: 18px; line-height: 28px; letter-spacing: -0.05em;
+        }
+        #loading {
+            display: inline-block; width: 80px; height: 80px; border: 5px solid rgba(180,180,180,.3); border-radius: 50%; 
+            border-top-color: #036cc5; animation: spin 2s ease-in-out infinite; -webkit-animation: spin 2s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { -webkit-transform: rotate(360deg); }
+        }
+        @-webkit-keyframes spin {
+            to { -webkit-transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div id="box">
+        <div id="loading"></div>
+        <p id="text_1">
+            현재 <strong>홈페이지 점검중</strong> 입니다
+        </p>
+        <p id="text_2">
+			서비스 이용에 불편을 드려 죄송합니다.<br>
+            보다 나은 서비스 제공을 위하여 노력하겠습니다.
+        </p>
+    </div>
+</body>
+</html>

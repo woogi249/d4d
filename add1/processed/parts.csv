@@ -1,0 +1,52 @@
+part_id,part_name,part_category,engine_zone,criticality,substitutability,source_id
+PRT-0001,Blade,hot_section,turbine,high,limited,SRC-0001
+PRT-0002,Vane,hot_section,turbine,high,limited,SRC-0001
+PRT-0003,Case,structural,compressor_or_turbine,medium,limited,SRC-0001
+PRT-0004,Disk,rotating,turbine,high,limited,SRC-0001
+PRT-0005,LPT module,module,turbine,high,limited,SRC-0001
+PRT-0006,HPT Disk,rotating,turbine,high,limited,SRC-0001
+PRT-0007,Fuel system parts,fuel,accessory,medium,limited,SRC-0001
+PRT-0008,Hydraulic system parts,hydraulic,accessory,medium,limited,SRC-0001
+PRT-0009,Actuation parts,actuation,accessory,medium,limited,SRC-0001
+PRT-0010,Engine parts,engine_parts,multiple,high,unknown,SRC-0001
+PRT-0011,Aircraft and launch vehicle parts,structural,multiple,medium,unknown,SRC-0001
+PRT-0012,High-temperature parts,hot_section,turbine,high,limited,SRC-0004
+PRT-0013,Single-crystal turbine blade,hot_section,turbine,high,none,SRC-0004
+PRT-0014,GE F404 engine,engine,turbofan,high,limited,SRC-0001
+PRT-0015,GE9X engine parts,engine_parts,multiple,high,limited,SRC-0001
+PRT-0016,LEAP engine parts,engine_parts,multiple,high,limited,SRC-0001
+PRT-0017,KF-X/KF-21 engine and APU system,engine_system,multiple,high,limited,SRC-0001
+PRT-0018,Rolls-Royce Trent turbine seal segment,hot_section,turbine,high,limited,SRC-0001
+PRT-0019,T-50 family engine parts,engine_parts,multiple,high,limited,SRC-0001
+PRT-0020,KF-21 engine,engine,turbofan,high,limited,SRC-0001
+PRT-0021,KF-21 engine-related parts 17 types,engine_parts,multiple,high,limited,SRC-0001
+PRT-0101,K9 155mm howitzer armament,weapon_system,artillery,high,limited,SRC-GF-0005
+PRT-0102,K9/K10 MT881 engine,engine,powerpack,high,limited,SRC-GF-0006
+PRT-0103,K9 automatic transmission,transmission,powerpack,high,limited,SRC-GF-0007
+PRT-0104,K9 gun and turret drive system,drive_system,turret,high,limited,SRC-GF-0009
+PRT-0105,K9 hydropneumatic suspension,suspension,mobility,high,limited,SRC-GF-0009
+PRT-0106,K9 armor steel plate,armor,hull,high,limited,SRC-GF-0010
+PRT-0107,Chunmoo add-on armor,armor,cab,medium,limited,SRC-GF-0011
+PRT-0108,Chunmoo 230mm rocket,munition,rocket,high,limited,SRC-GF-0015
+PRT-0109,Chunmoo CGR-080 guided rocket,munition,guided_rocket,high,limited,SRC-GF-0002
+PRT-0110,Chunmoo CTM-290 tactical missile,munition,missile,high,limited,SRC-GF-0002
+PRT-0111,Homar-K Jelcz chassis and launcher carrier,vehicle_chassis,mobility,high,limited,SRC-GF-0018
+PRT-0112,Land fire-control and battlefield electronics,electronics,fire_control,high,limited,SRC-GF-0004
+PRT-0113,DV11 diesel engine,engine,powerpack,high,needs_review,SRC-GF-0013
+PRT-0114,Allison K9 family transmission,transmission,powerpack,high,limited,SRC-GF-0014
+PRT-0115,120mm self-propelled mortar weapon component,weapon_system,mortar,high,limited,SRC-GF-0007
+PRT-0116,155mm howitzer projectile,munition,ammunition,high,limited,SRC-GF-0012
+PRT-0201,Chunmoo CGR-080 guided rocket,munition,guided_rocket,high,limited,SRC-GM-0002
+PRT-0202,Deep Strike Capability guided missile family,munition,guided_missile,high,limited,SRC-GM-0010
+PRT-0203,Anti-jamming GPS guidance system,guidance,navigation,high,limited,SRC-GM-0011
+PRT-0204,M-SAM / Cheongung-II multi-function radar,radar,air_defense_sensor,high,limited,SRC-GM-0006
+PRT-0205,L-SAM multi-function radar,radar,air_defense_sensor,high,limited,SRC-GM-0006
+PRT-0206,"Cheongung-II launcher, durable components, and launch tube",launcher,air_defense_launcher,high,limited,SRC-GM-0020
+PRT-0207,L-SAM ABM interceptor,interceptor,air_defense_missile,high,limited,SRC-GM-0009
+PRT-0208,L-SAM launcher,launcher,air_defense_launcher,high,limited,SRC-GM-0009
+PRT-0209,"Cheongeom missile system, fuze, and propulsion",munition,air_to_ground_guided_missile,high,limited,SRC-GM-0014
+PRT-0210,"Cheongeom guidance, seeker, actuator, and INS",guidance,seeker_and_navigation,high,limited,SRC-GM-0014
+PRT-0211,Cheongeom warhead,warhead,munition_payload,high,limited,SRC-GM-0014
+PRT-0212,LAH air-to-ground missile platform integration,platform_integration,lah_weapon_integration,high,limited,SRC-GM-0016
+PRT-0213,LAH TADS and avionics interface,avionics,targeting_and_datalink,high,limited,SRC-GM-0017
+PRT-0214,Cheongung-II vehicle platform candidate,vehicle_chassis,mobility,high,needs_review,SRC-GM-0008

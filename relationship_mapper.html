@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argentiel Sentinel · 공급망 관계 편집기</title>
+<style>
+  :root{
+    --bg:#0a0e14;
+    --panel:#0f1621;
+    --panel2:#0b121c;
+    --panel3:#121b28;
+    --line:#263244;
+    --line2:#3a4658;
+    --silver:#c7cdd6;
+    --bright:#eef2f7;
+    --label:#9aa3b2;
+    --muted:#6b7480;
+    --cyan:#22d3ee;
+    --green:#22c55e;
+    --yellow:#eab308;
+    --orange:#f59e0b;
+    --red:#ef4444;
+    --shadow:0 22px 70px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{min-height:100%;margin:0;background:var(--bg);color:var(--silver)}
+  body{
+    font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:13px;
+    line-height:1.55;
+    background:
+      radial-gradient(1000px 520px at 52% -8%, rgba(34,211,238,.08), transparent 58%),
+      repeating-linear-gradient(0deg, rgba(199,205,214,.035) 0 1px, transparent 1px 48px),
+      repeating-linear-gradient(90deg, rgba(199,205,214,.025) 0 1px, transparent 1px 48px),
+      linear-gradient(180deg,#0a0e14 0%,#071018 100%);
+    overflow:hidden;
+  }
+  button,input{font:inherit}
+  button{
+    border:1px solid var(--line);
+    color:var(--silver);
+    background:#101926;
+    border-radius:6px;
+    min-height:30px;
+    padding:5px 9px;
+    cursor:pointer;
+  }
+  button:hover{border-color:var(--cyan);color:var(--bright)}
+  button.primary{background:var(--cyan);border-color:var(--cyan);color:#051016;font-weight:900}
+  button.danger{border-color:rgba(239,68,68,.45);color:#fecaca}
+  .app{
+    height:100vh;
+    display:grid;
+    grid-template-rows:auto 1fr;
+    min-width:1120px;
+  }
+  header{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    height:62px;
+    padding:0 18px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(15,22,33,.96),rgba(10,14,20,.92));
+    backdrop-filter:blur(18px);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-width:0;
+  }
+  .mark{
+    width:32px;
+    height:32px;
+    border:1px solid rgba(199,205,214,.38);
+    border-radius:8px;
+    display:grid;
+    place-items:center;
+    color:var(--cyan);
+    font-weight:900;
+    box-shadow:0 0 18px rgba(34,211,238,.15) inset;
+  }
+  .brand-title{font-size:16px;font-weight:900;color:var(--bright);letter-spacing:.2px}
+  .brand-sub{font-size:10px;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;margin-top:1px}
+  .header-actions{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+  .badge{
+    min-height:28px;
+    border:1px solid rgba(34,211,238,.3);
+    background:rgba(34,211,238,.07);
+    color:var(--cyan);
+    border-radius:6px;
+    padding:4px 8px;
+    font-size:10px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-weight:900;
+  }
+  .shell{
+    min-height:0;
+    display:grid;
+    grid-template-columns:316px minmax(560px,1fr) 326px;
+    gap:12px;
+    padding:12px;
+  }
+  .panel{
+    min-height:0;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(15,22,33,.97),rgba(10,16,25,.97));
+    border-radius:8px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .panel-head{
+    min-height:50px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    justify-content:space-between;
+    padding:10px 12px;
+    border-bottom:1px solid var(--line);
+    background:rgba(17,26,38,.75);
+  }
+  .panel-title{
+    min-width:0;
+  }
+  .kicker{
+    color:var(--cyan);
+    font-size:9px;
+    letter-spacing:2px;
+    font-weight:900;
+    text-transform:uppercase;
+  }
+  .panel-title h2{
+    margin:2px 0 0;
+    color:var(--bright);
+    font-size:15px;
+    line-height:1.2;
+  }
+  .left-tools{
+    padding:10px;
+    display:grid;
+    gap:9px;
+    border-bottom:1px solid var(--line);
+  }
+  .segmented{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+  }
+  .segmented button[aria-pressed="true"]{
+    background:var(--cyan);
+    border-color:var(--cyan);
+    color:#051016;
+    font-weight:900;
+  }
+  .search{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    min-height:36px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    background:#08111b;
+    padding:0 8px;
+  }
+  .search span{color:var(--muted);font-size:13px}
+  .search input{
+    min-width:0;
+    width:100%;
+    border:0;
+    outline:0;
+    color:var(--bright);
+    background:transparent;
+  }
+  .list{
+    height:calc(100vh - 219px);
+    overflow:auto;
+    padding:9px;
+  }
+  .item{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:7px;
+    align-items:center;
+    border:1px solid var(--line);
+    border-radius:7px;
+    background:rgba(12,18,27,.78);
+    padding:9px;
+    margin-bottom:8px;
+    cursor:grab;
+  }
+  .item:active{cursor:grabbing}
+  .item:hover{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.06)}
+  .item-name{color:var(--bright);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item-meta{font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    min-height:22px;
+    padding:2px 7px;
+    border:1px solid var(--line2);
+    border-radius:6px;
+    color:#c9d3df;
+    background:#09121c;
+    font-size:10px;
+    font-weight:800;
+    white-space:nowrap;
+  }
+  .canvas-panel{
+    position:relative;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+  }
+  .toolbar{
+    position:absolute;
+    left:12px;
+    right:12px;
+    top:12px;
+    z-index:10;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    pointer-events:none;
+  }
+  .tool-group{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    flex-wrap:wrap;
+    pointer-events:auto;
+    border:1px solid rgba(38,50,68,.88);
+    border-radius:8px;
+    background:rgba(8,14,22,.82);
+    backdrop-filter:blur(14px);
+    padding:7px;
+  }
+  .tool-group label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:var(--label);
+    font-size:11px;
+    white-space:nowrap;
+  }
+  .zoom-readout{
+    min-width:50px;
+    text-align:center;
+    color:var(--bright);
+    font-size:11px;
+    font-weight:900;
+    font-variant-numeric:tabular-nums;
+  }
+  .dropzone{
+    height:100%;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(620px 380px at 50% 48%, rgba(34,211,238,.08), transparent 66%),
+      linear-gradient(180deg,rgba(13,20,31,.96),rgba(7,12,19,.96));
+  }
+  .dropzone.drag-over{
+    outline:2px solid rgba(34,211,238,.7);
+    outline-offset:-8px;
+  }
+  .graph-viewport{
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    transform-origin:0 0;
+  }
+  .grid{
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(rgba(199,205,214,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(199,205,214,.03) 1px, transparent 1px);
+    background-size:40px 40px;
+    opacity:.8;
+    pointer-events:none;
+  }
+  #linkSvg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+  }
+  .link-base{
+    fill:none;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    opacity:.78;
+  }
+  .link-flow{
+    fill:none;
+    stroke-linecap:round;
+    stroke-dasharray:1 18;
+    animation:flow 2.8s linear infinite;
+    opacity:.95;
+  }
+  .node{
+    position:absolute;
+    width:178px;
+    min-height:82px;
+    transform:translate(-50%,-50%);
+    border:1px solid rgba(199,205,214,.45);
+    border-radius:8px;
+    background:linear-gradient(180deg,rgba(17,26,38,.97),rgba(8,14,22,.97));
+    box-shadow:0 18px 42px rgba(0,0,0,.35);
+    cursor:grab;
+    user-select:none;
+    padding:10px;
+    z-index:3;
+  }
+  .node:active{cursor:grabbing}
+  .node.selected{border-color:var(--bright);box-shadow:0 0 0 1px rgba(238,242,247,.6),0 22px 52px rgba(0,0,0,.44)}
+  .node.material{width:154px;border-radius:999px;min-height:66px;padding:10px 13px}
+  .node.company.active{box-shadow:0 0 0 1px rgba(239,68,68,.28),0 0 24px rgba(239,68,68,.15),0 18px 42px rgba(0,0,0,.35)}
+  .node-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+  }
+  .node-kind{
+    font-size:9px;
+    letter-spacing:1.2px;
+    color:var(--muted);
+    text-transform:uppercase;
+    font-weight:900;
+  }
+  .node-title{
+    margin-top:3px;
+    color:var(--bright);
+    font-size:13px;
+    font-weight:900;
+    line-height:1.25;
+    overflow-wrap:anywhere;
+  }
+  .node-sub{
+    margin-top:4px;
+    color:var(--muted);
+    font-size:10.5px;
+    overflow:hidden;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+  }
+  .canvas-empty{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:min(460px,70%);
+    text-align:center;
+    color:var(--label);
+    border:1px dashed rgba(154,163,178,.35);
+    border-radius:10px;
+    padding:18px;
+    background:rgba(8,14,22,.55);
+    pointer-events:none;
+  }
+  .canvas-empty strong{display:block;color:var(--bright);font-size:17px;margin-bottom:5px}
+  .detail-body{
+    height:calc(100vh - 113px);
+    overflow:auto;
+    padding:12px;
+  }
+  .detail-card{
+    border:1px solid var(--line);
+    border-radius:7px;
+    background:rgba(12,18,27,.74);
+    padding:10px;
+    margin-bottom:10px;
+  }
+  .detail-card .label{
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    font-weight:900;
+  }
+  .detail-card .value{
+    margin-top:5px;
+    color:#dce5ef;
+    font-size:12px;
+  }
+  .axis-row{
+    display:grid;
+    grid-template-columns:72px 1fr 32px;
+    gap:8px;
+    align-items:center;
+    margin:7px 0;
+    font-size:10.5px;
+  }
+  .bar{
+    height:6px;
+    background:#121e2b;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .bar span{display:block;height:100%;border-radius:999px}
+  .relation-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    border-bottom:1px solid rgba(38,50,68,.72);
+    padding:7px 0;
+    font-size:11px;
+  }
+  .relation-row:last-child{border-bottom:0}
+  .relation-row b{color:var(--bright)}
+  .footer-note{
+    position:absolute;
+    left:12px;
+    bottom:10px;
+    z-index:4;
+    color:var(--muted);
+    font-size:10.5px;
+    border:1px solid var(--line);
+    background:rgba(8,14,22,.75);
+    border-radius:6px;
+    padding:5px 8px;
+  }
+  @keyframes flow{to{stroke-dashoffset:-38}}
+  @media (max-width:1200px){
+    .shell{grid-template-columns:286px minmax(520px,1fr) 300px}
+    .node{width:160px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="mark">A</div>
+      <div>
+        <div class="brand-title">Argentiel Sentinel · 관계 편집기</div>
+        <div class="brand-sub">Supplier · Material Graph Builder</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="badge">기존 data.json 기반</span>
+      <span class="badge" id="dataStatus">loading</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="panel">
+      <div class="panel-head">
+        <div class="panel-title">
+          <div class="kicker">Inventory</div>
+          <h2>기업명 / 원자재명</h2>
+        </div>
+        <span class="pill" id="listCount">0</span>
+      </div>
+      <div class="left-tools">
+        <div class="segmented">
+          <button type="button" data-mode="company" aria-pressed="true">기업명</button>
+          <button type="button" data-mode="material" aria-pressed="false">원자재명</button>
+        </div>
+        <label class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="기업, 품목, 도메인 검색">
+        </label>
+      </div>
+      <div class="list" id="inventoryList"></div>
+    </aside>
+
+    <section class="panel canvas-panel">
+      <div class="dropzone" id="canvas">
+        <div class="graph-viewport" id="graphViewport">
+          <div class="grid"></div>
+          <svg id="linkSvg" aria-hidden="true"></svg>
+        </div>
+        <div class="toolbar">
+          <div class="tool-group">
+            <button class="primary" type="button" id="autoLayoutBtn">자동 배치</button>
+            <button type="button" id="fitRiskBtn">고위험 중심</button>
+            <button class="danger" type="button" id="clearBtn">초기화</button>
+          </div>
+          <div class="tool-group">
+            <button type="button" id="zoomOutBtn" title="축소">−</button>
+            <span class="zoom-readout" id="zoomLevel">100%</span>
+            <button type="button" id="zoomInBtn" title="확대">+</button>
+            <button type="button" id="zoomResetBtn">100%</button>
+          </div>
+          <div class="tool-group">
+            <label><input type="checkbox" id="autoExpand" checked> 관련 노드 자동 추가</label>
+            <label><input type="checkbox" id="riskOnly"> 경고 이상만</label>
+          </div>
+        </div>
+        <div class="canvas-empty" id="emptyState">
+          <strong>왼쪽 목록에서 기업명 또는 원자재명을 끌어다 놓으세요</strong>
+          기존 데이터의 품목·위험 신호를 기준으로 관련 기업과 원자재 선이 자동 연결됩니다.
+        </div>
+        <div class="footer-note">노드 드래그 이동 · 클릭 상세 확인 · 선 굵기=관련성/위험도</div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-head">
+        <div class="panel-title">
+          <div class="kicker">Inspector</div>
+          <h2 id="detailTitle">선택 없음</h2>
+        </div>
+      </div>
+      <div class="detail-body" id="detailBody"></div>
+    </aside>
+  </main>
+</div>
+
+<script>
+const FALLBACK_DATA = {
+  summary:{generated:"2026-06-26", n_suppliers:20},
+  suppliers:[
+    {name:"동방화공",domain:"dongbang-chem.co.kr",tier:2,part:"추진제 화약",risk:87.8,alert:"긴급",active:true,axes:[{axis:"사이버 보안",score:100,signal:"관리자 크리덴셜 유출, C2 통신 활성"},{axis:"자원·전략",score:60,signal:"희소금속 단일 공급 의존, 원산지 미상"}]},
+    {name:"천마시스템즈",domain:"cheonma-sys.co.kr",tier:1,part:"레이더 신호처리",risk:82.9,alert:"긴급",active:true,axes:[{axis:"사이버 보안",score:66,signal:"관리자 크리덴셜 유출, C2 통신 활성"},{axis:"자원·전략",score:60,signal:"희소금속 단일 공급 의존, 원산지 미상"}]},
+    {name:"케이엠디펜스",domain:"kmdefense.co.kr",tier:1,part:"무인기 항법",risk:80.4,alert:"긴급",active:true,axes:[{axis:"사이버 보안",score:62,signal:"관리자 크리덴셜 유출, C2 통신 활성"},{axis:"자원·전략",score:48,signal:"분쟁광물 실사 부재"}]},
+    {name:"무영광학",domain:"muyoung-optics.co.kr",tier:2,part:"조준경 광학계",risk:77.3,alert:"경고",active:true,axes:[{axis:"사이버 보안",score:62,signal:"관리자 크리덴셜 유출, C2 통신 활성"},{axis:"자원·전략",score:90,signal:"희소금속 단일 공급 의존, 원산지 미상"}]},
+    {name:"한빛정밀공업",domain:"hanbit-precision.co.kr",tier:1,part:"유도무기 구동부",risk:67.9,alert:"경고",active:true,axes:[{axis:"사이버 보안",score:75,signal:"관리자 크리덴셜 유출, C2 통신 활성"},{axis:"자원·전략",score:76,signal:"희소금속 단일 공급 의존, 원산지 미상"}]},
+    {name:"코리아디펜스텍",domain:"koreadefensetech.co.kr",tier:1,part:"지휘통제 SW",risk:60.1,alert:"경고",active:false,axes:[{axis:"사이버 보안",score:29,signal:"임원 계정 재출현 유출"},{axis:"자원·전략",score:40,signal:"분쟁광물 실사 부재"}]},
+    {name:"대양항공소재",domain:"daeyang-aero.co.kr",tier:1,part:"항공기 복합소재",risk:53.4,alert:"주의",active:false,axes:[{axis:"사이버 보안",score:22,signal:"임원 계정 재출현 유출"},{axis:"자원·전략",score:61,signal:"희소금속 단일 공급 의존, 원산지 미상"}]},
+    {name:"우진세라믹",domain:"woojin-ceramic.co.kr",tier:2,part:"장갑 세라믹",risk:51.9,alert:"주의",active:false,axes:[{axis:"사이버 보안",score:20,signal:"임원 계정 재출현 유출"},{axis:"자원·전략",score:53,signal:"분쟁광물 실사 부재"}]},
+    {name:"대성정밀단조",domain:"daesung-forging.co.kr",tier:2,part:"탄체 단조",risk:51.8,alert:"주의",active:false,axes:[{axis:"사이버 보안",score:19,signal:"경미한 계정 노출 6건"},{axis:"자원·전략",score:21,signal:"공급원 다변화 확인"}]},
+    {name:"현우전자통신",domain:"hyunwoo-comm.co.kr",tier:1,part:"군용 통신모듈",risk:50.8,alert:"주의",active:false,axes:[{axis:"사이버 보안",score:40,signal:"임원 계정 재출현 유출"},{axis:"자원·전략",score:43,signal:"분쟁광물 실사 부재"}]},
+    {name:"세한전자",domain:"sehan-elec.co.kr",tier:2,part:"전원 모듈",risk:41.8,alert:"주의",active:false,axes:[{axis:"사이버 보안",score:9,signal:"임원 계정 재출현 유출"},{axis:"자원·전략",score:58,signal:"분쟁광물 실사 부재"}]},
+    {name:"태창엔지니어링",domain:"taechang-eng.co.kr",tier:2,part:"냉각 시스템",risk:40.6,alert:"주의",active:false,axes:[{axis:"사이버 보안",score:14,signal:"임원 계정 재출현 유출"},{axis:"자원·전략",score:48,signal:"분쟁광물 실사 부재"}]},
+    {name:"삼정계측",domain:"samjung-inst.co.kr",tier:2,part:"계측 센서",risk:38.7,alert:"관찰",active:false,axes:[{axis:"사이버 보안",score:26,signal:"임원 계정 재출현 유출"},{axis:"자원·전략",score:39,signal:"분쟁광물 실사 부재"}]},
+    {name:"아진기계",domain:"ajin-machine.co.kr",tier:2,part:"구동 기어박스",risk:37.7,alert:"관찰",active:false,axes:[{axis:"사이버 보안",score:8,signal:"경미한 계정 노출 3건"},{axis:"자원·전략",score:47,signal:"분쟁광물 실사 부재"}]},
+    {name:"남광정공",domain:"namgwang-eng.co.kr",tier:2,part:"유압 액추에이터",risk:29.9,alert:"관찰",active:false,axes:[{axis:"사이버 보안",score:4,signal:"경미한 계정 노출 1건"},{axis:"자원·전략",score:41,signal:"분쟁광물 실사 부재"}]},
+    {name:"한서항전",domain:"hanseo-avionics.co.kr",tier:1,part:"항전 컴퓨터",risk:29,alert:"관찰",active:false,axes:[{axis:"사이버 보안",score:16,signal:"임원 계정 재출현 유출"},{axis:"자원·전략",score:3,signal:"공급원 다변화 확인"}]},
+    {name:"빛나전선",domain:"bitna-cable.co.kr",tier:2,part:"내열 배선",risk:28.1,alert:"관찰",active:false,axes:[{axis:"사이버 보안",score:0,signal:"노출 신호 낮음"},{axis:"자원·전략",score:39,signal:"분쟁광물 실사 부재"}]},
+    {name:"동아정밀광학",domain:"donga-optic.co.kr",tier:2,part:"적외선 렌즈",risk:27.4,alert:"관찰",active:false,axes:[{axis:"사이버 보안",score:8,signal:"경미한 계정 노출 3건"},{axis:"자원·전략",score:26,signal:"공급원 다변화 확인"}]},
+    {name:"정평메탈",domain:"jeongpyeong-metal.co.kr",tier:2,part:"포신 특수강",risk:22.8,alert:"관찰",active:false,axes:[{axis:"사이버 보안",score:6,signal:"임원 계정 재출현 유출"},{axis:"자원·전략",score:13,signal:"공급원 다변화 확인"}]},
+    {name:"금강방산소재",domain:"keumkang-mat.co.kr",tier:2,part:"티타늄 합금",risk:16.3,alert:"관찰",active:false,axes:[{axis:"사이버 보안",score:3,signal:"경미한 계정 노출 1건"},{axis:"자원·전략",score:3,signal:"공급원 다변화 확인"}]}
+  ]
+};
+
+const MATERIAL_RULES = [
+  {id:"mat-propellant",name:"추진제 원료",terms:["추진제","화약","유도무기","로켓"],riskBase:82,process:"로켓·유도무기 추진계 원료"},
+  {id:"mat-rare",name:"희소금속",terms:["레이더","센서","계측","적외선","광학","조준경","통신","항전"],riskBase:74,process:"센서·자석·고온 합금 첨가"},
+  {id:"mat-electronics",name:"전자부품",terms:["SW","통신","전원","항전","레이더","항법","센서","컴퓨터"],riskBase:68,process:"전장 모듈·제어기·통신부"},
+  {id:"mat-titanium",name:"티타늄 합금",terms:["티타늄","항공","복합소재","무인기"],riskBase:64,process:"항공기 구조재·고강도 경량 부품"},
+  {id:"mat-carbon",name:"탄소복합재",terms:["복합소재","항공기","무인기"],riskBase:54,process:"복합재 동체·보강재"},
+  {id:"mat-steel",name:"특수강",terms:["특수강","포신","탄체","단조","정밀단조"],riskBase:48,process:"포신·탄체·고하중 구조재"},
+  {id:"mat-ceramic",name:"장갑 세라믹",terms:["세라믹","장갑"],riskBase:50,process:"방호재·장갑재"},
+  {id:"mat-hydraulic",name:"유압·구동 소재",terms:["유압","액추에이터","구동","기어박스"],riskBase:44,process:"구동부·액추에이터·기어 계통"},
+  {id:"mat-optical",name:"광학 소재",terms:["광학","렌즈","조준경","적외선"],riskBase:58,process:"조준·감시·정찰 광학계"},
+  {id:"mat-wire",name:"내열 배선",terms:["배선","전선","내열"],riskBase:36,process:"고온 환경 배선·전장 연결"}
+];
+
+const RISK = {
+  "긴급":{color:"#ef4444",key:"critical"},
+  "경고":{color:"#f59e0b",key:"warning"},
+  "주의":{color:"#eab308",key:"caution"},
+  "관찰":{color:"#22c55e",key:"observe"}
+};
+
+let rawData = FALLBACK_DATA;
+let companies = [];
+let materials = [];
+let relations = [];
+let mode = "company";
+let placed = new Map();
+let selectedId = null;
+let dragNode = null;
+let dragOffset = {x:0,y:0};
+let zoom = 1;
+const MIN_ZOOM = .55;
+const MAX_ZOOM = 1.8;
+
+const canvas = document.getElementById("canvas");
+const graphViewport = document.getElementById("graphViewport");
+const svg = document.getElementById("linkSvg");
+const inventoryList = document.getElementById("inventoryList");
+const searchInput = document.getElementById("searchInput");
+const detailTitle = document.getElementById("detailTitle");
+const detailBody = document.getElementById("detailBody");
+
+function esc(value){
+  return String(value == null ? "" : value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+function alertFromScore(score){
+  if(score >= 76) return "긴급";
+  if(score >= 58) return "경고";
+  if(score >= 36) return "주의";
+  return "관찰";
+}
+
+function colorForAlert(alert){
+  return (RISK[alert] || RISK["관찰"]).color;
+}
+
+function resourceScore(company){
+  const axis = (company.axes || []).find(item => item.axis === "자원·전략");
+  return axis ? Number(axis.score || 0) : Number(company.risk || 0) * .7;
+}
+
+function cyberScore(company){
+  const axis = (company.axes || []).find(item => item.axis === "사이버 보안");
+  return axis ? Number(axis.score || 0) : 0;
+}
+
+function materialMatches(company, rule){
+  const text = `${company.part || ""} ${company.name || ""} ${(company.axes || []).map(a => a.signal || "").join(" ")}`;
+  return rule.terms.some(term => text.includes(term));
+}
+
+function normalizeData(data){
+  rawData = data && Array.isArray(data.suppliers) ? data : FALLBACK_DATA;
+  companies = rawData.suppliers.map((item,index) => ({
+    ...item,
+    id:`company-${index}`,
+    type:"company",
+    label:item.name,
+    sortRisk:Number(item.risk || 0)
+  })).sort((a,b) => b.sortRisk - a.sortRisk);
+
+  const relationRows = [];
+  companies.forEach(company => {
+    MATERIAL_RULES.forEach(rule => {
+      if(materialMatches(company, rule)){
+        const resource = resourceScore(company);
+        const cyber = cyberScore(company);
+        const weight = Math.round((Number(company.risk || 0) * .42) + (resource * .4) + (cyber * .18));
+        relationRows.push({
+          id:`rel-${company.id}-${rule.id}`,
+          companyId:company.id,
+          materialId:rule.id,
+          weight,
+          alert:alertFromScore(weight),
+          reason:`${company.part} · 자원 ${Math.round(resource)} · 보안 ${Math.round(cyber)}`
+        });
+      }
+    });
+  });
+
+  materials = MATERIAL_RULES.map(rule => {
+    const linked = relationRows.filter(rel => rel.materialId === rule.id);
+    const avg = linked.length
+      ? linked.reduce((sum,rel) => sum + rel.weight,0) / linked.length
+      : rule.riskBase;
+    return {
+      ...rule,
+      type:"material",
+      label:rule.name,
+      risk:Math.round(avg),
+      alert:alertFromScore(avg),
+      relatedCount:linked.length
+    };
+  }).filter(item => item.relatedCount > 0).sort((a,b) => b.risk - a.risk);
+
+  relations = relationRows;
+}
+
+function inventorySource(){
+  return mode === "company" ? companies : materials;
+}
+
+function itemById(id){
+  return companies.find(item => item.id === id) || materials.find(item => item.id === id);
+}
+
+function relationsFor(id){
+  return relations.filter(rel => rel.companyId === id || rel.materialId === id);
+}
+
+function clamp(value, min, max){
+  return Math.max(min, Math.min(max, value));
+}
+
+function worldSize(){
+  const box = canvas.getBoundingClientRect();
+  return {
+    width:Math.max(1, box.width / zoom),
+    height:Math.max(1, box.height / zoom)
+  };
+}
+
+function updateZoomUI(){
+  const box = canvas.getBoundingClientRect();
+  graphViewport.style.width = `${Math.max(1, box.width / zoom)}px`;
+  graphViewport.style.height = `${Math.max(1, box.height / zoom)}px`;
+  graphViewport.style.transform = `scale(${zoom})`;
+  document.getElementById("zoomLevel").textContent = `${Math.round(zoom * 100)}%`;
+}
+
+function setZoom(nextZoom){
+  zoom = Math.round(clamp(nextZoom, MIN_ZOOM, MAX_ZOOM) * 100) / 100;
+  renderCanvas();
+}
+
+function renderInventory(){
+  const query = searchInput.value.trim().toLowerCase();
+  const riskOnly = document.getElementById("riskOnly").checked;
+  let list = inventorySource();
+  if(riskOnly) list = list.filter(item => (item.alert || "") === "긴급" || (item.alert || "") === "경고");
+  if(query){
+    list = list.filter(item => {
+      const hay = `${item.name || ""} ${item.label || ""} ${item.part || ""} ${item.domain || ""} ${item.process || ""}`.toLowerCase();
+      return hay.includes(query);
+    });
+  }
+  document.getElementById("listCount").textContent = `${list.length}개`;
+  inventoryList.replaceChildren();
+  list.forEach(item => {
+    const el = document.createElement("div");
+    el.className = "item";
+    el.draggable = true;
+    el.dataset.id = item.id;
+    el.innerHTML = `
+      <div>
+        <div class="item-name">${esc(item.label || item.name)}</div>
+        <div class="item-meta">${esc(item.type === "company" ? `Tier ${item.tier} · ${item.part} · ${item.domain}` : `${item.process} · 관련 기업 ${item.relatedCount}개`)}</div>
+      </div>
+      <span class="pill" style="border-color:${colorForAlert(item.alert)};color:${colorForAlert(item.alert)}">${esc(item.alert || "관찰")}</span>
+    `;
+    el.addEventListener("dragstart", event => {
+      event.dataTransfer.setData("text/plain", item.id);
+      event.dataTransfer.effectAllowed = "copy";
+    });
+    el.addEventListener("dblclick", () => {
+      const box = worldSize();
+      placeWithAuto(item.id, box.width * .5, box.height * .5);
+    });
+    inventoryList.appendChild(el);
+  });
+}
+
+function placeWithAuto(id, x, y){
+  addNode(id, x, y);
+  if(document.getElementById("autoExpand").checked){
+    const related = relationsFor(id)
+      .sort((a,b) => b.weight - a.weight)
+      .slice(0, mode === "company" ? 4 : 6);
+    const center = {x,y};
+    related.forEach((rel,index) => {
+      const otherId = rel.companyId === id ? rel.materialId : rel.companyId;
+      if(placed.has(otherId)) return;
+      const angle = (-90 + index * (360 / Math.max(related.length,1))) * Math.PI / 180;
+      const radius = mode === "company" ? 190 : 235;
+      addNode(otherId, center.x + Math.cos(angle) * radius, center.y + Math.sin(angle) * radius);
+    });
+  }
+  selectNode(id);
+  renderCanvas();
+}
+
+function addNode(id, x, y){
+  const item = itemById(id);
+  if(!item) return;
+  const box = worldSize();
+  const safeX = Math.max(95, Math.min(box.width - 95, x));
+  const safeY = Math.max(78, Math.min(box.height - 78, y));
+  if(placed.has(id)){
+    const current = placed.get(id);
+    current.x = safeX;
+    current.y = safeY;
+    return;
+  }
+  placed.set(id, {...item, x:safeX, y:safeY});
+}
+
+function removeAllNodes(){
+  placed.clear();
+  selectedId = null;
+  renderCanvas();
+  renderDetails();
+}
+
+function autoLayout(){
+  const box = worldSize();
+  if(!placed.size){
+    companies.slice(0,5).forEach((company,index) => {
+      addNode(company.id, box.width * .5 + Math.cos(index / 5 * Math.PI * 2) * 210, box.height * .5 + Math.sin(index / 5 * Math.PI * 2) * 165);
+    });
+    materials.slice(0,6).forEach((material,index) => {
+      addNode(material.id, box.width * .5 + Math.cos((index / 6 * Math.PI * 2) + .5) * 360, box.height * .5 + Math.sin((index / 6 * Math.PI * 2) + .5) * 250);
+    });
+  }else{
+    const nodes = [...placed.values()];
+    const companyNodes = nodes.filter(item => item.type === "company").sort((a,b) => b.sortRisk - a.sortRisk);
+    const materialNodes = nodes.filter(item => item.type === "material").sort((a,b) => b.risk - a.risk);
+    companyNodes.forEach((item,index) => {
+      item.x = box.width * .58 + Math.cos(index / Math.max(companyNodes.length,1) * Math.PI * 2) * 190;
+      item.y = box.height * .5 + Math.sin(index / Math.max(companyNodes.length,1) * Math.PI * 2) * 150;
+    });
+    materialNodes.forEach((item,index) => {
+      item.x = box.width * .38 + Math.cos(index / Math.max(materialNodes.length,1) * Math.PI * 2) * 245;
+      item.y = box.height * .5 + Math.sin(index / Math.max(materialNodes.length,1) * Math.PI * 2) * 230;
+    });
+  }
+  renderCanvas();
+}
+
+function highRiskLayout(){
+  removeAllNodes();
+  const box = worldSize();
+  const highCompanies = companies.filter(item => item.alert === "긴급" || item.alert === "경고").slice(0,6);
+  highCompanies.forEach((company,index) => {
+    const angle = (-90 + index * 360 / Math.max(highCompanies.length,1)) * Math.PI / 180;
+    addNode(company.id, box.width * .52 + Math.cos(angle) * 190, box.height * .5 + Math.sin(angle) * 155);
+  });
+  const materialIds = new Set();
+  highCompanies.forEach(company => relationsFor(company.id).forEach(rel => materialIds.add(rel.materialId)));
+  [...materialIds].slice(0,8).forEach((id,index,arr) => {
+    const angle = (-80 + index * 360 / Math.max(arr.length,1)) * Math.PI / 180;
+    addNode(id, box.width * .5 + Math.cos(angle) * 350, box.height * .5 + Math.sin(angle) * 245);
+  });
+  renderCanvas();
+}
+
+function placedRelations(){
+  return relations.filter(rel => placed.has(rel.companyId) && placed.has(rel.materialId));
+}
+
+function renderCanvas(){
+  updateZoomUI();
+  document.querySelectorAll(".node").forEach(node => node.remove());
+  svg.replaceChildren();
+  document.getElementById("emptyState").style.display = placed.size ? "none" : "block";
+  drawLinks();
+  [...placed.values()].forEach(drawNode);
+  renderDetails();
+}
+
+function nodeCenter(id){
+  const item = placed.get(id);
+  return item ? {x:item.x,y:item.y} : null;
+}
+
+function drawLinks(){
+  svg.replaceChildren();
+  const links = placedRelations().sort((a,b) => a.weight - b.weight);
+  links.forEach(rel => {
+    const from = nodeCenter(rel.materialId);
+    const to = nodeCenter(rel.companyId);
+    if(!from || !to) return;
+    const dx = to.x - from.x;
+    const c1x = from.x + dx * .42;
+    const c1y = from.y;
+    const c2x = to.x - dx * .35;
+    const c2y = to.y;
+    const d = `M ${from.x} ${from.y} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${to.x} ${to.y}`;
+    const color = colorForAlert(rel.alert);
+    const width = 2 + Math.max(1, Math.min(6, rel.weight / 18));
+    const base = document.createElementNS("http://www.w3.org/2000/svg","path");
+    base.setAttribute("class","link-base");
+    base.setAttribute("d",d);
+    base.setAttribute("stroke",color);
+    base.setAttribute("stroke-width",width);
+    base.setAttribute("opacity", selectedId && selectedId !== rel.companyId && selectedId !== rel.materialId ? ".18" : ".78");
+    svg.appendChild(base);
+    const flow = document.createElementNS("http://www.w3.org/2000/svg","path");
+    flow.setAttribute("class","link-flow");
+    flow.setAttribute("d",d);
+    flow.setAttribute("stroke","#eef2f7");
+    flow.setAttribute("stroke-width",Math.max(2,width - 1));
+    flow.setAttribute("opacity", selectedId && selectedId !== rel.companyId && selectedId !== rel.materialId ? ".04" : ".72");
+    svg.appendChild(flow);
+  });
+}
+
+function drawNode(item){
+  const el = document.createElement("div");
+  el.className = `node ${item.type} ${item.active ? "active" : ""} ${selectedId === item.id ? "selected" : ""}`;
+  el.dataset.id = item.id;
+  el.style.left = `${item.x}px`;
+  el.style.top = `${item.y}px`;
+  const alert = item.alert || "관찰";
+  const value = item.type === "company" ? Math.round(item.risk || 0) : Math.round(item.risk || 0);
+  el.innerHTML = `
+    <div class="node-top">
+      <span class="node-kind">${item.type === "company" ? "Company" : "Material"}</span>
+      <span class="pill" style="border-color:${colorForAlert(alert)};color:${colorForAlert(alert)}">${esc(alert)} ${value}</span>
+    </div>
+    <div class="node-title">${esc(item.label || item.name)}</div>
+    <div class="node-sub">${esc(item.type === "company" ? `${item.part} · ${item.domain || ""}` : item.process)}</div>
+  `;
+  el.addEventListener("pointerdown", event => {
+    if(event.button !== 0) return;
+    dragNode = item.id;
+    const point = pointInCanvas(event);
+    dragOffset.x = point.x - item.x;
+    dragOffset.y = point.y - item.y;
+    el.setPointerCapture(event.pointerId);
+    selectNode(item.id, false);
+  });
+  el.addEventListener("pointermove", event => {
+    if(dragNode !== item.id) return;
+    const point = pointInCanvas(event);
+    const box = worldSize();
+    item.x = Math.max(86, Math.min(box.width - 86, point.x - dragOffset.x));
+    item.y = Math.max(58, Math.min(box.height - 58, point.y - dragOffset.y));
+    el.style.left = `${item.x}px`;
+    el.style.top = `${item.y}px`;
+    drawLinks();
+  });
+  el.addEventListener("pointerup", () => {
+    dragNode = null;
+    renderCanvas();
+  });
+  el.addEventListener("click", () => selectNode(item.id));
+  graphViewport.appendChild(el);
+}
+
+function pointInCanvas(event){
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x:(event.clientX - rect.left) / zoom,
+    y:(event.clientY - rect.top) / zoom
+  };
+}
+
+function selectNode(id, rerender = true){
+  selectedId = id;
+  if(rerender){
+    renderCanvas();
+  }else{
+    document.querySelectorAll(".node").forEach(node => node.classList.toggle("selected", node.dataset.id === id));
+    drawLinks();
+    renderDetails();
+  }
+}
+
+function renderDetails(){
+  const item = selectedId ? placed.get(selectedId) || itemById(selectedId) : null;
+  if(!item){
+    detailTitle.textContent = "선택 없음";
+    detailBody.innerHTML = `
+      <div class="detail-card">
+        <div class="label">상태</div>
+        <div class="value">캔버스에 기업 또는 원자재를 배치하면 관련성, 위험도, 자동 연결 근거를 확인할 수 있습니다.</div>
+      </div>
+    `;
+    return;
+  }
+  detailTitle.textContent = item.label || item.name;
+  const rels = relationsFor(item.id).sort((a,b) => b.weight - a.weight);
+  const visibleRels = rels.filter(rel => placed.has(rel.companyId) && placed.has(rel.materialId));
+  if(item.type === "company"){
+    const axes = (item.axes || []).map(axis => {
+      const c = colorForAlert(alertFromScore(axis.score || 0));
+      return `<div class="axis-row"><span>${esc(axis.axis)}</span><div class="bar"><span style="width:${Number(axis.score || 0)}%;background:${c}"></span></div><b style="color:${c}">${Math.round(axis.score || 0)}</b></div>`;
+    }).join("");
+    detailBody.innerHTML = `
+      <div class="detail-card">
+        <div class="label">기업 정보</div>
+        <div class="value">Tier ${esc(item.tier)} · ${esc(item.part)}<br>${esc(item.domain || "")}</div>
+      </div>
+      <div class="detail-card">
+        <div class="label">종합 위험</div>
+        <div class="value"><span class="pill" style="border-color:${colorForAlert(item.alert)};color:${colorForAlert(item.alert)}">${esc(item.alert)} · ${Math.round(item.risk || 0)}</span>${item.active ? ' <span class="pill" style="border-color:#ef4444;color:#fecaca">활성 신호</span>' : ""}</div>
+      </div>
+      <div class="detail-card">
+        <div class="label">6축 점수</div>
+        <div class="value">${axes}</div>
+      </div>
+      <div class="detail-card">
+        <div class="label">관련 원자재</div>
+        <div class="value">${relationList(rels, item.type)}</div>
+      </div>
+    `;
+  }else{
+    detailBody.innerHTML = `
+      <div class="detail-card">
+        <div class="label">원자재 정보</div>
+        <div class="value">${esc(item.process)}</div>
+      </div>
+      <div class="detail-card">
+        <div class="label">연결 요약</div>
+        <div class="value"><span class="pill" style="border-color:${colorForAlert(item.alert)};color:${colorForAlert(item.alert)}">${esc(item.alert)} · ${Math.round(item.risk || 0)}</span> <span class="pill">관련 기업 ${item.relatedCount}개</span></div>
+      </div>
+      <div class="detail-card">
+        <div class="label">관련 기업</div>
+        <div class="value">${relationList(rels, item.type)}</div>
+      </div>
+    `;
+  }
+  if(visibleRels.length){
+    detailBody.insertAdjacentHTML("beforeend", `
+      <div class="detail-card">
+        <div class="label">현재 캔버스 연결</div>
+        <div class="value">${relationList(visibleRels, item.type)}</div>
+      </div>
+    `);
+  }
+}
+
+function relationList(rels, type){
+  if(!rels.length) return "연결된 기존 데이터가 없습니다.";
+  return rels.slice(0,12).map(rel => {
+    const company = companies.find(item => item.id === rel.companyId);
+    const material = materials.find(item => item.id === rel.materialId);
+    const target = type === "company" ? material : company;
+    if(!target) return "";
+    const color = colorForAlert(rel.alert);
+    return `
+      <div class="relation-row">
+        <span><b>${esc(target.label || target.name)}</b><br><span style="color:var(--muted)">${esc(rel.reason)}</span></span>
+        <span class="pill" style="border-color:${color};color:${color}">${rel.weight}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+canvas.addEventListener("dragover", event => {
+  event.preventDefault();
+  canvas.classList.add("drag-over");
+});
+canvas.addEventListener("dragleave", () => canvas.classList.remove("drag-over"));
+canvas.addEventListener("drop", event => {
+  event.preventDefault();
+  canvas.classList.remove("drag-over");
+  const id = event.dataTransfer.getData("text/plain");
+  const point = pointInCanvas(event);
+  placeWithAuto(id, point.x, point.y);
+});
+
+document.querySelectorAll("[data-mode]").forEach(button => {
+  button.addEventListener("click", () => {
+    mode = button.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    renderInventory();
+  });
+});
+searchInput.addEventListener("input", renderInventory);
+document.getElementById("riskOnly").addEventListener("change", renderInventory);
+document.getElementById("autoLayoutBtn").addEventListener("click", autoLayout);
+document.getElementById("fitRiskBtn").addEventListener("click", highRiskLayout);
+document.getElementById("clearBtn").addEventListener("click", removeAllNodes);
+document.getElementById("zoomOutBtn").addEventListener("click", () => setZoom(zoom - .1));
+document.getElementById("zoomInBtn").addEventListener("click", () => setZoom(zoom + .1));
+document.getElementById("zoomResetBtn").addEventListener("click", () => setZoom(1));
+canvas.addEventListener("wheel", event => {
+  event.preventDefault();
+  setZoom(zoom + (event.deltaY < 0 ? .08 : -.08));
+}, {passive:false});
+window.addEventListener("resize", () => renderCanvas());
+
+async function loadData(){
+  try{
+    const response = await fetch("data.json", {cache:"no-store"});
+    if(!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    normalizeData(data);
+    document.getElementById("dataStatus").textContent = `data.json · ${companies.length}개`;
+  }catch(error){
+    normalizeData(FALLBACK_DATA);
+    document.getElementById("dataStatus").textContent = `fallback · ${companies.length}개`;
+  }
+  renderInventory();
+  renderCanvas();
+}
+
+loadData();
+</script>
+</body>
+</html>

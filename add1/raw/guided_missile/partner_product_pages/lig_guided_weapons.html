@@ -1,0 +1,3719 @@
+
+
+<!DOCTYPE html>
+<html lang="ko" xml:lang="ko">
+<head>
+    
+
+
+
+<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=yes" />
+<meta name="format-detection" content="telephone=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<link rel="shortcut icon" href="/res/img/favicon.ico">
+<link rel="stylesheet" type="text/css" href="../res/css/style.css"/>
+<link rel="stylesheet" type="text/css" href="../res/lib/jquery.mCustomScrollbar.min.css"/>
+<script type="text/javascript" charset="utf-8" src="../res/lib/jquery.1.12.4.js"></script>
+<script type="text/javascript" charset="utf-8" src="../res/lib/jquery.easing.js"></script>
+<script type="text/javascript" charset="utf-8" src="../res/lib/swiper-bundle.min.js"></script>
+<script type="text/javascript" charset="utf-8" src="../res/lib/jquery.mCustomScrollbar.js"></script>
+<script type="text/javascript" charset="utf-8" src="../res/lib/jquery.mousewheel.min.js"></script>
+<script type="text/javascript" charset="utf-8" src="../res/lib/slick.min.js"></script>
+<script type="text/javascript" charset="utf-8" src="../res/lib/gsap.min.js"></script>
+<script type="text/javascript" charset="utf-8" src="../res/lib/ScrollTrigger.min.js"></script>
+<script type="text/javascript" charset="utf-8" src="../res/lib/ScrollToPlugin.min.js"></script>
+<script type="text/javascript" charset="utf-8" src="../res/lib/EasePack.min.js"></script>
+<script type="text/javascript" charset="utf-8" src="../res/js/ui.js"></script>
+<script type="text/javascript" charset="utf-8" src="../res/js/motion.js"></script>
+<script type="text/javascript" charset="utf-8" src="../res/js/item.js"></script>
+
+
+<script type="text/javascript" charset="utf-8" src="../res/js/common.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../res/sysMngr/css/jquery-ui.css"/>
+<script type="text/javascript" charset="utf-8" src="../res/sysMngr/js/jquery-ui.min.js"></script>
+
+
+
+<!-- Google Tag Manager -->
+<script>
+var insideYn = 'N';
+console.log(insideYn);
+if(insideYn == "N") {		
+	(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-T9Q5RS6L');	
+}
+</script>
+<!-- End Google Tag Manager -->
+
+
+
+<meta property="og:type" content="website">
+
+
+
+
+
+
+	
+	<meta name="title" content="유도무기 - LIG Defense&Aerospace">
+	<meta name="keywords" content="유도무기">
+	<meta name="description" content="유도무기">
+	<meta property="og:title" content="유도무기 - LIG Defense&Aerospace">
+	<meta property="og:image" content="/res/img/shareimg.jpg">
+	<meta property="og:description" content="유도무기">
+	<title>유도무기 - LIG Defense&Aerospace</title>				
+
+	
+
+    
+    <script type="module" data-babel src="../res/business/js/three_business.js"></script>
+		<script src="../res/business/js/product.js"></script>
+		<script src="../res/js/business.js"></script>
+    <script type="text/javascript">
+    
+    $(document).ready(function (){
+    	
+    	var bizCd = 'gddWpn';
+    	var insideYn = 'N';
+    	
+    	if(insideYn == "Y") {
+    		businessFn.insideGubun(true);	
+    	} else {
+    		businessFn.insideGubun(false);
+    	}
+    	
+    	$("#popupRelatedImages").find("iframe");
+    	
+    	// 하위 사업 마크업 변경
+    	if(bizCd == "srvRcn") {
+    		// 감시정찰 하위 사업 탭 변경
+    		$(".product_tab .slider_wrapper button").eq(0).html("초소형위성체계 <br class='pc'>(SAR위성, 군지상체)");
+    		$(".product_tab .slider_wrapper button").eq(4).html("항공기용 AESA레이다<br class='pc'>(ESR-500A)");
+    	}    	
+    });
+  
+    // 관련자료 불러오기
+    function chgDtlBiz(cd, oThis){
+    if(cd != "") {
+				$.ajax({
+					type : 'POST'
+					, url : "./chgDtlBiz.do"
+					, data : {"cd" : cd}
+					, dataType : 'json'
+					, success : function(data){
+						
+						businessFn.tabFn(oThis, '#ui_wrap.business', '.product_conts .product_item');
+						
+						var html = "";
+						var data = data.json;
+						if(data.length >0) {
+							for(var i=0; i<data.length; i++) {
+								html += '<div class="item">';
+								html += '    <a href="'+ data[i].RLTD_URL + '" target="' + data[i].MENU_TYPE + '" >';
+								html += '        <em class="category">'+ data[i].CD_NM +'</em>';
+								html += '        <strong class="title">' + data[i].RLTD_TTL + '</strong>';
+								html += '        <em class="date">' + data[i].PBLCN_DT  +'</em>';
+								html += '    </a>';
+								html += '</div>';							
+							}
+						} else {
+							$(".product_item.open").find(".product_references").remove();
+						}
+						$(".product_item.open").find(".product_references").find(".list").html(html);
+					}
+				  , error:function(request,status,error){
+			     	console.log("code:"+request.status+"\n"+"message:"+request.responseText+"\n"+"error:"+error);
+			     	alert("일시적인 오류가 발생했습니다.\n다시 시도해주세요.");
+			     	return false;
+			    }
+				});
+    	}
+    }
+    </script>
+</head>
+<body>
+
+
+
+
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+	<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T9Q5RS6L"
+	height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<section id="ui_wrap" class="visual_y business ">
+    
+
+
+<header>
+    <div class="header_guide">
+        <h1 class="ui_logo"><a href="/">LIG 디펜스&에어로스페이스</a></h1>
+        <nav>
+            <ul>
+            	
+	                
+		            	
+			                <li><a href="/about/vision.do">기업소개</a>
+			                    <div class="depth_wrap">
+			                    	<ul class="depth2">
+				                    	
+		                           			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    					<li><a href="/about/vision.do" target="_self">비전</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/about/history.do" target="_self">연혁</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/about/introduction.do" target="_self">LIG 계열사</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/about/place.do" target="_self">사업장</a></li>
+						    					
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+							    		
+								    </ul>
+			              </div>
+			                </li>
+		                
+            		
+		            	
+			                <li><a href="/business/gddWpnList.do">사업분야</a>
+			                    <div class="depth_wrap">
+			                    	<ul class="depth2">
+				                    	
+		                           			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    					<li><a href="/business/gddWpnList.do" target="_self">유도무기</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/business/oceanList.do" target="_self">해양</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/business/srvRcnList.do" target="_self">감시정찰</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/business/cmndCmncList.do" target="_self">지휘통제통신·사이버</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/business/avncDrnList.do" target="_self">항공전자·드론</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/business/elcWrfList.do" target="_self">전자전</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/business/unmnFtrwList.do" target="_self">무인화·미래전</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/business/mroList.do" target="_self">MRO</a></li>
+						    					
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+							    		
+								    </ul>
+			              </div>
+			                </li>
+		                
+            		
+		            	
+			                <li><a href="/esg/esg_intro.do">지속가능경영</a>
+			                    <div class="depth_wrap">
+			                    	<ul class="depth2">
+				                    	
+		                           			
+		                           				
+							    					<li><a href="/esg/esg_intro.do" target="_self">지속가능경영보고</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/esg/environment.do" target="_self">환경</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/esg/philosophy.do" target="_self">사회</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/esg/governance.do" target="_self">지배구조</a></li>
+						    					
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+							    		
+								    </ul>
+			              </div>
+			                </li>
+		                
+            		
+		            	
+			                <li><a href="/ir/financial.do">투자정보</a>
+			                    <div class="depth_wrap">
+			                    	<ul class="depth2">
+				                    	
+		                           			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    					<li><a href="/ir/financial.do" target="_self">재무정보</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/ir/bsnsReportList.do" target="_self">IR정보</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/ir/posting.do" target="_self">공시/공고</a></li>
+						    					
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+							    		
+								    </ul>
+			              </div>
+			                </li>
+		                
+            		
+		            	
+			                <li><a href="/people/talent.do">인재채용</a>
+			                    <div class="depth_wrap">
+			                    	<ul class="depth2">
+				                    	
+		                           			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    					<li><a href="/people/talent.do" target="_self">인재상</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/people/life.do" target="_self">인사제도</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/people/jobs.do" target="_self">채용전형</a></li>
+						    					
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+							    		
+								    </ul>
+			              </div>
+			                </li>
+		                
+            		
+		            	
+			                <li><a href="/news/nex1newsList.do">홍보센터</a>
+			                    <div class="depth_wrap">
+			                    	<ul class="depth2">
+				                    	
+		                           			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    			
+		                           				
+							    					<li><a href="/news/nex1newsList.do" target="_self">회사소식</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="/news/brochure.do" target="_self">홍보자료실</a></li>
+						    					
+							    			
+		                           				
+							    					<li><a href="https://www.thessen-lig.com:10010" target="_blank">THE SSEN LIG</a></li>
+						    					
+							    			
+							    		
+								    </ul>
+			              </div>
+			                </li>
+		                
+            		
+            	
+            </ul>
+            <div class="depth_bg">메뉴 백그라운드</div>
+        </nav>
+        <div class="other">
+            <div class="link">
+                <a href="/eng/main.do" class="lang">ENG</a>
+<!--                 <a href="javascript:;">RECRUIT</a> -->
+            </div>
+            <div class="search_box">
+                <label><input type="text" placeholder="검색어를 입력하세요" id="search"></label>
+                <button type="button" class="search" onclick="uiFn.headerSearchOpen(this);">검색</button>
+            </div>
+        </div>
+        <div class="sitemap_btn">
+            <button type="button" title="전체 메뉴 보기" onclick="uiFn.sitemapOpen();">
+                <span aria-hidden="true">전체 메뉴 보기</span>
+                <span aria-hidden="true">전체 메뉴 보기</span>
+                <span aria-hidden="true">전체 메뉴 보기</span>
+            </button>
+        </div>
+    </div>
+</header>
+<section id="sitemap" data-lenis-prevent>
+    <div class="layout">
+        <nav>
+            <ul>
+            	
+            		
+            		
+		                <li><h6>기업소개 <button type="button" class="m_depth_btn">메뉴 열기</button></h6>
+		                    <div class="depth_wrap row2">
+	         					
+			                  <ul class="depth2">
+	            						           
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            									
+									    		<li><a href="/about/vision.do" /about/vision.do>비전</a>
+									    			
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/about/history.do" /about/history.do>연혁</a>
+									    			
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/about/introduction.do" /about/introduction.do>LIG 계열사</a>
+									    			
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/about/place.do" /about/place.do>사업장</a>
+									    			
+											    </li>
+									    	
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									    
+									</ul>
+								
+		                    </div>
+		                </li>
+		                
+	                
+            		
+		                <li><h6>사업분야 <button type="button" class="m_depth_btn">메뉴 열기</button></h6>
+		                    <div class="depth_wrap row2">
+	         					
+			                  <ul class="depth2">
+	            						           
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            									
+									    		<li><a href="/business/gddWpnList.do" /business/gddWpnList.do>유도무기</a>
+									    			
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/business/oceanList.do" /business/oceanList.do>해양</a>
+									    			
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/business/srvRcnList.do" /business/srvRcnList.do>감시정찰</a>
+									    			
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/business/cmndCmncList.do" /business/cmndCmncList.do>지휘통제통신·사이버</a>
+									    			
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/business/avncDrnList.do" /business/avncDrnList.do>항공전자·드론</a>
+									    			
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/business/elcWrfList.do" /business/elcWrfList.do>전자전</a>
+									    			
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/business/unmnFtrwList.do" /business/unmnFtrwList.do>무인화·미래전</a>
+									    			
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/business/mroList.do" /business/mroList.do>MRO</a>
+									    			
+											    </li>
+									    	
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									    
+									</ul>
+								
+		                    </div>
+		                </li>
+		                
+	                
+            		
+		                <li><h6>지속가능경영 <button type="button" class="m_depth_btn">메뉴 열기</button></h6>
+		                    <div class="depth_wrap row2">
+	         					
+			                  <ul class="depth2">
+	            						           
+	            									
+									    		<li><a href="/esg/esg_intro.do" /esg/esg_intro.do>지속가능경영보고</a>
+									    												    			
+													    <ul class="depth3">
+										    				
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+															        <li><a href="/esg/esg_intro.do" /esg/esg_intro.do>ESG Intro </a></li>
+															    
+														    
+											    				
+															        <li><a href="/esg/esg_vision.do" /esg/esg_vision.do>ESG 비전 및 전략체계 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/esg/esg_strategy.do" /esg/esg_strategy.do>ESG 분야별 전략 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/esg/esg_organization.do" /esg/esg_organization.do>ESG 조직도 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/esg/sustainability.do" /esg/sustainability.do>지속가능경영보고서 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/esg/esg_rating.do" /esg/esg_rating.do>ESG 평가등급 </a></li>
+															    
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+													    </ul>
+												    
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/esg/environment.do" /esg/environment.do>환경</a>
+									    												    			
+													    <ul class="depth3">
+										    				
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+															        <li><a href="/esg/environment.do" /esg/environment.do>안전보건환경 </a></li>
+															    
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+													    </ul>
+												    
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/esg/philosophy.do" /esg/philosophy.do>사회</a>
+									    												    			
+													    <ul class="depth3">
+										    				
+											    				
+															        <li><a href="/esg/philosophy.do" /esg/philosophy.do>윤리·준법 </a></li>
+															    
+														    
+											    				
+														    
+											    				
+															        <li><a href="/esg/winwin.do" /esg/winwin.do>상생경영 </a></li>
+															    
+														    
+											    				
+														    
+											    				
+															        <li><a href="/esg/human.do" /esg/human.do>인권경영 </a></li>
+															    
+														    
+											    				
+														    
+											    				
+															        <li><a href="/esg/humanenv.do" /esg/humanenv.do>근무환경 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/esg/social.do" /esg/social.do>사회공헌 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/esg/quality.do" /esg/quality.do>품질경영 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/esg/protect.do" /esg/protect.do>정보보호 </a></li>
+															    
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+													    </ul>
+												    
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/esg/governance.do" /esg/governance.do>지배구조</a>
+									    												    			
+													    <ul class="depth3">
+										    				
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+															        <li><a href="/esg/governance.do" /esg/governance.do>지배구조 헌장 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/esg/meeting.do" /esg/meeting.do>주주총회 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/esg/directors_board.do" /esg/directors_board.do>이사회 </a></li>
+															    
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+													    </ul>
+												    
+											    </li>
+									    	
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									    
+									</ul>
+								
+		                    </div>
+		                </li>
+		                
+	                
+            		
+		                <li><h6>투자정보 <button type="button" class="m_depth_btn">메뉴 열기</button></h6>
+		                    <div class="depth_wrap row2">
+	         					
+			                  <ul class="depth2">
+	            						           
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            									
+									    		<li><a href="/ir/financial.do" /ir/financial.do>재무정보</a>
+									    												    			
+													    <ul class="depth3">
+										    				
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+															        <li><a href="/ir/financial.do" /ir/financial.do>요약재무제표 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/ir/auditReportList.do" /ir/auditReportList.do>감사보고서 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/ir/credit.do" /ir/credit.do>신용평가등급 </a></li>
+															    
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+													    </ul>
+												    
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/ir/bsnsReportList.do" /ir/bsnsReportList.do>IR정보</a>
+									    												    			
+													    <ul class="depth3">
+										    				
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+															        <li><a href="/ir/bsnsReportList.do" /ir/bsnsReportList.do>사업보고서 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/ir/salesReportList.do" /ir/salesReportList.do>영업보고서 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/ir/irResourceList.do" /ir/irResourceList.do>IR자료 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/ir/irEventList.do" /ir/irEventList.do>IR행사 </a></li>
+															    
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+													    </ul>
+												    
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/ir/posting.do" /ir/posting.do>공시/공고</a>
+									    												    			
+													    <ul class="depth3">
+										    				
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+															        <li><a href="/ir/posting.do" /ir/posting.do>공시 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/ir/announceList.do" /ir/announceList.do>공고 </a></li>
+															    
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+													    </ul>
+												    
+											    </li>
+									    	
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									    
+									</ul>
+								
+		                    </div>
+		                </li>
+		                
+	                
+            		
+		                <li><h6>인재채용 <button type="button" class="m_depth_btn">메뉴 열기</button></h6>
+		                    <div class="depth_wrap row2">
+	         					
+			                  <ul class="depth2">
+	            						           
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            									
+									    		<li><a href="/people/talent.do" /people/talent.do>인재상</a>
+									    			
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/people/life.do" /people/life.do>인사제도</a>
+									    												    			
+													    <ul class="depth3">
+										    				
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+															        <li><a href="/people/life.do" /people/life.do>사내문화 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/people/life.do?area=welfare" /people/life.do?area=welfare>복리후생 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/people/life.do?area=edu" /people/life.do?area=edu>교육제도 </a></li>
+															    
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+													    </ul>
+												    
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/people/jobs.do" /people/jobs.do>채용전형</a>
+									    												    			
+													    <ul class="depth3">
+										    				
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+															        <li><a href="/people/jobs.do" /people/jobs.do>직무소개 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/people/jobsemp.do" /people/jobsemp.do>채용전형 </a></li>
+															    
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+													    </ul>
+												    
+											    </li>
+									    	
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									    
+									</ul>
+								
+		                    </div>
+		                </li>
+		                
+	                
+            		
+		                <li><h6>홍보센터 <button type="button" class="m_depth_btn">메뉴 열기</button></h6>
+		                    <div class="depth_wrap row2">
+	         					
+			                  <ul class="depth2">
+	            						           
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            							
+									               
+	            									
+									    		<li><a href="/news/nex1newsList.do" /news/nex1newsList.do>회사소식</a>
+									    			
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="/news/brochure.do" /news/brochure.do>홍보자료실</a>
+									    												    			
+													    <ul class="depth3">
+										    				
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+														    
+											    				
+															        <li><a href="/news/brochure.do" /news/brochure.do>브로슈어 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/news/prVideoList.do" /news/prVideoList.do>비디오 </a></li>
+															    
+														    
+											    				
+															        <li><a href="/news/ci.do" /news/ci.do>CI </a></li>
+															    
+														    
+													    </ul>
+												    
+											    </li>
+									    	
+									               
+	            									
+									    		<li><a href="https://www.thessen-lig.com:10010" https://www.thessen-lig.com:10010>THE SSEN LIG</a>
+									    			
+											    </li>
+									    	
+									    
+									</ul>
+								
+		                    </div>
+		                </li>
+		                
+	                
+                
+            </ul>
+        </nav>
+        <div class="other">
+            <span class="item"><a href="https://www.thessen-lig.com:10010/svcMainList.do" target="_blank">THE SSEN</a></span>
+<!--             <span class="item"><a href="javascript:;">RECRUIT</a></span> -->
+        </div>
+    </div>
+</section>
+    
+
+
+<section id="ui_linemap">
+    <div class="linemap_guide">
+        <h2 class="ui_logo"><a href="/">LIG 디펜스&에어로스페이스</a></h2>
+        <div class="navigation">
+            <span class="item home"><a href="/">HOME</a></span>
+            <!-- depth1 클래스는 1뎁스 메뉴 item에 추가해주세요! -->
+            <div class="item depth1">
+                <button type="button" onclick="itemFn.dropDown(this);"><span>사업분야</span></button>
+                <ul>
+                    
+	                	
+                			<li><a href="/about/vision.do">기업소개</a></li>
+	                	
+                			<li><a href="/business/gddWpnList.do">사업분야</a></li>
+	                	
+                			<li><a href="/esg/esg_intro.do">지속가능경영</a></li>
+	                	
+                			<li><a href="/ir/financial.do">투자정보</a></li>
+	                	
+                			<li><a href="/people/talent.do">인재채용</a></li>
+	                	
+                			<li><a href="/news/nex1newsList.do">홍보센터</a></li>
+	                	
+		            		
+                </ul>
+            </div>
+            <div class="item">
+                <button type="button" onclick="itemFn.dropDown(this);"><span>유도무기</span></button>
+                <ul>
+                    
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+		                		<li><a href="/business/gddWpnList.do" target="">유도무기</a></li>
+	                		
+	                	
+	                		
+		                		<li><a href="/business/oceanList.do" target="">해양</a></li>
+	                		
+	                	
+	                		
+		                		<li><a href="/business/srvRcnList.do" target="">감시정찰</a></li>
+	                		
+	                	
+	                		
+		                		<li><a href="/business/cmndCmncList.do" target="">지휘통제통신·사이버</a></li>
+	                		
+	                	
+	                		
+		                		<li><a href="/business/avncDrnList.do" target="">항공전자·드론</a></li>
+	                		
+	                	
+	                		
+		                		<li><a href="/business/elcWrfList.do" target="">전자전</a></li>
+	                		
+	                	
+	                		
+		                		<li><a href="/business/unmnFtrwList.do" target="">무인화·미래전</a></li>
+	                		
+	                	
+	                		
+		                		<li><a href="/business/mroList.do" target="">MRO</a></li>
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+	                		
+	                	
+		            		
+                </ul>
+            </div>
+          	
+        </div>
+        <div class="if_fix">
+            <div class="sitemap_btn">
+                <button type="button" title="전체 메뉴 보기" onclick="uiFn.sitemapOpen();">
+                    <span aria-hidden="true">전체 메뉴 보기</span>
+                    <span aria-hidden="true">전체 메뉴 보기</span>
+                    <span aria-hidden="true">전체 메뉴 보기</span>
+                </button>
+            </div>
+            <span class="back"><a href="javascript:;">Back</a></span>
+        </div>
+    </div>
+</section>
+    <section id="ui_body">
+        <article id="ui_contents">
+            <!--
+                슬라이드 loop가 시작되는 개수 지정 ex) 5면 6개부터 loop 작동
+                data-min-item-pc="" / data-min-item-mo=""
+            -->
+            <section class="business_visual">
+                <section class="page_top">
+                    <span class="img">
+                        <!-- pc : 1920 * 1040 -->
+                        <img src="/upload/user_menu/7/3E8AD076FD_1705386251714_7.jpg" title="" alt="배너 이미지" class="pc">
+                        <!-- mo : 720 * 1220 -->
+                        <img src="/upload/user_menu/7/DF3876F9FD_1705386251730_7.jpg" title="sample_images_02.png" alt="배너 이미지" class="mo">
+                    </span> 
+                    <div class="text">
+                        <h2>사업분야</h2>
+                        <div class="business_desc">
+                        	<em>유도무기</em><br/><strong>PGM(Precision Guided Munition)</strong><br/><p>육·해·공 어떤 목표물도 <br class="mo">한 치 오차 없이 정확하게 타격합니다</p>
+                        </div>
+                    </div>
+                </section>
+                <!-- item 클래스 on -> 현재 페이지 -->
+                <!-- 이미지 : 300 * 320 -->
+                
+
+
+
+<!-- 현재 페이지 메뉴에 on 처리 필요 -->
+<div class="slider" data-min-item-pc="5">
+    <div class="slider_wrapper">
+    	
+        <div class="item on">
+            <a href="./gddWpnList.do">
+                <span class="text"><strong>유도무기</strong></span>
+                <span class="img">
+                    <img src="/upload/business_code/1/23EBDBAA41_1705383574517_1.jpg" title="slide01.jpg" alt="이미지">
+                    <img src="/upload/business_code/1/318E4EDCF5_1705383574547_1.jpg"  title="slide01_on.jpg" alt="이미지" class="on">
+                </span>
+            </a>
+        </div>
+    	
+        <div class="item ">
+            <a href="./oceanList.do">
+                <span class="text"><strong>해양</strong></span>
+                <span class="img">
+                    <img src="/upload/business_code/2/841B4516A7_1745471497922_2.jpg" title="ocean_mo.jpg" alt="이미지">
+                    <img src="/upload/business_code/2/9F73A98FE7_1745471476963_2.jpg"  title="ocean_mo.jpg" alt="이미지" class="on">
+                </span>
+            </a>
+        </div>
+    	
+        <div class="item ">
+            <a href="./srvRcnList.do">
+                <span class="text"><strong>감시정찰</strong></span>
+                <span class="img">
+                    <img src="/upload/business_code/3/D0B4EC9F9E_1705383648432_3.jpg" title="slide03.jpg" alt="이미지">
+                    <img src="/upload/business_code/3/DF01116F0C_1705383648439_3.jpg"  title="slide03_on.jpg" alt="이미지" class="on">
+                </span>
+            </a>
+        </div>
+    	
+        <div class="item ">
+            <a href="./cmndCmncList.do">
+                <span class="text"><strong>지휘통제통신·사이버</strong></span>
+                <span class="img">
+                    <img src="/upload/business_code/4/0EAC047056_1705383680991_4.jpg" title="slide04.jpg" alt="이미지">
+                    <img src="/upload/business_code/4/43C86D662B_1705383681014_4.jpg"  title="slide04_on.jpg" alt="이미지" class="on">
+                </span>
+            </a>
+        </div>
+    	
+        <div class="item ">
+            <a href="./avncDrnList.do">
+                <span class="text"><strong>항공전자·드론</strong></span>
+                <span class="img">
+                    <img src="/upload/business_code/5/61A19B76A1_1705383721494_5.jpg" title="slide05.jpg" alt="이미지">
+                    <img src="/upload/business_code/5/FBAE01178F_1705383721504_5.jpg"  title="slide05_on.jpg" alt="이미지" class="on">
+                </span>
+            </a>
+        </div>
+    	
+        <div class="item ">
+            <a href="./elcWrfList.do">
+                <span class="text"><strong>전자전</strong></span>
+                <span class="img">
+                    <img src="/upload/business_code/6/4F366526D8_1705383797963_6.jpg" title="slide06.jpg" alt="이미지">
+                    <img src="/upload/business_code/6/3D4DB64C71_1705383797976_6.jpg"  title="slide06_on.jpg" alt="이미지" class="on">
+                </span>
+            </a>
+        </div>
+    	
+        <div class="item ">
+            <a href="./unmnFtrwList.do">
+                <span class="text"><strong>무인화·미래전</strong></span>
+                <span class="img">
+                    <img src="/upload/business_code/7/900A777A04_1705383890416_7.jpg" title="slide07.jpg" alt="이미지">
+                    <img src="/upload/business_code/7/A027C74F94_1705383890425_7.jpg"  title="slide07_on.jpg" alt="이미지" class="on">
+                </span>
+            </a>
+        </div>
+    	
+        <div class="item ">
+            <a href="./mroList.do">
+                <span class="text"><strong>MRO</strong></span>
+                <span class="img">
+                    <img src="/upload/business_code/8/7FC99246DD_1705383912304_8.jpg" title="slide08.jpg" alt="이미지">
+                    <img src="/upload/business_code/8/6840AE6183_1705383912315_8.jpg"  title="slide08_on.jpg" alt="이미지" class="on">
+                </span>
+            </a>
+        </div>
+    	
+    </div>
+</div>
+<button type="button" class="slider_arrw prev">Prev</button>
+<button type="button" class="slider_arrw next">Next</button>
+            </section>
+            <!-- MRO는 하드코딩 그 외에는 DB조회 -->
+            
+            
+            	
+		            <section class="page_view">
+		                <div class="product_tab">
+		                    <div class="slider slider_pc">
+		                        <div class="slider_wrapper">
+		                        	
+		                        			<button type="button" class="item active" onclick="chgDtlBiz('001001', this)">천궁Ⅱ</button>
+		                        	
+		                        			<button type="button" class="item " onclick="chgDtlBiz('001002', this)">장거리 공대지 유도탄</button>
+		                        	
+		                        			<button type="button" class="item " onclick="chgDtlBiz('001003', this)">해궁(대함유도탄 방어유도탄)</button>
+		                        	
+		                        			<button type="button" class="item " onclick="chgDtlBiz('001004', this)">현궁(보병용 중거리 유도무기)</button>
+		                        	
+		                        			<button type="button" class="item " onclick="chgDtlBiz('001005', this)">비궁(지대함 유도무기)</button>
+		                        	
+		                        </div>
+		                    </div>
+		                </div>
+		
+		                <div class="product_conts">		                
+		                                
+		                    <!-- 제품 -->
+		                    <article class="product_item open">
+		                        <!-- 제품 소개 -->
+		                        
+
+
+<section class="product_info product1_1">
+    <div class="product_info_introduction">
+        <div class="intro_item">
+            <div class="intro_item_conts">
+                <div class="intro_item_text">
+                    <div class="text_box"></div>
+                </div>
+                <div class="product_info_detail">
+                    <div class="detail_tab"></div>
+                    <div class="detail_conts"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    productFn.spreadProductInfo("1", "1", "n");
+</script>
+		                        
+		                        <!-- 기타 제품 -->		                        
+		                        
+
+
+
+
+<section class="product_other">
+    
+    <div class="product_item_title">
+        <h3>기타 제품</h3>
+        <div class="down_files">
+        
+            <button type="button" class="download" onclick="commonFileDownload('Ze36dy6%40PLUS%40x07hy0O17SdPoA%3D%3D')">브로슈어 다운로드</button>
+        
+        
+        </div>
+    </div>
+     
+	    <div class="slider" data-min-item-pc="3" data-min-item-mo="2">
+	        <div class="slider_wrapper">
+	        
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/1/6BAA69B283_1707287626276_1.png' alt="이미지"></span>
+	                <span class="text"><strong>장거리급 지대공 유도무기</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/2/B0F812E9CB_1707287626291_2.png' alt="이미지"></span>
+	                <span class="text"><strong>중거리 지대공 유도무기(천궁)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/9/8A6CD9C4A5_1707295882897_9.png' alt="이미지"></span>
+	                <span class="text"><strong>휴대용 지대공 유도무기(신궁)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/10/31E8CF7F22_1707295882913_10.png' alt="이미지"></span>
+	                <span class="text"><strong>단거리 지대공 유도무기(천마)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/11/B2DCB8C7A4_1707295882928_11.png' alt="이미지"></span>
+	                <span class="text"><strong>복합대공화기(비호복합)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/12/5C9BD92FF8_1707295882944_12.png' alt="이미지"></span>
+	                <span class="text"><strong>지대함/지대지-유도무기(130mm-유도로켓-II)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/14/D50BD9799C_1707295882991_14.png' alt="이미지"></span>
+	                <span class="text"><strong>중거리 공대지 유도무기(KGGB)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/15/0D535B2DD3_1707295883006_15.png' alt="이미지"></span>
+	                <span class="text"><strong>근접방어 무기체계(CIWS-II)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/16/1FE40132DB_1707295883022_16.png' alt="이미지"></span>
+	                <span class="text"><strong>함대함 유도무기(해성)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/17/BE301910AC_1707295883038_17.png' alt="이미지"></span>
+	                <span class="text"><strong>함대함 유도무기(비룡)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/18/AB4C170E32_1707295883069_18.png' alt="이미지"></span>
+	                <span class="text"><strong>대함유도탄 방어유도탄(RAM)</strong></span>
+	            </div>
+	        	
+	          
+	        </div>
+	        <div class="slider_arrw_wrapper text">
+	            <button type="button" class="slider_arrw prev">Prev</button>
+	            <button type="button" class="slider_arrw next">Next</button>
+	        </div>
+	    </div>     
+
+</section>
+		                        
+		                        <!-- 관련자료 -->		                        
+		                        
+
+
+
+
+<section class="product_references">
+    <div class="guide">
+        <div class="product_item_title"><h3>관련자료</h3></div>
+        <div class="list">
+        
+                
+            <div class="item">
+                <a href='https://youtu.be/lbB_VOB0MbQ?si=yuix7FrnTwp2fnN1' target='_blank' >
+                    <em class="category">YOUTUBE</em>
+                    <strong class="title">북 탄도미사일 방어 핵심 ‘천궁-Ⅱ‘…성능개량 마치고 초도배치</strong>
+                    <em class="date">2025.07.28</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://www.imaeil.com/page/view/2024092009061413973' target='_blank' >
+                    <em class="category">NEWS</em>
+                    <strong class="title">LIG넥스원, 이라크와 3.7조원 규모 ‘천궁-II’ 공급계약 체결</strong>
+                    <em class="date">2024.09.20</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://www.sedaily.com/NewsView/2D598LGFRJ' target='_blank' >
+                    <em class="category">NEWS</em>
+                    <strong class="title">서울경제(2024.02.06) 사우디도 뚫었다…LIG넥스원, 천궁-Ⅱ 4.3조 수출계약</strong>
+                    <em class="date">2024.02.06</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://youtu.be/QboB0oq0AcA?si=dO3zrb0Iyegc3aSA' target='_blank' >
+                    <em class="category">YOUTUBE</em>
+                    <strong class="title">＂이거 한국에서 사왔다＂...‘마하 5‘ 속도로 전투기·미사일 요격하는 K-디펜스 ‘천궁2‘ / LIG넥스원 기업탐방 (1부)</strong>
+                    <em class="date">2023.09.08</em>
+                </a>
+            </div>        
+        
+        
+        </div>
+    </div>
+</section>		                        
+		                    </article>                                   
+		                                
+		                    <!-- 제품 -->
+		                    <article class="product_item ">
+		                        <!-- 제품 소개 -->
+		                        
+
+
+<section class="product_info product1_2">
+    <div class="product_info_introduction">
+        <div class="intro_item">
+            <div class="intro_item_conts">
+                <div class="intro_item_text">
+                    <div class="text_box"></div>
+                </div>
+                <div class="product_info_detail">
+                    <div class="detail_tab"></div>
+                    <div class="detail_conts"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    productFn.spreadProductInfo("1", "2", "n");
+</script>
+		                        
+		                        <!-- 기타 제품 -->		                        
+		                        
+
+
+
+
+<section class="product_other">
+    
+    <div class="product_item_title">
+        <h3>기타 제품</h3>
+        <div class="down_files">
+        
+            <button type="button" class="download" onclick="commonFileDownload('Ze36dy6%40PLUS%40x07hy0O17SdPoA%3D%3D')">브로슈어 다운로드</button>
+        
+        
+        </div>
+    </div>
+     
+	    <div class="slider" data-min-item-pc="3" data-min-item-mo="2">
+	        <div class="slider_wrapper">
+	        
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/1/6BAA69B283_1707287626276_1.png' alt="이미지"></span>
+	                <span class="text"><strong>장거리급 지대공 유도무기</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/2/B0F812E9CB_1707287626291_2.png' alt="이미지"></span>
+	                <span class="text"><strong>중거리 지대공 유도무기(천궁)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/9/8A6CD9C4A5_1707295882897_9.png' alt="이미지"></span>
+	                <span class="text"><strong>휴대용 지대공 유도무기(신궁)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/10/31E8CF7F22_1707295882913_10.png' alt="이미지"></span>
+	                <span class="text"><strong>단거리 지대공 유도무기(천마)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/11/B2DCB8C7A4_1707295882928_11.png' alt="이미지"></span>
+	                <span class="text"><strong>복합대공화기(비호복합)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/12/5C9BD92FF8_1707295882944_12.png' alt="이미지"></span>
+	                <span class="text"><strong>지대함/지대지-유도무기(130mm-유도로켓-II)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/14/D50BD9799C_1707295882991_14.png' alt="이미지"></span>
+	                <span class="text"><strong>중거리 공대지 유도무기(KGGB)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/15/0D535B2DD3_1707295883006_15.png' alt="이미지"></span>
+	                <span class="text"><strong>근접방어 무기체계(CIWS-II)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/16/1FE40132DB_1707295883022_16.png' alt="이미지"></span>
+	                <span class="text"><strong>함대함 유도무기(해성)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/17/BE301910AC_1707295883038_17.png' alt="이미지"></span>
+	                <span class="text"><strong>함대함 유도무기(비룡)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/18/AB4C170E32_1707295883069_18.png' alt="이미지"></span>
+	                <span class="text"><strong>대함유도탄 방어유도탄(RAM)</strong></span>
+	            </div>
+	        	
+	          
+	        </div>
+	        <div class="slider_arrw_wrapper text">
+	            <button type="button" class="slider_arrw prev">Prev</button>
+	            <button type="button" class="slider_arrw next">Next</button>
+	        </div>
+	    </div>     
+
+</section>
+		                        
+		                        <!-- 관련자료 -->		                        
+		                        
+
+
+
+
+<section class="product_references">
+    <div class="guide">
+        <div class="product_item_title"><h3>관련자료</h3></div>
+        <div class="list">
+        
+                
+            <div class="item">
+                <a href='https://youtu.be/lbB_VOB0MbQ?si=yuix7FrnTwp2fnN1' target='_blank' >
+                    <em class="category">YOUTUBE</em>
+                    <strong class="title">북 탄도미사일 방어 핵심 ‘천궁-Ⅱ‘…성능개량 마치고 초도배치</strong>
+                    <em class="date">2025.07.28</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://www.imaeil.com/page/view/2024092009061413973' target='_blank' >
+                    <em class="category">NEWS</em>
+                    <strong class="title">LIG넥스원, 이라크와 3.7조원 규모 ‘천궁-II’ 공급계약 체결</strong>
+                    <em class="date">2024.09.20</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://www.sedaily.com/NewsView/2D598LGFRJ' target='_blank' >
+                    <em class="category">NEWS</em>
+                    <strong class="title">서울경제(2024.02.06) 사우디도 뚫었다…LIG넥스원, 천궁-Ⅱ 4.3조 수출계약</strong>
+                    <em class="date">2024.02.06</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://youtu.be/QboB0oq0AcA?si=dO3zrb0Iyegc3aSA' target='_blank' >
+                    <em class="category">YOUTUBE</em>
+                    <strong class="title">＂이거 한국에서 사왔다＂...‘마하 5‘ 속도로 전투기·미사일 요격하는 K-디펜스 ‘천궁2‘ / LIG넥스원 기업탐방 (1부)</strong>
+                    <em class="date">2023.09.08</em>
+                </a>
+            </div>        
+        
+        
+        </div>
+    </div>
+</section>		                        
+		                    </article>                                   
+		                                
+		                    <!-- 제품 -->
+		                    <article class="product_item ">
+		                        <!-- 제품 소개 -->
+		                        
+
+
+<section class="product_info product1_3">
+    <div class="product_info_introduction">
+        <div class="intro_item">
+            <div class="intro_item_conts">
+                <div class="intro_item_text">
+                    <div class="text_box"></div>
+                </div>
+                <div class="product_info_detail">
+                    <div class="detail_tab"></div>
+                    <div class="detail_conts"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    productFn.spreadProductInfo("1", "3", "n");
+</script>
+		                        
+		                        <!-- 기타 제품 -->		                        
+		                        
+
+
+
+
+<section class="product_other">
+    
+    <div class="product_item_title">
+        <h3>기타 제품</h3>
+        <div class="down_files">
+        
+            <button type="button" class="download" onclick="commonFileDownload('Ze36dy6%40PLUS%40x07hy0O17SdPoA%3D%3D')">브로슈어 다운로드</button>
+        
+        
+        </div>
+    </div>
+     
+	    <div class="slider" data-min-item-pc="3" data-min-item-mo="2">
+	        <div class="slider_wrapper">
+	        
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/1/6BAA69B283_1707287626276_1.png' alt="이미지"></span>
+	                <span class="text"><strong>장거리급 지대공 유도무기</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/2/B0F812E9CB_1707287626291_2.png' alt="이미지"></span>
+	                <span class="text"><strong>중거리 지대공 유도무기(천궁)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/9/8A6CD9C4A5_1707295882897_9.png' alt="이미지"></span>
+	                <span class="text"><strong>휴대용 지대공 유도무기(신궁)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/10/31E8CF7F22_1707295882913_10.png' alt="이미지"></span>
+	                <span class="text"><strong>단거리 지대공 유도무기(천마)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/11/B2DCB8C7A4_1707295882928_11.png' alt="이미지"></span>
+	                <span class="text"><strong>복합대공화기(비호복합)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/12/5C9BD92FF8_1707295882944_12.png' alt="이미지"></span>
+	                <span class="text"><strong>지대함/지대지-유도무기(130mm-유도로켓-II)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/14/D50BD9799C_1707295882991_14.png' alt="이미지"></span>
+	                <span class="text"><strong>중거리 공대지 유도무기(KGGB)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/15/0D535B2DD3_1707295883006_15.png' alt="이미지"></span>
+	                <span class="text"><strong>근접방어 무기체계(CIWS-II)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/16/1FE40132DB_1707295883022_16.png' alt="이미지"></span>
+	                <span class="text"><strong>함대함 유도무기(해성)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/17/BE301910AC_1707295883038_17.png' alt="이미지"></span>
+	                <span class="text"><strong>함대함 유도무기(비룡)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/18/AB4C170E32_1707295883069_18.png' alt="이미지"></span>
+	                <span class="text"><strong>대함유도탄 방어유도탄(RAM)</strong></span>
+	            </div>
+	        	
+	          
+	        </div>
+	        <div class="slider_arrw_wrapper text">
+	            <button type="button" class="slider_arrw prev">Prev</button>
+	            <button type="button" class="slider_arrw next">Next</button>
+	        </div>
+	    </div>     
+
+</section>
+		                        
+		                        <!-- 관련자료 -->		                        
+		                        
+
+
+
+
+<section class="product_references">
+    <div class="guide">
+        <div class="product_item_title"><h3>관련자료</h3></div>
+        <div class="list">
+        
+                
+            <div class="item">
+                <a href='https://youtu.be/lbB_VOB0MbQ?si=yuix7FrnTwp2fnN1' target='_blank' >
+                    <em class="category">YOUTUBE</em>
+                    <strong class="title">북 탄도미사일 방어 핵심 ‘천궁-Ⅱ‘…성능개량 마치고 초도배치</strong>
+                    <em class="date">2025.07.28</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://www.imaeil.com/page/view/2024092009061413973' target='_blank' >
+                    <em class="category">NEWS</em>
+                    <strong class="title">LIG넥스원, 이라크와 3.7조원 규모 ‘천궁-II’ 공급계약 체결</strong>
+                    <em class="date">2024.09.20</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://www.sedaily.com/NewsView/2D598LGFRJ' target='_blank' >
+                    <em class="category">NEWS</em>
+                    <strong class="title">서울경제(2024.02.06) 사우디도 뚫었다…LIG넥스원, 천궁-Ⅱ 4.3조 수출계약</strong>
+                    <em class="date">2024.02.06</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://youtu.be/QboB0oq0AcA?si=dO3zrb0Iyegc3aSA' target='_blank' >
+                    <em class="category">YOUTUBE</em>
+                    <strong class="title">＂이거 한국에서 사왔다＂...‘마하 5‘ 속도로 전투기·미사일 요격하는 K-디펜스 ‘천궁2‘ / LIG넥스원 기업탐방 (1부)</strong>
+                    <em class="date">2023.09.08</em>
+                </a>
+            </div>        
+        
+        
+        </div>
+    </div>
+</section>		                        
+		                    </article>                                   
+		                                
+		                    <!-- 제품 -->
+		                    <article class="product_item ">
+		                        <!-- 제품 소개 -->
+		                        
+
+
+<section class="product_info product1_4">
+    <div class="product_info_introduction">
+        <div class="intro_item">
+            <div class="intro_item_conts">
+                <div class="intro_item_text">
+                    <div class="text_box"></div>
+                </div>
+                <div class="product_info_detail">
+                    <div class="detail_tab"></div>
+                    <div class="detail_conts"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    productFn.spreadProductInfo("1", "4", "n");
+</script>
+		                        
+		                        <!-- 기타 제품 -->		                        
+		                        
+
+
+
+
+<section class="product_other">
+    
+    <div class="product_item_title">
+        <h3>기타 제품</h3>
+        <div class="down_files">
+        
+            <button type="button" class="download" onclick="commonFileDownload('Ze36dy6%40PLUS%40x07hy0O17SdPoA%3D%3D')">브로슈어 다운로드</button>
+        
+        
+        </div>
+    </div>
+     
+	    <div class="slider" data-min-item-pc="3" data-min-item-mo="2">
+	        <div class="slider_wrapper">
+	        
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/1/6BAA69B283_1707287626276_1.png' alt="이미지"></span>
+	                <span class="text"><strong>장거리급 지대공 유도무기</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/2/B0F812E9CB_1707287626291_2.png' alt="이미지"></span>
+	                <span class="text"><strong>중거리 지대공 유도무기(천궁)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/9/8A6CD9C4A5_1707295882897_9.png' alt="이미지"></span>
+	                <span class="text"><strong>휴대용 지대공 유도무기(신궁)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/10/31E8CF7F22_1707295882913_10.png' alt="이미지"></span>
+	                <span class="text"><strong>단거리 지대공 유도무기(천마)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/11/B2DCB8C7A4_1707295882928_11.png' alt="이미지"></span>
+	                <span class="text"><strong>복합대공화기(비호복합)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/12/5C9BD92FF8_1707295882944_12.png' alt="이미지"></span>
+	                <span class="text"><strong>지대함/지대지-유도무기(130mm-유도로켓-II)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/14/D50BD9799C_1707295882991_14.png' alt="이미지"></span>
+	                <span class="text"><strong>중거리 공대지 유도무기(KGGB)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/15/0D535B2DD3_1707295883006_15.png' alt="이미지"></span>
+	                <span class="text"><strong>근접방어 무기체계(CIWS-II)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/16/1FE40132DB_1707295883022_16.png' alt="이미지"></span>
+	                <span class="text"><strong>함대함 유도무기(해성)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/17/BE301910AC_1707295883038_17.png' alt="이미지"></span>
+	                <span class="text"><strong>함대함 유도무기(비룡)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/18/AB4C170E32_1707295883069_18.png' alt="이미지"></span>
+	                <span class="text"><strong>대함유도탄 방어유도탄(RAM)</strong></span>
+	            </div>
+	        	
+	          
+	        </div>
+	        <div class="slider_arrw_wrapper text">
+	            <button type="button" class="slider_arrw prev">Prev</button>
+	            <button type="button" class="slider_arrw next">Next</button>
+	        </div>
+	    </div>     
+
+</section>
+		                        
+		                        <!-- 관련자료 -->		                        
+		                        
+
+
+
+
+<section class="product_references">
+    <div class="guide">
+        <div class="product_item_title"><h3>관련자료</h3></div>
+        <div class="list">
+        
+                
+            <div class="item">
+                <a href='https://youtu.be/lbB_VOB0MbQ?si=yuix7FrnTwp2fnN1' target='_blank' >
+                    <em class="category">YOUTUBE</em>
+                    <strong class="title">북 탄도미사일 방어 핵심 ‘천궁-Ⅱ‘…성능개량 마치고 초도배치</strong>
+                    <em class="date">2025.07.28</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://www.imaeil.com/page/view/2024092009061413973' target='_blank' >
+                    <em class="category">NEWS</em>
+                    <strong class="title">LIG넥스원, 이라크와 3.7조원 규모 ‘천궁-II’ 공급계약 체결</strong>
+                    <em class="date">2024.09.20</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://www.sedaily.com/NewsView/2D598LGFRJ' target='_blank' >
+                    <em class="category">NEWS</em>
+                    <strong class="title">서울경제(2024.02.06) 사우디도 뚫었다…LIG넥스원, 천궁-Ⅱ 4.3조 수출계약</strong>
+                    <em class="date">2024.02.06</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://youtu.be/QboB0oq0AcA?si=dO3zrb0Iyegc3aSA' target='_blank' >
+                    <em class="category">YOUTUBE</em>
+                    <strong class="title">＂이거 한국에서 사왔다＂...‘마하 5‘ 속도로 전투기·미사일 요격하는 K-디펜스 ‘천궁2‘ / LIG넥스원 기업탐방 (1부)</strong>
+                    <em class="date">2023.09.08</em>
+                </a>
+            </div>        
+        
+        
+        </div>
+    </div>
+</section>		                        
+		                    </article>                                   
+		                                
+		                    <!-- 제품 -->
+		                    <article class="product_item ">
+		                        <!-- 제품 소개 -->
+		                        
+
+
+<section class="product_info product1_5">
+    <div class="product_info_introduction">
+        <div class="intro_item">
+            <div class="intro_item_conts">
+                <div class="intro_item_text">
+                    <div class="text_box"></div>
+                </div>
+                <div class="product_info_detail">
+                    <div class="detail_tab"></div>
+                    <div class="detail_conts"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    productFn.spreadProductInfo("1", "5", "y");
+</script>
+		                        
+		                        <!-- 기타 제품 -->		                        
+		                        
+
+
+
+
+<section class="product_other">
+    
+    <div class="product_item_title">
+        <h3>기타 제품</h3>
+        <div class="down_files">
+        
+            <button type="button" class="download" onclick="commonFileDownload('Ze36dy6%40PLUS%40x07hy0O17SdPoA%3D%3D')">브로슈어 다운로드</button>
+        
+        
+        </div>
+    </div>
+     
+	    <div class="slider" data-min-item-pc="3" data-min-item-mo="2">
+	        <div class="slider_wrapper">
+	        
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/1/6BAA69B283_1707287626276_1.png' alt="이미지"></span>
+	                <span class="text"><strong>장거리급 지대공 유도무기</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/2/B0F812E9CB_1707287626291_2.png' alt="이미지"></span>
+	                <span class="text"><strong>중거리 지대공 유도무기(천궁)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/9/8A6CD9C4A5_1707295882897_9.png' alt="이미지"></span>
+	                <span class="text"><strong>휴대용 지대공 유도무기(신궁)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/10/31E8CF7F22_1707295882913_10.png' alt="이미지"></span>
+	                <span class="text"><strong>단거리 지대공 유도무기(천마)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/11/B2DCB8C7A4_1707295882928_11.png' alt="이미지"></span>
+	                <span class="text"><strong>복합대공화기(비호복합)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/12/5C9BD92FF8_1707295882944_12.png' alt="이미지"></span>
+	                <span class="text"><strong>지대함/지대지-유도무기(130mm-유도로켓-II)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/14/D50BD9799C_1707295882991_14.png' alt="이미지"></span>
+	                <span class="text"><strong>중거리 공대지 유도무기(KGGB)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/15/0D535B2DD3_1707295883006_15.png' alt="이미지"></span>
+	                <span class="text"><strong>근접방어 무기체계(CIWS-II)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/16/1FE40132DB_1707295883022_16.png' alt="이미지"></span>
+	                <span class="text"><strong>함대함 유도무기(해성)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/17/BE301910AC_1707295883038_17.png' alt="이미지"></span>
+	                <span class="text"><strong>함대함 유도무기(비룡)</strong></span>
+	            </div>
+	        		        	
+	            <div class="item">
+	                <!-- 400 * 240 -->
+	                <span class="img"><img src='/upload/business_etc/18/AB4C170E32_1707295883069_18.png' alt="이미지"></span>
+	                <span class="text"><strong>대함유도탄 방어유도탄(RAM)</strong></span>
+	            </div>
+	        	
+	          
+	        </div>
+	        <div class="slider_arrw_wrapper text">
+	            <button type="button" class="slider_arrw prev">Prev</button>
+	            <button type="button" class="slider_arrw next">Next</button>
+	        </div>
+	    </div>     
+
+</section>
+		                        
+		                        <!-- 관련자료 -->		                        
+		                        
+
+
+
+
+<section class="product_references">
+    <div class="guide">
+        <div class="product_item_title"><h3>관련자료</h3></div>
+        <div class="list">
+        
+                
+            <div class="item">
+                <a href='https://youtu.be/lbB_VOB0MbQ?si=yuix7FrnTwp2fnN1' target='_blank' >
+                    <em class="category">YOUTUBE</em>
+                    <strong class="title">북 탄도미사일 방어 핵심 ‘천궁-Ⅱ‘…성능개량 마치고 초도배치</strong>
+                    <em class="date">2025.07.28</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://www.imaeil.com/page/view/2024092009061413973' target='_blank' >
+                    <em class="category">NEWS</em>
+                    <strong class="title">LIG넥스원, 이라크와 3.7조원 규모 ‘천궁-II’ 공급계약 체결</strong>
+                    <em class="date">2024.09.20</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://www.sedaily.com/NewsView/2D598LGFRJ' target='_blank' >
+                    <em class="category">NEWS</em>
+                    <strong class="title">서울경제(2024.02.06) 사우디도 뚫었다…LIG넥스원, 천궁-Ⅱ 4.3조 수출계약</strong>
+                    <em class="date">2024.02.06</em>
+                </a>
+            </div>        
+                
+            <div class="item">
+                <a href='https://youtu.be/QboB0oq0AcA?si=dO3zrb0Iyegc3aSA' target='_blank' >
+                    <em class="category">YOUTUBE</em>
+                    <strong class="title">＂이거 한국에서 사왔다＂...‘마하 5‘ 속도로 전투기·미사일 요격하는 K-디펜스 ‘천궁2‘ / LIG넥스원 기업탐방 (1부)</strong>
+                    <em class="date">2023.09.08</em>
+                </a>
+            </div>        
+        
+        
+        </div>
+    </div>
+</section>		                        
+		                    </article>                                   
+		                		                 
+		                </div>
+		                
+		            </section>            	
+            	
+            	
+            	
+            
+            
+        </article>
+    </section>
+    <div id="projectArmy" class="comm-popup right militaryproject">
+        <div class="popup_top">
+            <div class="title">
+                <strong>육군사업</strong>
+                <button class="btn_close" type="button" title="닫기" onclick="itemFn.layerPopup('#projectArmy');">닫기</button>
+            </div>
+        </div>
+        <div class="popup_contents">
+            <div class="popup_mid">
+                <p>LIG 디펜스&에어로스페이스의 육군사업 사업현황은 다음과 같습니다.</p>
+            </div>
+            <ul>
+                <li>
+                    <div class="img-box"><img src="../res/img/business/mro/tab2/img_popup-army01.png" alt="유도무기 정비 – 천마, 신궁"></div>
+                    <dl class="text-box">
+                        <dt>유도무기 정비 – 천마, 신궁</dt>
+                        <dd>유도탄 검사</dd>
+                        <dd>유도탄 창정비(완전분해수리)</dd>
+                        <dd>구성품 외주정비</dd>
+                    </dl>
+                </li>
+                <li>
+                    <div class="img-box"><img src="../res/img/business/mro/tab2/img_popup-army02.png" alt="레이더분야 정비"></div>
+                    <dl class="text-box">
+                        <dt>레이더분야 정비</dt>
+                        <dd>국지방공레이더, 대포병탐지레이더</dd>
+                        <dd>저고도탐지레이더(TPS-830K)</dd>
+                        <dd>레이더 창정비</dd>
+                        <dd>레이더 구성품 외주정비, 수리부속 생산</dd>
+                    </dl>
+                </li>
+                <li>
+                    <div class="img-box"><img src="../res/img/business/mro/tab2/img_popup-army03.png" alt="통신 정비 – 위성통신, PRC-999K"></div>
+                    <dl class="text-box">
+                        <dt>통신 정비 – 위성통신, PRC-999K</dt>
+                        <dd>구성품 외주정비, 유지보수, 수리부속 생산</dd>
+                    </dl>
+                </li>
+                <li>
+                    <div class="img-box"><img src="../res/img/business/mro/tab2/img_popup-army04.png" alt="항공장비 정비 : 수리온(KHP), 소형무장헬기(LAH)"></div>
+                    <dl class="text-box">
+                        <dt>항공장비 정비 : 수리온(KHP), 소형무장헬기(LAH)</dt>
+                        <dd>구성품 외주정비, 수리부속 생산</dd>
+                    </dl>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div id="projectNavy" class="comm-popup right militaryproject">
+        <div class="popup_top">
+            <div class="title">
+                <strong>해군사업</strong>
+                <button class="btn_close" type="button" title="닫기" onclick="itemFn.layerPopup('#projectNavy');">닫기</button>
+            </div>
+        </div>
+        <div class="popup_contents">
+            <div class="popup_mid">
+                <p>LIG 디펜스&에어로스페이스의 해군사업 사업현황은 다음과 같습니다.</p>
+            </div>
+            <ul>
+                <li>
+                    <div class="img-box"><img src="../res/img/business/mro/tab2/img_popup-navy01.png" alt="유도무기 정비"></div>
+                    <dl class="text-box">
+                        <dt>유도무기 정비</dt>
+                        <dd>RAM 유도탄, 해성 유도탄, 청상어, 백상어, 홍상어 등</dd>
+                        <dd>유도무기체계 검사 및 창정비</dd>
+                    </dl>
+                </li>
+                <li>
+                    <div class="img-box"><img src="../res/img/business/mro/tab2/img_popup-navy02.png" alt="통신/전자전 장비 정비"></div>
+                    <dl class="text-box">
+                        <dt>통신/전자전 장비 정비</dt>
+                        <dd>HMS 정비, SONATA(함정용 전자전장비) 정비, TACM(어뢰대항음향체계) 정비</dd>
+                    </dl>
+                </li>
+                <li>
+                    <div class="img-box"><img src="../res/img/business/mro/tab2/img_popup-navy03.png" alt="레이더 정비"></div>
+                    <dl class="text-box">
+                        <dt>레이더 정비</dt>
+                        <dd>G-100 레이더 창정비</dd>
+                        <dd>해상감시레이더-II</dd>
+                        <dd>구성품 외주정비</dd>
+                    </dl>
+                </li>
+                <li>
+                    <div class="img-box"><img src="../res/img/business/mro/tab2/img_popup-navy04.png" alt="전투체계 정비"></div>
+                    <dl class="text-box">
+                        <dt>전투체계 정비</dt>
+                        <dd>장보고-I 성능개량 전투체계 정비</dd>
+                    </dl>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div id="projectAirforce" class="comm-popup right militaryproject">
+        <div class="popup_top">
+            <div class="title">
+                <strong>공군사업</strong>
+                <button class="btn_close" type="button" title="닫기" onclick="itemFn.layerPopup('#projectAirforce');">닫기</button>
+            </div>
+        </div>
+        <div class="popup_contents">
+            <div class="popup_mid">
+                <p>LIG 디펜스&에어로스페이스의 공군사업 사업현황은 다음과 같습니다.</p>
+            </div>
+            <ul>
+                <li>
+                    <div class="img-box"><img src="../res/img/business/mro/tab2/img_popup-airforce01.png" alt="유도무기 정비 – 천궁, 신궁, KGGB, 호크"></div>
+                    <dl class="text-box">
+                        <dt>유도무기 정비 – 천궁, 신궁, KGGB, 호크</dt>
+                        <dd>유도탄 검사</dd>
+                        <dd>유도탄 창정비(완전분해수리)</dd>
+                        <dd>유도키트 정비</dd>
+                    </dl>
+                </li>
+                <li>
+                    <div class="img-box"><img src="../res/img/business/mro/tab2/img_popup-airforce02.png" alt="레이더분야 정비 – 저고도레이다, 항공관제레이다 등"></div>
+                    <dl class="text-box">
+                        <dt>레이더분야 정비 – 저고도레이다, 항공관제레이다 등</dt>
+                        <dd>레이더 창정비</dd>
+                        <dd>레이더 구성품정비, 수리부속 생산</dd>
+                    </dl>
+                </li>
+                <li>
+                    <div class="img-box"><img src="../res/img/business/mro/tab2/img_popup-airforce03.png" alt="항공전자장비 분야 정비"></div>
+                    <dl class="text-box">
+                        <dt>항공전자장비 분야 정비</dt>
+                        <dd>KT/A-1, T/A-50, KF-16, F-15K, KF-X, E-X 등</dd>
+                        <dd>항전장비(MC, MFD, FLCC, HUD등)창정비</dd>
+                        <dd>구성품 정비, 수리부속 생산</dd>
+
+                    </dl>
+                </li>
+                <li>
+                    <div class="img-box"><img src="../res/img/business/mro/tab2/img_popup-airforce04.png" alt="전자전 장비 – ALQ-88, ALQ-200, EWS"></div>
+                    <dl class="text-box">
+                        <dt>전자전 장비 – ALQ-88, ALQ-200, EWS</dt>
+                        <dd>전자전 장비 구성품 정비</dd>
+                        <dd>점검장비 유지보수, 수리부속 생산</dd>
+                    </dl>
+                </li>
+            </ul>
+        </div>
+    </div>  
+    
+
+
+<section class="footer_box">
+	<div class="comm_btn_top"><button type="button" onclick="uiFn.btnTopMove();">상단으로 이동</button></div>
+	<footer>
+	    <section class="footer_top">
+	        <div class="footer_guide">
+	            <strong class="footer_title">LIG Defense&Aerospace</strong>
+	            <nav>
+	                <ul>
+	                	
+		                	
+		                		
+				                    <li><strong>기업소개</strong>
+				                    	
+				                    	<ul class="depth2">
+			                									                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               
+																	    <li><a href="/about/vision.do"  target="_self">비전</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/about/history.do"  target="_self">연혁</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/about/introduction.do"  target="_self">LIG 계열사</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/about/place.do"  target="_self">사업장</a></li>
+																																		
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+												
+														</ul>
+															
+				                    </li>
+			                    
+		                   
+		                		
+				                    <li><strong>사업분야</strong>
+				                    	
+				                    	<ul class="depth2">
+			                									                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               
+																	    <li><a href="/business/gddWpnList.do"  target="_self">유도무기</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/business/oceanList.do"  target="_self">해양</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/business/srvRcnList.do"  target="_self">감시정찰</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/business/cmndCmncList.do"  target="_self">지휘통제통신·사이버</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/business/avncDrnList.do"  target="_self">항공전자·드론</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/business/elcWrfList.do"  target="_self">전자전</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/business/unmnFtrwList.do"  target="_self">무인화·미래전</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/business/mroList.do"  target="_self">MRO</a></li>
+																																		
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+												
+														</ul>
+															
+				                    </li>
+			                    
+		                   
+		                		
+				                    <li><strong>지속가능경영</strong>
+				                    	
+				                    	<ul class="depth2">
+			                									                       
+										               
+																	    <li><a href="/esg/esg_intro.do"  target="_self">지속가능경영보고</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/esg/environment.do"  target="_self">환경</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/esg/philosophy.do"  target="_self">사회</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/esg/governance.do"  target="_self">지배구조</a></li>
+																																		
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+												
+														</ul>
+															
+				                    </li>
+			                    
+		                   
+		                		
+				                    <li><strong>투자정보</strong>
+				                    	
+				                    	<ul class="depth2">
+			                									                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               
+																	    <li><a href="/ir/financial.do"  target="_self">재무정보</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/ir/bsnsReportList.do"  target="_self">IR정보</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/ir/posting.do"  target="_self">공시/공고</a></li>
+																																		
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+												
+														</ul>
+															
+				                    </li>
+			                    
+		                   
+		                		
+				                    <li><strong>인재채용</strong>
+				                    	
+				                    	<ul class="depth2">
+			                									                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               
+																	    <li><a href="/people/talent.do"  target="_self">인재상</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/people/life.do"  target="_self">인사제도</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/people/jobs.do"  target="_self">채용전형</a></li>
+																																		
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+												
+														</ul>
+															
+				                    </li>
+			                    
+		                   
+		                		
+				                    <li><strong>홍보센터</strong>
+				                    	
+				                    	<ul class="depth2">
+			                									                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               																	
+																	                       
+										               
+																	    <li><a href="/news/nex1newsList.do"  target="_self">회사소식</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="/news/brochure.do"  target="_self">홍보자료실</a></li>
+																																		
+																	                       
+										               
+																	    <li><a href="https://www.thessen-lig.com:10010"  target="_blank">THE SSEN LIG</a></li>
+																																		
+												
+														</ul>
+															
+				                    </li>
+			                    
+		                   
+	                  
+	                </ul>
+	            </nav>
+	            <div class="sns">
+	                <ul>
+	                    <li><a href="javascript:;">유튜브</a></li>
+	                    <li><a href="javascript:;">인스타그램</a></li>
+	                    <li><a href="javascript:;">페이스북</a></li>
+	                </ul>
+	            </div>
+	        </div>
+	    </section>
+	    <section class="footer_btm">
+	        <div class="footer_guide">
+	            <ul class="link">
+	                <li><a href="/etc/ancmntList.do">입찰공고</a></li>
+	                <li><a href="/etc/privacy.do" class="cr">개인정보 처리방침</a></li>
+	                <li><a href="/etc/email.do">이메일무단수집거부</a></li>
+	                <li><a href="/etc/inquiry.do">고객문의</a></li>
+	                <li><a href="/esg/philosophycenter.do">신고센터</a></li>
+	            </ul>
+	            <div class="family">
+	                <div class="family_item">
+	                    <button type="button" onclick="uiFn.familySite(this, 1);">LIG FAMILY</button>
+	                    <ul>
+	                        <li><a href="https://www.lig.kr/web/main/index.do" target="_blank">(주)LIG</a></li>
+	                        <li><a href="http://www.ligs.co.kr/" target="_blank">LIG 시스템</a></li>
+	                        <li><a href="https://www.ligpt.com/page/index.php" target="_blank">LIG 정밀기술</a></li>
+	                        <li><a href="https://www.ligaccuver.com" target="_blank">LIG 아큐버</a></li>
+	                        <li><a href="https://www.lighuseco.com" target="_blank">LIG 휴세코</a></li>
+	                        <li><a href="https://lighnm.kr" target="_blank">LIG 홈앤밀</a></li>
+	                    </ul>
+	                </div>
+	                <div class="family_item">
+	                    <button type="button" onclick="uiFn.familySite(this, 1);">관련 시스템 바로가기</button>
+	                    <ul>
+	                        <li><a href="https://letax.ligdefenseaerospace.com:8005/opro/main/emgncLoginForm.do" target="_blank">전자세금계산서</a></li>
+	                        <li><a href="https://lisp.ligdefenseaerospace.com" target="_blank">ONLINE PURCHASING</a></li>
+	                        <li><a href="https://econt.ligdefenseaerospace.com:7011/index.do" target="_blank">전자 계약 시스템</a></li>
+<!-- 	                        <li><a href="javascript:;">LIG Defense&Aerospace 교정시스템</a></li> -->
+	                        <li><a href="https://smartcal.ligdefenseaerospace.com:8006/jsp/truth/index.html" target="_blank">성적서 진위확인시스템</a></li>
+	                    </ul>
+	                </div>
+	            </div>
+	            <div class="address">
+	                <span>(판교하우스)경기 성남시 분당구 판교로 333T. 031-5179-7000, 7001</span> <span>(본사)경기도 용인시 기흥구 마북로 207</span>
+	                <p>COPYRIGHT 2023 © LIG Defense&Aerospace ALL RIGHTS RESERVED.</p>
+	            </div>
+	        </div>
+	    </section>
+	</footer>
+</section>
+</section>
+<!-- 팝업 -->
+<div id="popupRelatedImages" class="comm-popup center product_item_poup">
+    <button class="btn_close" type="button" title="닫기" onclick="itemFn.layerPopup('#popupRelatedImages');">닫기</button>
+    <div class="popup_title"><strong>관련이미지</strong></div>
+    <div class="popup_contents">
+        <div class="slider_box">
+            <div class="slider thumb">
+                <div class="slider_wrapper"></div>
+            </div>
+            <button type="button" class="slider_arrw prev">Prev</button>
+            <button type="button" class="slider_arrw next">Next</button>
+        </div>
+        <div class="slider_box">
+            <div class="slider thumb_active">
+                <div class="slider_wrapper"></div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
